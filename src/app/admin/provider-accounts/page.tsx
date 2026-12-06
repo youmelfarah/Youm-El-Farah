@@ -20,7 +20,7 @@ export default async function ProviderAccountsPage() {
         <div>
           <h1 className="font-display text-2xl font-bold text-text sm:text-3xl">إدارة حسابات مقدمي الخدمة</h1>
           <p className="mt-1 text-xs text-text-muted">
-            إنشاء حسابات جديدة للمقدمين، وإعادة تعيين كلمات المرور، والتعطيل والتفعيل.
+            إنشاء حسابات جديدة للمقدمين، وإعادة تعيين كلمات المرور، والتعطيل والتفعيل، وحذف الحسابات المعطلة.
           </p>
         </div>
         <Link

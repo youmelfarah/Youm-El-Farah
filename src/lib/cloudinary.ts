@@ -190,3 +190,42 @@ export async function destroyCloudinaryImage(publicId: string): Promise<void> {
   }
 }
 
+/**
+ * Best-effort removal of multiple Cloudinary image assets.
+ * Deduplicates and ignores null/empty IDs; logs failures without throwing so
+ * callers can run post-commit cleanup safely.
+ */
+export async function destroyCloudinaryImages(
+  publicIds: readonly (string | null | undefined)[]
+): Promise<{ failed: string[] }> {
+  const uniqueIds = Array.from(
+    new Set(
+      publicIds
+        .map((id) => id?.trim())
+        .filter((id): id is string => Boolean(id))
+    )
+  );
+
+  if (uniqueIds.length === 0) {
+    return { failed: [] };
+  }
+
+  const results = await Promise.allSettled(
+    uniqueIds.map((publicId) => destroyCloudinaryImage(publicId))
+  );
+
+  const failed: string[] = [];
+  results.forEach((result, index) => {
+    if (result.status === "rejected") {
+      const publicId = uniqueIds[index];
+      failed.push(publicId);
+      console.error(
+        `[Cloudinary cleanup error] Failed to destroy asset ${publicId}:`,
+        result.reason
+      );
+    }
+  });
+
+  return { failed };
+}
+

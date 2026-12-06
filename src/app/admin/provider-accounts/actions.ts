@@ -1,10 +1,16 @@
 "use server";
 
 import { z } from "zod";
+import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { headers } from "next/headers";
 import { requireRoleAction, setUserActiveStatus } from "@/lib/auth-helpers";
+import { logAuditEntry } from "@/lib/audit";
+import { deleteUserRecordsInTx } from "@/lib/account-deletion";
+import { destroyCloudinaryImages } from "@/lib/cloudinary";
+import { recomputeProviderRatingAggregates } from "@/lib/review-aggregates";
+import { revalidateProvider } from "@/lib/revalidate";
 import { randomBytes } from "crypto";
 
 const createProviderSchema = z.object({
@@ -19,6 +25,16 @@ const createProviderSchema = z.object({
 const userIdSchema = z.object({
   userId: z.string().trim().min(1, "معرف المستخدم غير صالح"),
 });
+
+const deleteProviderSchema = z.object({
+  userId: z.string().trim().min(1, "معرف المستخدم غير صالح"),
+  confirmEmail: z
+    .string()
+    .trim()
+    .min(1, "يرجى كتابة البريد الإلكتروني للتأكيد"),
+});
+
+class DeleteBlockedError extends Error {}
 
 export async function createProviderAction(input: {
   name: string;
@@ -256,6 +272,7 @@ export async function listProvidersAction(): Promise<{
     isActive: boolean;
     mustChangePassword: boolean;
     createdAt: string;
+    hasSubscriptions: boolean;
   }[];
 }> {
   try {
@@ -273,16 +290,201 @@ export async function listProvidersAction(): Promise<{
       isActive: true,
       mustChangePassword: true,
       createdAt: true,
+      provider: {
+        select: {
+          subscriptions: {
+            select: { id: true },
+            take: 1,
+          },
+        },
+      },
     },
     orderBy: { createdAt: "desc" },
   });
 
   return {
     providers: providers.map((p) => ({
-      ...p,
+      id: p.id,
+      name: p.name,
+      email: p.email,
+      isActive: p.isActive,
+      mustChangePassword: p.mustChangePassword,
       createdAt: p.createdAt.toISOString(),
+      hasSubscriptions: (p.provider?.subscriptions.length ?? 0) > 0,
     })),
   };
+}
+
+export async function deleteProviderAccountAction(input: {
+  userId: string;
+  confirmEmail: string;
+}): Promise<{ ok?: boolean; error?: string }> {
+  let session;
+  try {
+    session = await requireRoleAction("ADMIN");
+  } catch {
+    return { error: "ليس لديك صلاحية للوصول" };
+  }
+
+  const parsed = deleteProviderSchema.safeParse(input);
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "بيانات غير صالحة" };
+  }
+
+  if (parsed.data.userId === session.user.id) {
+    return { error: "لا يمكنك حذف حسابك الخاص" };
+  }
+
+  try {
+    const result = await prisma.$transaction(async (tx) => {
+      const user = await tx.user.findUnique({
+        where: { id: parsed.data.userId },
+        select: {
+          id: true,
+          email: true,
+          role: true,
+          isActive: true,
+          provider: {
+            select: {
+              id: true,
+              slug: true,
+              logoPublicId: true,
+              coverPublicId: true,
+              media: {
+                select: { cloudinaryPublicId: true },
+              },
+            },
+          },
+        },
+      });
+
+      if (!user) {
+        throw new DeleteBlockedError("الحساب غير موجود");
+      }
+
+      if (user.role !== "PROVIDER") {
+        throw new DeleteBlockedError("يمكن حذف حسابات مقدمي الخدمة فقط");
+      }
+
+      if (user.isActive) {
+        throw new DeleteBlockedError("يجب تعطيل الحساب أولاً قبل حذفه");
+      }
+
+      if (parsed.data.confirmEmail.trim() !== user.email) {
+        throw new DeleteBlockedError(
+          "البريد الإلكتروني المدخل غير مطابق لبريد الحساب"
+        );
+      }
+
+      const provider = user.provider;
+      const cloudinaryPublicIds: (string | null | undefined)[] = [];
+
+      if (provider) {
+        const subscriptionCount = await tx.subscription.count({
+          where: { providerId: provider.id },
+        });
+        if (subscriptionCount > 0) {
+          throw new DeleteBlockedError(
+            "له سجل اشتراكات — استخدم التعطيل بدل الحذف"
+          );
+        }
+
+        cloudinaryPublicIds.push(
+          provider.logoPublicId,
+          provider.coverPublicId,
+          ...provider.media.map((m) => m.cloudinaryPublicId)
+        );
+      }
+
+      const affectedReviews = await tx.review.findMany({
+        where: {
+          userId: user.id,
+          status: "APPROVED",
+          ...(provider ? { providerId: { not: provider.id } } : {}),
+        },
+        select: {
+          providerId: true,
+          provider: { select: { slug: true } },
+        },
+      });
+
+      const affectedProviders = Array.from(
+        new Map(
+          affectedReviews.map((r) => [r.providerId, r.provider.slug])
+        ).entries()
+      );
+
+      if (provider) {
+        await tx.reviewReport.deleteMany({
+          where: { review: { providerId: provider.id } },
+        });
+        await tx.review.deleteMany({ where: { providerId: provider.id } });
+        await tx.lead.deleteMany({ where: { providerId: provider.id } });
+        await tx.offer.deleteMany({ where: { providerId: provider.id } });
+        await tx.media.deleteMany({ where: { providerId: provider.id } });
+        await tx.providerDailyStat.deleteMany({
+          where: { providerId: provider.id },
+        });
+        await tx.blockedDate.deleteMany({ where: { providerId: provider.id } });
+        await tx.favorite.deleteMany({ where: { providerId: provider.id } });
+        await tx.providerCategory.deleteMany({
+          where: { providerId: provider.id },
+        });
+        await tx.auditLog.updateMany({
+          where: { providerId: provider.id },
+          data: { providerId: null },
+        });
+        await tx.provider.delete({ where: { id: provider.id } });
+      }
+
+      await deleteUserRecordsInTx(tx, user.id);
+
+      for (const [otherProviderId] of affectedProviders) {
+        await recomputeProviderRatingAggregates(tx, otherProviderId);
+      }
+
+      await logAuditEntry(tx, {
+        adminId: session.user.id,
+        action: "account.delete",
+        entityType: "User",
+        entityId: user.id,
+        providerId: null,
+        details: {
+          email: user.email,
+        },
+      });
+
+      return {
+        providerId: provider?.id ?? null,
+        providerSlug: provider?.slug ?? null,
+        cloudinaryPublicIds,
+        affectedProviders,
+      };
+    });
+
+    if (result.cloudinaryPublicIds.length > 0) {
+      await destroyCloudinaryImages(result.cloudinaryPublicIds).catch((err) => {
+        console.error("[Cloudinary cleanup error]", err);
+      });
+    }
+
+    revalidatePath("/admin/provider-accounts");
+    revalidatePath("/admin/providers");
+    if (result.providerSlug && result.providerId) {
+      revalidateProvider(result.providerSlug, result.providerId);
+    }
+    for (const [otherProviderId, slug] of result.affectedProviders) {
+      revalidateProvider(slug, otherProviderId);
+    }
+
+    return { ok: true };
+  } catch (err) {
+    if (err instanceof DeleteBlockedError) {
+      return { error: err.message };
+    }
+    console.error("[deleteProviderAccountAction error]", err);
+    return { error: "حدث خطأ أثناء حذف الحساب" };
+  }
 }
 
 function generateStrongPassword(length: number = 16): string {

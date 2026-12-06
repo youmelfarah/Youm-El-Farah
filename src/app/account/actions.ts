@@ -4,6 +4,7 @@ import { randomBytes } from "crypto";
 import { revalidatePath } from "next/cache";
 import { AuthError, requireRoleAction, requireUser } from "@/lib/auth-helpers";
 import { prisma } from "@/lib/prisma";
+import { deleteUserRecordsInTx } from "@/lib/account-deletion";
 import { recomputeProviderRatingAggregates } from "@/lib/review-aggregates";
 import { revalidateProvider } from "@/lib/revalidate";
 
@@ -135,16 +136,7 @@ export async function deleteMyAccountAction(confirmationText: string): Promise<{
 
   try {
     await prisma.$transaction(async (tx) => {
-      await tx.reviewReport.deleteMany({ where: { reporterId: user.id } });
-      await tx.review.deleteMany({ where: { userId: user.id } });
-      await tx.favorite.deleteMany({ where: { userId: user.id } });
-      await tx.lead.deleteMany({ where: { userId: user.id } });
-      await tx.verification.deleteMany({
-        where: { identifier: `phone-otp:${user.id}` },
-      });
-      await tx.session.deleteMany({ where: { userId: user.id } });
-      await tx.account.deleteMany({ where: { userId: user.id } });
-      await tx.user.delete({ where: { id: user.id } });
+      await deleteUserRecordsInTx(tx, user.id);
 
       for (const [providerId] of affectedProviders) {
         await recomputeProviderRatingAggregates(tx, providerId);

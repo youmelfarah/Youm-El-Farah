@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { Copy, Check, Key, Plus } from "@phosphor-icons/react";
+import { useRouter } from "next/navigation";
+import { Copy, Check, Key, Trash } from "@phosphor-icons/react";
 import {
   createProviderAction,
+  deleteProviderAccountAction,
   resetProviderPasswordAction,
   toggleProviderActiveAction,
   listProvidersAction,
@@ -13,6 +15,21 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Input } from "@/components/ui/input";
 import { Field } from "@/components/ui/field";
 import { Badge } from "@/components/ui/badge";
+import { toast } from "@/components/ui/toast";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import {
   Table,
   TableBody,
@@ -32,7 +49,10 @@ type Provider = {
   isActive: boolean;
   mustChangePassword: boolean;
   createdAt: string;
+  hasSubscriptions: boolean;
 };
+
+const SUBSCRIPTION_BLOCK_REASON = "له سجل اشتراكات — استخدم التعطيل بدل الحذف";
 
 export function ProviderAccountsClient() {
   const [providers, setProviders] = useState<Provider[]>([]);
@@ -87,7 +107,13 @@ export function ProviderAccountsClient() {
           لا يوجد مقدمو خدمة بعد.
         </Card>
       ) : (
-        <ProvidersTable providers={providers} onUpdate={loadProviders} />
+        <ProvidersTable
+          providers={providers}
+          onUpdate={loadProviders}
+          onDeleted={(deletedId) =>
+            setProviders((prev) => prev.filter((p) => p.id !== deletedId))
+          }
+        />
       )}
     </div>
   );
@@ -254,19 +280,117 @@ function CreateProviderForm({ onCreated }: { onCreated: () => void }) {
   );
 }
 
+function DeleteProviderButton({
+  provider,
+  busy,
+  onRequestDelete,
+}: {
+  provider: Provider;
+  busy: boolean;
+  onRequestDelete: (provider: Provider) => void;
+}) {
+  if (provider.isActive) {
+    return null;
+  }
+
+  if (provider.hasSubscriptions) {
+    return (
+      <div className="inline-flex flex-col items-end gap-1">
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <span
+              tabIndex={0}
+              className="inline-flex cursor-not-allowed"
+              title={SUBSCRIPTION_BLOCK_REASON}
+            >
+              <Button size="sm" variant="danger" disabled className="gap-1">
+                <Trash className="h-3.5 w-3.5" weight="light" />
+                <span>حذف</span>
+              </Button>
+            </span>
+          </TooltipTrigger>
+          <TooltipContent>{SUBSCRIPTION_BLOCK_REASON}</TooltipContent>
+        </Tooltip>
+        <span className="text-[11px] text-text-muted">
+          {SUBSCRIPTION_BLOCK_REASON}
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <Button
+      size="sm"
+      variant="danger"
+      onClick={() => onRequestDelete(provider)}
+      disabled={busy}
+      className="gap-1"
+    >
+      <Trash className="h-3.5 w-3.5" weight="light" />
+      <span>حذف</span>
+    </Button>
+  );
+}
+
 function ProvidersTable({
   providers,
   onUpdate,
+  onDeleted,
 }: {
   providers: Provider[];
   onUpdate: () => void;
+  onDeleted: (deletedId: string) => void;
 }) {
+  const router = useRouter();
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const [resetResult, setResetResult] = useState<{
     userId: string;
     password: string;
   } | null>(null);
   const [copied, setCopied] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<Provider | null>(null);
+  const [confirmEmail, setConfirmEmail] = useState("");
+  const [deleteLoading, setDeleteLoading] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
+
+  const openDeleteDialog = (provider: Provider) => {
+    if (provider.isActive || provider.hasSubscriptions) return;
+    setDeleteTarget(provider);
+    setConfirmEmail("");
+    setDeleteError("");
+  };
+
+  const handleConfirmDelete = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!deleteTarget || confirmEmail.trim() !== deleteTarget.email) return;
+
+    setDeleteLoading(true);
+    setDeleteError("");
+
+    try {
+      const result = await deleteProviderAccountAction({
+        userId: deleteTarget.id,
+        confirmEmail,
+      });
+
+      if (!result.ok) {
+        setDeleteError(result.error || "تعذر حذف الحساب");
+        return;
+      }
+
+      const deletedId = deleteTarget.id;
+      setDeleteTarget(null);
+      setConfirmEmail("");
+      setResetResult((prev) => (prev?.userId === deletedId ? null : prev));
+      onDeleted(deletedId);
+      toast.success("تم حذف حساب مقدم الخدمة وجميع بياناته نهائياً");
+      router.refresh();
+    } catch {
+      setDeleteError("حدث خطأ أثناء حذف الحساب");
+    } finally {
+      setDeleteLoading(false);
+    }
+  };
 
   const handleResetPassword = async (userId: string) => {
     if (!confirm("هل أنت متأكد من إعادة تعيين كلمة المرور؟")) return;
@@ -309,8 +433,13 @@ function ProvidersTable({
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const canConfirmDelete = Boolean(
+    deleteTarget && confirmEmail.trim() === deleteTarget.email
+  );
+
   return (
-    <div className="space-y-4">
+    <TooltipProvider delayDuration={150}>
+      <div className="space-y-4">
       {resetResult && (
         <Card className="border-warning/40 bg-warning-muted/30 p-4 space-y-2">
           <p className="font-semibold text-text text-xs">
@@ -372,7 +501,7 @@ function ProvidersTable({
               </MobileCardRow>
             </div>
 
-            <div className="flex items-center gap-2 pt-1">
+            <div className="flex flex-wrap items-center gap-2 pt-1">
               <Button
                 size="sm"
                 variant="secondary"
@@ -390,6 +519,11 @@ function ProvidersTable({
               >
                 {provider.isActive ? "تعطيل" : "تفعيل"}
               </Button>
+              <DeleteProviderButton
+                provider={provider}
+                busy={actionLoading === provider.id}
+                onRequestDelete={openDeleteDialog}
+              />
             </div>
           </MobileCardItem>
         ))}
@@ -431,7 +565,7 @@ function ProvidersTable({
                   {new Date(provider.createdAt).toLocaleDateString("en-US")}
                 </TableCell>
                 <TableCell className="text-end">
-                  <div className="inline-flex items-center gap-2">
+                  <div className="inline-flex items-start gap-2">
                     <Button
                       size="sm"
                       variant="secondary"
@@ -448,6 +582,11 @@ function ProvidersTable({
                     >
                       {provider.isActive ? "تعطيل" : "تفعيل"}
                     </Button>
+                    <DeleteProviderButton
+                      provider={provider}
+                      busy={actionLoading === provider.id}
+                      onRequestDelete={openDeleteDialog}
+                    />
                   </div>
                 </TableCell>
               </TableRow>
@@ -455,6 +594,93 @@ function ProvidersTable({
           </TableBody>
         </Table>
       </div>
-    </div>
+
+      <Dialog
+        open={Boolean(deleteTarget)}
+        onOpenChange={(open) => {
+          if (!open && !deleteLoading) {
+            setDeleteTarget(null);
+            setConfirmEmail("");
+            setDeleteError("");
+          }
+        }}
+      >
+        <DialogContent className="max-w-md" dir="rtl">
+          <DialogHeader>
+            <DialogTitle className="text-danger">
+              تأكيد حذف حساب مقدم الخدمة نهائياً
+            </DialogTitle>
+            <DialogDescription>
+              هذا الإجراء نهائي ولا يمكن التراجع عنه. سيتم حذف الحساب وجميع البيانات المرتبطة به:
+            </DialogDescription>
+          </DialogHeader>
+
+          <ul className="list-disc space-y-1 ps-5 text-xs text-text-muted leading-relaxed">
+            <li>الملف الشخصي</li>
+            <li>العروض</li>
+            <li>معرض الصور والفيديوهات</li>
+            <li>التقييمات</li>
+            <li>طلبات العملاء</li>
+            <li>الإحصائيات</li>
+            <li>المفضلة</li>
+          </ul>
+
+          <div className="rounded-[4px] border border-border bg-surface-muted px-3 py-2 text-xs">
+            <span className="text-text-muted">البريد الإلكتروني للحساب: </span>
+            <code dir="ltr" className="font-mono font-semibold text-text">
+              {deleteTarget?.email}
+            </code>
+          </div>
+
+          <form onSubmit={handleConfirmDelete} className="space-y-4">
+            <Field
+              label="اكتب البريد الإلكتروني للحساب بدقة للتأكيد"
+              htmlFor="delete-provider-confirm-email"
+              required
+            >
+              <Input
+                id="delete-provider-confirm-email"
+                type="email"
+                dir="ltr"
+                autoComplete="off"
+                placeholder={deleteTarget?.email}
+                value={confirmEmail}
+                onChange={(e) => setConfirmEmail(e.target.value)}
+                required
+              />
+            </Field>
+
+            {deleteError && (
+              <p
+                role="alert"
+                className="rounded-[4px] border border-danger/30 bg-danger-muted p-2.5 text-xs text-danger"
+              >
+                {deleteError}
+              </p>
+            )}
+
+            <DialogFooter>
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={deleteLoading}
+                onClick={() => setDeleteTarget(null)}
+              >
+                إلغاء
+              </Button>
+              <Button
+                type="submit"
+                variant="danger"
+                disabled={!canConfirmDelete}
+                loading={deleteLoading}
+              >
+                تأكيد الحذف النهائي
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+      </div>
+    </TooltipProvider>
   );
 }
