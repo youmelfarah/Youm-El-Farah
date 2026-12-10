@@ -16,10 +16,20 @@
   --color-text-muted: var(--text-muted);
   --color-text-inverse: var(--text-inverse);
 
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+
   --color-accent: var(--accent);
   --color-accent-text: var(--accent-text);
   --color-accent-contrast: var(--accent-contrast);
   --color-accent-hover: var(--accent-hover);
+
+  --color-tint-blush: var(--tint-blush);
+  --color-tint-peach: var(--tint-peach);
+  --color-tint-mint: var(--tint-mint);
+  --color-tint-lilac: var(--tint-lilac);
+  --color-tint-butter: var(--tint-butter);
 
   --color-ring: var(--ring);
 
@@ -37,62 +47,76 @@
 
 :root,
 [data-theme="light"] {
-  --surface: #F5EFE6;
-  --surface-raised: #FBF8F3;
-  --surface-muted: #EFE8DD;
+  --surface: #FFFBF8;
+  --surface-raised: #FFFFFF;
+  --surface-muted: #FDEBEE;
 
-  --border: #E4DBCF;
-  --border-strong: #CFC5B8;
+  --border: #EAD9DE;
+  --border-strong: #D9BEC6;
 
-  --text: #17120F;
-  --text-muted: #6B625A;
-  --text-inverse: #FBF8F3;
+  --text: #2B1633;
+  --text-muted: #6E5B73;
+  --text-inverse: #FFFBF8;
 
-  --accent: #B79A6B;
-  --accent-text: #7A5F34;
-  --accent-contrast: #17120F;
-  --accent-hover: #A08354;
+  --primary: #B23A5A;
+  --primary-hover: #96304C;
+  --on-primary: #FFFFFF;
 
-  --ring: #7A5F34;
+  --accent: #E0A526;
+  --accent-text: #8A5F0A;
+  --accent-contrast: #2B1633;
+  --accent-hover: #C8901A;
 
-  --danger: #9E3228;
-  --danger-muted: #FDF2F0;
-  --success: #2E5E3E;
-  --success-muted: #F0F6F2;
-  --warning: #8F5F14;
-  --warning-muted: #FDF8EE;
+  --tint-blush: #FDEBEE;
+  --tint-peach: #FFE9DB;
+  --tint-mint: #DDF1E8;
+  --tint-lilac: #ECE5F8;
+  --tint-butter: #FFF0C2;
 
-  --shadow-popover: 0 4px 20px -2px rgba(23, 18, 15, 0.08), 0 2px 6px -1px rgba(23, 18, 15, 0.04);
+  --ring: #B23A5A;
+
+  --danger: #A4372D;
+  --danger-muted: #FDEBEE;
+  --success: #3F7D6B;
+  --success-muted: #DDF1E8;
+  --warning: #B7832F;
+  --warning-muted: #FFF0C2;
+
+  --shadow-popover: 0 4px 20px -2px rgba(43, 22, 51, 0.08), 0 2px 6px -1px rgba(43, 22, 51, 0.04);
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --surface: #17120F;
-  --surface-raised: #221B17;
-  --surface-muted: #3A322C;
+  --surface: #2B1633;
+  --surface-raised: #3A2045;
+  --surface-muted: #3A2045;
 
-  --border: #3A322C;
-  --border-strong: #6B625A;
+  --border: #5A3A66;
+  --border-strong: #7A5A86;
 
-  --text: #FBF8F3;
-  --text-muted: #CFC5B8;
-  --text-inverse: #17120F;
+  --text: #FFFBF8;
+  --text-muted: #E9D9EE;
+  --text-inverse: #2B1633;
 
-  --accent: #B79A6B;
-  --accent-text: #D4BC92;
-  --accent-contrast: #17120F;
-  --accent-hover: #C7AB7C;
+  --primary: #FFFBF8;
+  --primary-hover: #FDEBEE;
+  --on-primary: #2B1633;
 
-  --ring: #B79A6B;
+  --accent: #F2B84B;
+  --accent-text: #F2B84B;
+  --accent-contrast: #2B1633;
+  --accent-hover: #F6C86E;
 
-  --danger: #F0897E;
-  --danger-muted: #2E1B1A;
-  --success: #7EC494;
-  --success-muted: #1B2920;
-  --warning: #E9B764;
-  --warning-muted: #2E2519;
+  --ring: #F2B84B;
 
-  --shadow-popover: 0 4px 20px -2px rgba(0, 0, 0, 0.4), 0 2px 6px -1px rgba(0, 0, 0, 0.2);
+  --danger: #F59E96;
+  --danger-muted: #4E2334;
+  --success: #8CD4B8;
+  --success-muted: #24453E;
+  --warning: #F5C76B;
+  --warning-muted: #4A3828;
+
+  --shadow-popover: 0 4px 20px -2px rgba(18, 8, 24, 0.4), 0 2px 6px -1px rgba(18, 8, 24, 0.2);
   color-scheme: dark;
   background-color: var(--surface);
   color: var(--text);
@@ -105,6 +129,9 @@
   --color-text: var(--text);
   --color-text-muted: var(--text-muted);
   --color-text-inverse: var(--text-inverse);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
   --color-accent: var(--accent);
   --color-accent-text: var(--accent-text);
   --color-accent-contrast: var(--accent-contrast);
@@ -210,51 +237,51 @@ h6 {
 
 /* ─── Bride's Journey Section Tone Palette & Tokens ───────────────────────── */
 .journey-tone-0 {
-  --journey-bg: #F3CDBB;
-  --journey-text: #17120F;
-  --journey-line: #7A3F2E;
-  --journey-muted: #5A3F36;
-  --journey-orb: #F0A35E;
+  --journey-bg: #FBD9DF;
+  --journey-text: #2B1633;
+  --journey-line: #B23A5A;
+  --journey-muted: #6E5B73;
+  --journey-orb: #F2896B;
 }
 
 .journey-tone-1 {
-  --journey-bg: #F8E9D6;
-  --journey-text: #17120F;
-  --journey-line: #7A5F34;
-  --journey-muted: #5D5148;
-  --journey-orb: #F2B44A;
+  --journey-bg: #FFE9DB;
+  --journey-text: #2B1633;
+  --journey-line: #B23A5A;
+  --journey-muted: #6E5B73;
+  --journey-orb: #F2B84B;
 }
 
 .journey-tone-2 {
-  --journey-bg: #FBF6EE;
-  --journey-text: #17120F;
-  --journey-line: #7A5F34;
-  --journey-muted: #5D5148;
-  --journey-orb: #F7C94B;
+  --journey-bg: #FFFBF8;
+  --journey-text: #2B1633;
+  --journey-line: #B23A5A;
+  --journey-muted: #6E5B73;
+  --journey-orb: #F2B84B;
 }
 
 .journey-tone-3 {
-  --journey-bg: #E9B47F;
-  --journey-text: #17120F;
-  --journey-line: #5A3A14;
-  --journey-muted: #4A3520;
-  --journey-orb: #F08A3C;
+  --journey-bg: #FFD29A;
+  --journey-text: #2B1633;
+  --journey-line: #8A3B2A;
+  --journey-muted: #5A3A2A;
+  --journey-orb: #F2896B;
 }
 
 .journey-tone-4 {
-  --journey-bg: #4A2233;
-  --journey-text: #F5EFE6;
-  --journey-line: #E3C79A;
-  --journey-muted: #E6D6C8;
-  --journey-orb: #E3C79A;
+  --journey-bg: #5A2D6E;
+  --journey-text: #FFFBF8;
+  --journey-line: #F2B84B;
+  --journey-muted: #E9D9EE;
+  --journey-orb: #F2B84B;
 }
 
 .journey-tone-5 {
-  --journey-bg: #0E0B13;
-  --journey-text: #F5EFE6;
-  --journey-line: #D4BC92;
-  --journey-muted: #CFC3B6;
-  --journey-orb: #F5EFE6;
+  --journey-bg: #1F1030;
+  --journey-text: #FFFBF8;
+  --journey-line: #F2B84B;
+  --journey-muted: #E9D9EE;
+  --journey-orb: #FFFBF8;
 }
 
 .journey-section {
@@ -274,7 +301,7 @@ h6 {
   border-radius: 4px;
   border: 1px solid var(--journey-line);
   color: var(--journey-text);
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: color-mix(in srgb, var(--journey-text) 6%, transparent);
   font-family: var(--font-body);
   font-size: 1.05rem;
   line-height: 1.5;
@@ -283,7 +310,7 @@ h6 {
 }
 
 .journey-chip:hover {
-  background-color: rgba(255, 255, 255, 0.22);
+  background-color: color-mix(in srgb, var(--journey-text) 14%, transparent);
 }
 
 .journey-chip:focus-visible {
