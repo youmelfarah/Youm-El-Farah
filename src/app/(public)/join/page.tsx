@@ -49,12 +49,8 @@ export default async function JoinPage() {
     <>
       <PublicHeader variant="solid" initialWeddingDate={weddingDate} />
 
-      {/* 1. Dark Hero Band */}
-      <section
-        data-theme="dark"
-        style={{ backgroundColor: "var(--surface)", color: "var(--text)" }}
-        className="w-full border-b border-border bg-surface text-text py-16 sm:py-24"
-      >
+      {/* 1. Light Blush Hero Band */}
+      <section className="w-full border-b border-border bg-tint-blush text-text py-16 sm:py-24">
         <Container size="narrow">
           <Reveal>
             <span className="font-latin text-xs font-semibold tracking-[0.18em] text-accent-text uppercase">
