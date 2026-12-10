@@ -80,6 +80,7 @@ export function PublicHeader({
 
   return (
     <header
+      data-theme="light"
       className={cn(
         "sticky top-0 z-40 w-full border-b border-border text-text transition-colors duration-200",
         isScrolled ? "bg-surface/95 backdrop-blur-xs" : "bg-surface"

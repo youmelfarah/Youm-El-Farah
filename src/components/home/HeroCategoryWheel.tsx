@@ -59,8 +59,8 @@ const SECTORS = HERO_WHEEL_CATEGORIES.map((item, i) => {
     index: i,
     numLabel: String(i + 1).padStart(2, "0"),
     path,
-    textX: textPos.x,
-    textY: textPos.y,
+    textX: Number(textPos.x.toFixed(2)),
+    textY: Number(textPos.y.toFixed(2)),
   };
 });
 
