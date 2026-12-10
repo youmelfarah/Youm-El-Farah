@@ -107,58 +107,69 @@ import { formatMoney } from "@/lib/format-money";
 import { Bidi, BidiDate, BidiPhone } from "@/components/ui/bidi";
 
 const lightColorTokens = [
-  { name: "surface", hex: "#F5EFE6", desc: "خلفية الصفحة الرئيسية (Ivory 100)" },
-  { name: "surface-raised", hex: "#FBF8F3", desc: "خلفية البطاقات والنوافذ (Ivory 50)" },
-  { name: "surface-muted", hex: "#EFE8DD", desc: "خلفية الحاويات المظللة (Stone 100)" },
-  { name: "border", hex: "#E4DBCF", desc: "حدود العناصر القياسية (Stone 200)" },
-  { name: "border-strong", hex: "#CFC5B8", desc: "حدود الحقول والحالات النشطة (Stone 300)" },
-  { name: "text", hex: "#17120F", desc: "النصوص الأساسية والعناوين (Ink 950)" },
-  { name: "text-muted", hex: "#6B625A", desc: "النصوص التوضيحية والثانوية (Stone 600)" },
-  { name: "text-inverse", hex: "#FBF8F3", desc: "نصوص الأزرار المعكوسة (Ivory 50)" },
-  { name: "accent", hex: "#B79A6B", desc: "اللون التزييني الذهبي (Champagne 400)" },
-  { name: "accent-text", hex: "#7A5F34", desc: "نصوص التأكيد اللوني المقروءة (Champagne 700)" },
-  { name: "accent-contrast", hex: "#17120F", desc: "نص التباين فوق الزر الذهبي (Ink 950)" },
-  { name: "ring", hex: "#7A5F34", desc: "حلقة التركيز المتاحة 2px" },
-  { name: "success", hex: "#2E5E3E", desc: "حالة النجاح والتأكيد" },
-  { name: "warning", hex: "#8F5F14", desc: "حالة التنبيه والانتظار" },
-  { name: "danger", hex: "#9E3228", desc: "حالة الحذف والخطأ" },
+  { name: "surface", value: "var(--surface)", desc: "خلفية الصفحة الرئيسية (Warm Cream)" },
+  { name: "surface-raised", value: "var(--surface-raised)", desc: "خلفية البطاقات والنوافذ (White)" },
+  { name: "surface-muted", value: "var(--surface-muted)", desc: "خلفية الحاويات الوردية الناعمة (Blush)" },
+  { name: "border", value: "var(--border)", desc: "حدود العناصر القياسية" },
+  { name: "border-strong", value: "var(--border-strong)", desc: "حدود الحقول والحالات النشطة" },
+  { name: "text", value: "var(--text)", desc: "النصوص الأساسية والعناوين (Deep Plum)" },
+  { name: "text-muted", value: "var(--text-muted)", desc: "النصوص التوضيحية والثانوية" },
+  { name: "text-inverse", value: "var(--text-inverse)", desc: "النصوص الفاتحة على الخلفيات الداكنة" },
+  { name: "primary", value: "var(--primary)", desc: "اللون الأساسي للأزرار والروابط النشطة (Rose)" },
+  { name: "primary-hover", value: "var(--primary-hover)", desc: "حالة التحويم للون الأساسي" },
+  { name: "on-primary", value: "var(--on-primary)", desc: "لون النص فوق الأزرار الأساسية" },
+  { name: "accent", value: "var(--accent)", desc: "اللون التزييني الذهبي (Gold)" },
+  { name: "accent-text", value: "var(--accent-text)", desc: "نصوص التأكيد الذهبية المقروءة" },
+  { name: "accent-contrast", value: "var(--accent-contrast)", desc: "نص التباين فوق الزر الذهبي" },
+  { name: "ring", value: "var(--ring)", desc: "حلقة التركيز المتاحة 2px" },
+  { name: "success", value: "var(--success)", desc: "حالة النجاح والتأكيد" },
+  { name: "warning", value: "var(--warning)", desc: "حالة التنبيه والانتظار" },
+  { name: "danger", value: "var(--danger)", desc: "حالة الحذف والخطأ" },
+  { name: "tint-blush", value: "var(--tint-blush)", desc: "تظليل وردي ناعم للأقسام" },
+  { name: "tint-peach", value: "var(--tint-peach)", desc: "تظليل خوخي دافئ للأقسام" },
+  { name: "tint-mint", value: "var(--tint-mint)", desc: "تظليل نعناعي لشارات التوفر" },
+  { name: "tint-lilac", value: "var(--tint-lilac)", desc: "تظليل لافندر ناعم للشارات" },
+  { name: "tint-butter", value: "var(--tint-butter)", desc: "تظليل زبدي دافئ" },
 ];
 
 const darkColorTokens = [
-  { name: "surface", hex: "#17120F", desc: "خلفية الصفحة الليلية (Ink 950)" },
-  { name: "surface-raised", hex: "#221B17", desc: "خلفية البطاقات الليلية (Ink 900)" },
-  { name: "surface-muted", hex: "#3A322C", desc: "خلفية الحاويات المظللة (Ink 700)" },
-  { name: "border", hex: "#3A322C", desc: "الحدود القياسية الليلية (Ink 700)" },
-  { name: "border-strong", hex: "#6B625A", desc: "الحدود البارزة الليلية (Stone 600)" },
-  { name: "text", hex: "#FBF8F3", desc: "النصوص الأساسية الليلية (Ivory 50)" },
-  { name: "text-muted", hex: "#CFC5B8", desc: "النصوص الثانوية الليلية (Stone 300)" },
-  { name: "text-inverse", hex: "#17120F", desc: "نصوص الأزرار المعكوسة (Ink 950)" },
-  { name: "accent", hex: "#B79A6B", desc: "اللون التزييني الشمباني (Champagne 400)" },
-  { name: "accent-text", hex: "#D4BC92", desc: "نصوص التأكيد اللوني الليلي" },
-  { name: "accent-contrast", hex: "#17120F", desc: "نص التباين فوق الزر الذهبي" },
-  { name: "ring", hex: "#B79A6B", desc: "حلقة التركيز المتاحة الليلية" },
-  { name: "success", hex: "#7EC494", desc: "حالة النجاح الليلية" },
-  { name: "warning", hex: "#E9B764", desc: "حالة التنبيه الليلية" },
-  { name: "danger", hex: "#F0897E", desc: "حالة الخطأ الليلية" },
+  { name: "surface", value: "var(--surface)", desc: "خلفية الشريط الليلي السفلي (Deep Plum)" },
+  { name: "surface-raised", value: "var(--surface-raised)", desc: "خلفية البطاقات الليلية" },
+  { name: "surface-muted", value: "var(--surface-muted)", desc: "خلفية الحاويات الليلية المظللة" },
+  { name: "border", value: "var(--border)", desc: "الحدود القياسية الليلية" },
+  { name: "border-strong", value: "var(--border-strong)", desc: "الحدود البارزة الليلية" },
+  { name: "text", value: "var(--text)", desc: "النصوص الأساسية الليلية" },
+  { name: "text-muted", value: "var(--text-muted)", desc: "النصوص الثانوية الليلية" },
+  { name: "text-inverse", value: "var(--text-inverse)", desc: "النصوص الداكنة فوق السطح الفاتح" },
+  { name: "primary", value: "var(--primary)", desc: "اللون الأساسي الليلي" },
+  { name: "primary-hover", value: "var(--primary-hover)", desc: "حالة التحويم للون الأساسي الليلي" },
+  { name: "on-primary", value: "var(--on-primary)", desc: "لون النص فوق الزر الأساسي الليلي" },
+  { name: "accent", value: "var(--accent)", desc: "اللون التزييني الذهبي الليلي" },
+  { name: "accent-text", value: "var(--accent-text)", desc: "نصوص التأكيد الذهبية الليلية" },
+  { name: "accent-contrast", value: "var(--accent-contrast)", desc: "نص التباين فوق الزر الذهبي" },
+  { name: "ring", value: "var(--ring)", desc: "حلقة التركيز المتاحة الليلية" },
+  { name: "success", value: "var(--success)", desc: "حالة النجاح الليلية" },
+  { name: "warning", value: "var(--warning)", desc: "حالة التنبيه الليلية" },
+  { name: "danger", value: "var(--danger)", desc: "حالة الخطأ الليلية" },
 ];
 
 const contrastReportData = [
-  { theme: "فاتح", token: "text", fg: "#17120F", bg: "surface (#F5EFE6)", ratio: "16.26:1", req: "4.5:1", status: "PASS" },
-  { theme: "فاتح", token: "text-muted", fg: "#6B625A", bg: "surface (#F5EFE6)", ratio: "5.22:1", req: "4.5:1", status: "PASS" },
-  { theme: "فاتح", token: "accent-text", fg: "#7A5F34", bg: "surface (#F5EFE6)", ratio: "5.23:1", req: "4.5:1", status: "PASS" },
-  { theme: "فاتح", token: "danger", fg: "#9E3228", bg: "surface (#F5EFE6)", ratio: "6.25:1", req: "4.5:1", status: "PASS" },
-  { theme: "فاتح", token: "success", fg: "#2E5E3E", bg: "surface (#F5EFE6)", ratio: "6.59:1", req: "4.5:1", status: "PASS" },
-  { theme: "فاتح", token: "warning", fg: "#8F5F14", bg: "surface (#F5EFE6)", ratio: "4.82:1", req: "4.5:1", status: "PASS" },
-  { theme: "فاتح", token: "accent-contrast", fg: "#17120F", bg: "accent (#B79A6B)", ratio: "6.95:1", req: "4.5:1", status: "PASS" },
-  { theme: "فاتح", token: "text-inverse", fg: "#FBF8F3", bg: "button ink (#17120F)", ratio: "17.54:1", req: "4.5:1", status: "PASS" },
-  { theme: "داكن", token: "text", fg: "#FBF8F3", bg: "surface (#17120F)", ratio: "17.54:1", req: "4.5:1", status: "PASS" },
-  { theme: "داكن", token: "text-muted", fg: "#CFC5B8", bg: "surface (#17120F)", ratio: "10.91:1", req: "4.5:1", status: "PASS" },
-  { theme: "داكن", token: "accent-text", fg: "#D4BC92", bg: "surface (#17120F)", ratio: "10.10:1", req: "4.5:1", status: "PASS" },
-  { theme: "داكن", token: "danger", fg: "#F0897E", bg: "surface (#17120F)", ratio: "7.60:1", req: "4.5:1", status: "PASS" },
-  { theme: "داكن", token: "success", fg: "#7EC494", bg: "surface (#17120F)", ratio: "9.04:1", req: "4.5:1", status: "PASS" },
-  { theme: "داكن", token: "warning", fg: "#E9B764", bg: "surface (#17120F)", ratio: "10.11:1", req: "4.5:1", status: "PASS" },
-  { theme: "داكن", token: "accent-contrast", fg: "#17120F", bg: "accent (#B79A6B)", ratio: "6.95:1", req: "4.5:1", status: "PASS" },
-  { theme: "داكن", token: "text-inverse", fg: "#17120F", bg: "button ivory (#FBF8F3)", ratio: "17.54:1", req: "4.5:1", status: "PASS" },
+  { theme: "فاتح", token: "text", fg: "--text", bg: "--surface", ratio: "16.13:1", req: "4.5:1", status: "PASS" },
+  { theme: "فاتح", token: "text-muted", fg: "--text-muted", bg: "--surface", ratio: "5.99:1", req: "4.5:1", status: "PASS" },
+  { theme: "فاتح", token: "primary", fg: "--primary", bg: "--surface", ratio: "5.60:1", req: "4.5:1", status: "PASS" },
+  { theme: "فاتح", token: "on-primary", fg: "--on-primary", bg: "--primary", ratio: "5.76:1", req: "4.5:1", status: "PASS" },
+  { theme: "فاتح", token: "accent-text", fg: "--accent-text", bg: "--surface", ratio: "5.48:1", req: "4.5:1", status: "PASS" },
+  { theme: "فاتح", token: "danger", fg: "--danger", bg: "--surface", ratio: "6.45:1", req: "4.5:1", status: "PASS" },
+  { theme: "فاتح", token: "success", fg: "--success", bg: "--surface", ratio: "4.68:1", req: "4.5:1", status: "PASS" },
+  { theme: "فاتح", token: "accent-contrast", fg: "--accent-contrast", bg: "--accent", ratio: "7.57:1", req: "4.5:1", status: "PASS" },
+  { theme: "داكن", token: "text", fg: "--text", bg: "--surface", ratio: "16.13:1", req: "4.5:1", status: "PASS" },
+  { theme: "داكن", token: "text-muted", fg: "--text-muted", bg: "--surface", ratio: "12.35:1", req: "4.5:1", status: "PASS" },
+  { theme: "داكن", token: "on-primary", fg: "--on-primary", bg: "--primary", ratio: "16.13:1", req: "4.5:1", status: "PASS" },
+  { theme: "داكن", token: "accent-text", fg: "--accent-text", bg: "--surface", ratio: "9.27:1", req: "4.5:1", status: "PASS" },
+  { theme: "داكن", token: "danger", fg: "--danger", bg: "--surface", ratio: "8.07:1", req: "4.5:1", status: "PASS" },
+  { theme: "داكن", token: "success", fg: "--success", bg: "--surface", ratio: "9.66:1", req: "4.5:1", status: "PASS" },
+  { theme: "داكن", token: "warning", fg: "--warning", bg: "--surface", ratio: "10.48:1", req: "4.5:1", status: "PASS" },
+  { theme: "داكن", token: "accent-contrast", fg: "--accent-contrast", bg: "--accent", ratio: "9.27:1", req: "4.5:1", status: "PASS" },
 ];
 
 export function StyleGuideClient() {
@@ -258,8 +269,8 @@ export function StyleGuideClient() {
                 label="FULL-BLEED EDITORIAL HERO BACKGROUND"
                 className="h-full w-full rounded-none border-none opacity-30 object-cover"
               />
-              {/* Dark scrim for text legibility */}
-              <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-[#17120F]/90 to-[#17120F]" />
+              {/* Scrim for text legibility */}
+              <div className="absolute inset-0 bg-gradient-to-b from-surface/80 via-surface/90 to-surface" />
             </div>
 
             {/* Light PublicHeader variant transparent over the dark scrim */}
@@ -285,7 +296,7 @@ export function StyleGuideClient() {
                   </h2>
 
                   <p className="text-body-lg text-text-muted leading-relaxed">
-                    معاينة حية لتدرج نظام التصميم الهجين: شريط علوي شفاف يعلو بطلاً داكناً فخماً (حبر ليلي #17120F)، تتبعه مباشرة أقسام نهارية عاجية هادئة.
+                    معاينة حية لتدرج نظام التصميم: شريط علوي فاتح يعلو قسماً ليلياً عميقاً بلمسات ذهبية، تتبعه مباشرة أقسام نهارية دافئة.
                   </p>
 
                   <div className="flex flex-wrap items-center gap-4 pt-3">
@@ -412,7 +423,7 @@ export function StyleGuideClient() {
                       السمة النهارية <Bidi dir="ltr">(Light Theme)</Bidi>
                     </h2>
                     <p className="text-xs text-text-muted mt-1">
-                      صفحة عاجية دافئة (#F5EFE6) • نصوص بحبر داكن (#17120F) • لمسات شمبانيا ذهبية
+                      خلفية دافئة ناعمة • نصوص عميقة • لمسات وردية وذهبية
                     </p>
                   </div>
 
@@ -429,14 +440,14 @@ export function StyleGuideClient() {
                         >
                           <div
                             className="h-8 w-8 shrink-0 rounded-[2px] border border-border"
-                            style={{ backgroundColor: t.hex }}
+                            style={{ backgroundColor: t.value }}
                           />
                           <div className="flex flex-col min-w-0">
                             <span className="font-mono text-[11px] font-semibold text-text">
                               --{t.name}
                             </span>
                             <span className="text-[10px] text-text-muted truncate">
-                              {t.hex} • {t.desc}
+                              {t.desc}
                             </span>
                           </div>
                         </div>
@@ -850,7 +861,7 @@ export function StyleGuideClient() {
                       السمة الليلية الفاخرة <Bidi dir="ltr">(Dark Luxury)</Bidi>
                     </h2>
                     <p className="text-xs text-text-muted mt-1">
-                      حبر ليلي عميق (#17120F) • نصوص عاجية صريحة (#FBF8F3) • لمسات شمبانيا ذهبية (#B79A6B)
+                      خلفية ليلية عميقة • نصوص فاتحة • لمسات ذهبية دافئة
                     </p>
                   </div>
 
@@ -867,14 +878,14 @@ export function StyleGuideClient() {
                         >
                           <div
                             className="h-8 w-8 shrink-0 rounded-[2px] border border-border"
-                            style={{ backgroundColor: t.hex }}
+                            style={{ backgroundColor: t.value }}
                           />
                           <div className="flex flex-col min-w-0">
                             <span className="font-mono text-[11px] font-semibold text-text">
                               --{t.name}
                             </span>
                             <span className="text-[10px] text-text-muted truncate">
-                              {t.hex} • {t.desc}
+                              {t.desc}
                             </span>
                           </div>
                         </div>
