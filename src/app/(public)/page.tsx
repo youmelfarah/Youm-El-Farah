@@ -22,10 +22,7 @@ import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
 import { EmptyState } from "@/components/ui/empty-state";
-import { CloudinaryImage } from "@/components/ui/cloudinary-image";
-import { Placeholder } from "@/components/ui/placeholder";
 import { ProviderCard } from "@/components/marketplace/provider-card";
-import { BrandConfigHint } from "@/components/brand/brand-config-hint";
 import { HomeHero } from "@/components/home/HomeHero";
 import { JourneySection } from "@/components/home/JourneySection";
 
@@ -193,8 +190,6 @@ export default async function HomePage(props: HomePageProps = {}) {
     ],
   };
 
-  const hasHeroImage = isBrandConfigured(brand.heroImagePublicId);
-
   const providerCountsBySlug = Object.fromEntries(
     categoriesWithProviders.map((c) => [c.slug, c._count.providers])
   );
@@ -206,35 +201,8 @@ export default async function HomePage(props: HomePageProps = {}) {
         dangerouslySetInnerHTML={{ __html: safeJsonLdString(jsonLd) }}
       />
 
-      {/* 1. HERO (Dark Theme, Split Layout with Interactive 6-Category Wheel) */}
+      {/* 1. HERO (Flat Active-Group Light Tint, Split Layout with Interactive Wheel) */}
       <HomeHero
-        backgroundLayer={
-          hasHeroImage ? (
-            <CloudinaryImage
-              publicId={brand.heroImagePublicId!}
-              alt={brand.name.ar}
-              aspectRatio="auto"
-              containerClassName="absolute inset-0 h-full w-full"
-              preset="hero"
-              sizes="100vw"
-              priority
-              className="h-full w-full object-cover object-center opacity-85"
-            />
-          ) : (
-            <Placeholder
-              aspectRatio="16:9"
-              label="YOUM EL-FARAH"
-              className="h-full w-full rounded-none border-none opacity-20"
-            />
-          )
-        }
-        configHint={
-          !hasHeroImage ? (
-            <div className="absolute top-20 start-6 z-30 pointer-events-auto">
-              <BrandConfigHint field="heroImagePublicId" />
-            </div>
-          ) : undefined
-        }
         categories={categoriesWithProviders.map((c) => ({
           id: c.id,
           slug: c.slug,

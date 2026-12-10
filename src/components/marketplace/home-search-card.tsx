@@ -57,7 +57,7 @@ export function HomeSearchCard({
           <Select value={category} onValueChange={setCategory}>
             <SelectTrigger
               id="hero-category-select"
-              className="h-11 w-full text-xs font-medium bg-surface text-text min-h-[44px]"
+              className="h-11 w-full text-xs font-medium bg-surface-raised text-text min-h-[44px]"
             >
               <SelectValue placeholder={cardContent.categoryPlaceholder} />
             </SelectTrigger>
