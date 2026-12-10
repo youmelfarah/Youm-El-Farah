@@ -75,7 +75,7 @@ export function WeddingDatePicker({
       className={cn(
         "inline-flex items-center gap-2 rounded-[4px] border px-3 py-1.5 text-xs transition-colors",
         variant === "transparent"
-          ? "border-white/20 bg-black/40 text-white hover:bg-black/60"
+          ? "border-border-strong bg-surface-raised/90 text-text hover:bg-surface-muted"
           : "border-border bg-surface-raised text-text hover:bg-surface-muted",
         className
       )}

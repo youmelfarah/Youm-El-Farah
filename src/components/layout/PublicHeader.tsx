@@ -61,8 +61,6 @@ export function PublicHeader({
     return () => window.removeEventListener("scroll", handleScroll);
   }, [variant]);
 
-  const isEffectiveTransparent = variant === "transparent" && !isScrolled;
-
   const user = session?.user as
     | { name?: string | null; email?: string | null; role?: string | null }
     | undefined;
@@ -82,12 +80,9 @@ export function PublicHeader({
 
   return (
     <header
-      data-theme={isEffectiveTransparent ? "dark" : undefined}
       className={cn(
-        "sticky top-0 z-40 w-full transition-colors duration-200",
-        isEffectiveTransparent
-          ? "border-b border-white/10 bg-transparent text-white"
-          : "border-b border-border bg-surface/95 backdrop-blur-xs text-text"
+        "sticky top-0 z-40 w-full border-b border-border text-text transition-colors duration-200",
+        isScrolled ? "bg-surface/95 backdrop-blur-xs" : "bg-surface"
       )}
     >
       <Container className="flex h-16 items-center justify-between gap-3">
@@ -110,11 +105,7 @@ export function PublicHeader({
                 className={cn(
                   "min-h-[44px] inline-flex items-center text-sm transition-colors relative py-1",
                   active
-                    ? isEffectiveTransparent
-                      ? "text-accent-text font-semibold"
-                      : "text-text font-semibold border-b-2 border-accent-text"
-                    : isEffectiveTransparent
-                    ? "text-white/80 hover:text-white"
+                    ? "text-primary font-semibold border-b-2 border-primary"
                     : "text-text-muted hover:text-text"
                 )}
                 aria-current={active ? "page" : undefined}
@@ -132,10 +123,7 @@ export function PublicHeader({
             asChild
             variant="secondary"
             size="sm"
-            className={cn(
-              "hidden sm:inline-flex text-xs min-h-[44px]",
-              isEffectiveTransparent && "border-white/20 text-white hover:bg-white/10 hover:text-white"
-            )}
+            className="hidden sm:inline-flex text-xs min-h-[44px]"
           >
             <Link href="/join">{navigationContent.header.actions.join}</Link>
           </Button>
@@ -148,12 +136,9 @@ export function PublicHeader({
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button
-                    variant={isEffectiveTransparent ? "outline" : "secondary"}
+                    variant="secondary"
                     size="sm"
-                    className={cn(
-                      "min-h-[44px] gap-2 text-xs",
-                      isEffectiveTransparent && "border-white/20 text-white hover:bg-white/10 hover:text-white"
-                    )}
+                    className="min-h-[44px] gap-2 text-xs"
                     aria-label="قائمة الحساب"
                   >
                     <User className="h-4 w-4" weight="light" />
@@ -246,12 +231,9 @@ export function PublicHeader({
             ) : (
               <Button
                 asChild
-                variant={isEffectiveTransparent ? "outline" : "ghost"}
+                variant="ghost"
                 size="sm"
-                className={cn(
-                  "text-xs min-h-[44px]",
-                  isEffectiveTransparent && "border-white/20 text-white hover:bg-white/10 hover:text-white"
-                )}
+                className="text-xs min-h-[44px]"
               >
                 <Link href="/login">{navigationContent.header.actions.login}</Link>
               </Button>
@@ -262,12 +244,9 @@ export function PublicHeader({
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
               <Button
-                variant={isEffectiveTransparent ? "outline" : "ghost"}
+                variant="ghost"
                 size="icon"
-                className={cn(
-                  "md:hidden h-11 w-11 min-h-[44px] min-w-[44px]",
-                  isEffectiveTransparent && "border-white/20 text-white hover:bg-white/10"
-                )}
+                className="md:hidden h-11 w-11 min-h-[44px] min-w-[44px]"
                 aria-label="فتح القائمة الرئيسية"
               >
                 <List className="h-5 w-5" weight="light" />
@@ -295,8 +274,8 @@ export function PublicHeader({
                       className={cn(
                         "flex min-h-[44px] items-center border-b border-border/50 text-sm transition-colors",
                         active
-                          ? "text-accent-text font-semibold ps-2 border-accent-text/60"
-                          : "text-text hover:text-accent-text"
+                          ? "text-primary font-semibold ps-2 border-primary/60"
+                          : "text-text hover:text-primary"
                       )}
                       aria-current={active ? "page" : undefined}
                     >
