@@ -1,6 +1,10 @@
+"use client";
+
+import { useT } from "@/i18n/client";
+import { translateDeep } from "@/i18n/translate";
 import Image from "next/image";
-import Link from "next/link";
-import { FEATURED_CATEGORIES } from "@/content/home";
+import Link from "@/i18n/link";
+import { FEATURED_CATEGORIES as FEATURED_CATEGORIES_SRC } from "@/content/home";
 import { cn } from "@/lib/cn";
 import { providerCountText } from "@/lib/provider-count";
 
@@ -10,6 +14,8 @@ export interface ServicePanelsProps {
 }
 
 export function ServicePanels({ counts, weddingDate }: ServicePanelsProps) {
+  const t = useT();
+  const FEATURED_CATEGORIES = translateDeep(FEATURED_CATEGORIES_SRC, t);
   const query = weddingDate ? `?date=${encodeURIComponent(weddingDate)}` : "";
 
   // Categories with providers come first; the order inside each count stays editorial
@@ -57,7 +63,7 @@ export function ServicePanels({ counts, weddingDate }: ServicePanelsProps) {
               >
                 {category.label}
               </span>
-              <span className="text-sm">{providerCountText(counts[category.slug] ?? 0)}</span>
+              <span className="text-sm">{providerCountText(counts[category.slug] ?? 0, t)}</span>
             </span>
           </Link>
         );

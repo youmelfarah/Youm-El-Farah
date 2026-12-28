@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useRouter } from "next/navigation";
+import { useLocalizedRouter as useRouter } from "@/i18n/client";
 import { Button } from "@/components/ui/button";
 import { clearWeddingDate } from "@/lib/wedding-date";
 

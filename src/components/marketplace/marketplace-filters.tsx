@@ -1,9 +1,12 @@
 "use client";
 
+import { translateDeep } from "@/i18n/translate";
+import { useT } from "@/i18n/client";
 import * as React from "react";
-import { useRouter, usePathname } from "next/navigation";
+import { useLocalizedRouter as useRouter } from "@/i18n/client";
+import { useLocalizedPathname as usePathname } from "@/i18n/client";
 import { MagnifyingGlass, SlidersHorizontal } from "@phosphor-icons/react";
-import { DISTRICT_OPTIONS } from "@/lib/districts";
+import { DISTRICT_OPTIONS as DISTRICT_OPTIONS_SRC } from "@/lib/districts";
 import { providerCountText } from "@/lib/provider-count";
 import { clearWeddingDate } from "@/lib/wedding-date";
 import { cn } from "@/lib/cn";
@@ -11,14 +14,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   Select,
-  SelectContent,
+  SelectContent as SelectContent_SRC,
   SelectItem,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
 import {
   Sheet,
-  SheetContent,
+  SheetContent as SheetContent_SRC,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
@@ -35,7 +38,7 @@ export interface MarketplaceFiltersProps {
 
 type Sort = NonNullable<ValidatedListingParams["sort"]>;
 
-const SORT_OPTIONS: { value: Sort; label: string }[] = [
+const SORT_OPTIONS_SRC: { value: Sort; label: string }[] = [
   { value: "rating", label: "الأعلى تقييماً" },
   { value: "newest", label: "الأحدث" },
   { value: "price_asc", label: "السعر من الأقل" },
@@ -71,6 +74,11 @@ export function MarketplaceFilters({
   cookieDate,
   children,
 }: MarketplaceFiltersProps) {
+  const t = useT();
+  const SelectContent = translateDeep(SelectContent_SRC, t);
+  const DISTRICT_OPTIONS = translateDeep(DISTRICT_OPTIONS_SRC, t);
+  const SheetContent = translateDeep(SheetContent_SRC, t);
+  const SORT_OPTIONS = translateDeep(SORT_OPTIONS_SRC, t);
   const router = useRouter();
   const pathname = usePathname();
   const [sheetOpen, setSheetOpen] = React.useState(false);
@@ -120,7 +128,7 @@ export function MarketplaceFilters({
   const renderForm = (id: string, layout: string) => (
     <form
       role="search"
-      aria-label="فلترة مقدمين الخدمة"
+      aria-label={t("فلترة مقدمين الخدمة")}
       onSubmit={(e) => {
         e.preventDefault();
         apply();
@@ -128,29 +136,25 @@ export function MarketplaceFilters({
       className={layout}
     >
       <div className="flex min-w-0 flex-col gap-1.5">
-        <label htmlFor={`${id}-q`} className={LABEL}>
-          الاسم
-        </label>
+        <label htmlFor={`${id}-q`} className={LABEL}>{t("الاسم")}</label>
         <Input
           id={`${id}-q`}
           type="search"
           value={values.q}
           onChange={(e) => update({ q: e.target.value })}
-          placeholder="اسم القاعة أو المصور"
+          placeholder={t("اسم القاعة أو المصور")}
           className={cn(FIELD, "placeholder:text-text-muted")}
         />
       </div>
 
       <div className="flex min-w-0 flex-col gap-1.5">
-        <label htmlFor={`${id}-district`} className={LABEL}>
-          المركز
-        </label>
+        <label htmlFor={`${id}-district`} className={LABEL}>{t("المركز")}</label>
         <Select value={values.district} onValueChange={(district) => apply({ district })}>
           <SelectTrigger id={`${id}-district`} className={cn(FIELD, "whitespace-nowrap")}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="ALL">كل المراكز</SelectItem>
+            <SelectItem value="ALL">{t("كل المراكز")}</SelectItem>
             {DISTRICT_OPTIONS.map((d) => (
               <SelectItem key={d.value} value={d.value}>
                 {d.label}
@@ -161,7 +165,7 @@ export function MarketplaceFilters({
       </div>
 
       <div className="flex min-w-0 flex-col gap-1.5 [&>div]:w-full">
-        <span className={LABEL}>يوم الفرح</span>
+        <span className={LABEL}>{t("يوم الفرح##date")}</span>
         <WeddingDatePicker
           currentDate={values.date}
           onSelectDate={(date) => apply({ date })}
@@ -172,15 +176,15 @@ export function MarketplaceFilters({
       </div>
 
       <fieldset className="flex min-w-0 flex-col gap-1.5">
-        <legend className={cn(LABEL, "mb-1.5")}>السعر بالجنيه</legend>
+        <legend className={cn(LABEL, "mb-1.5")}>{t("السعر بالجنيه")}</legend>
         <div className="grid grid-cols-2 gap-2">
           <Input
             type="number"
             inputMode="numeric"
             min={0}
             max={1000000}
-            aria-label="أقل سعر"
-            placeholder="من"
+            aria-label={t("أقل سعر")}
+            placeholder={t("من")}
             value={values.minPrice}
             onChange={(e) => update({ minPrice: e.target.value })}
             className={cn(FIELD, "placeholder:text-text-muted")}
@@ -190,8 +194,8 @@ export function MarketplaceFilters({
             inputMode="numeric"
             min={0}
             max={1000000}
-            aria-label="أعلى سعر"
-            placeholder="لحد"
+            aria-label={t("أعلى سعر")}
+            placeholder={t("لحد")}
             value={values.maxPrice}
             onChange={(e) => update({ maxPrice: e.target.value })}
             className={cn(FIELD, "placeholder:text-text-muted")}
@@ -200,9 +204,7 @@ export function MarketplaceFilters({
       </fieldset>
 
       <Button type="submit" size="lg" className="h-12 min-h-12 gap-2 text-base font-semibold">
-        <MagnifyingGlass className="h-4 w-4 shrink-0" weight="bold" aria-hidden="true" />
-        شوفي النتايج
-      </Button>
+        <MagnifyingGlass className="h-4 w-4 shrink-0" weight="bold" aria-hidden="true" />{t("شوفي النتايج")}</Button>
     </form>
   );
 
@@ -211,9 +213,7 @@ export function MarketplaceFilters({
       type="button"
       onClick={reset}
       className="inline-flex min-h-11 items-center text-primary underline underline-offset-8 hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-    >
-      امسحي الفلاتر
-    </button>
+    >{t("امسحي الفلاتر")}</button>
   );
 
   return (
@@ -230,7 +230,7 @@ export function MarketplaceFilters({
       <div className="contents lg:my-7 lg:flex lg:items-center lg:justify-between">
         <div className="mt-4 flex flex-wrap items-center gap-x-6 lg:mt-0">
           <p aria-live="polite" className="text-lg font-semibold">
-            {totalCount === 0 ? "مفيش نتايج" : providerCountText(totalCount)}
+            {totalCount === 0 ? t("مفيش نتايج") : providerCountText(totalCount, t)}
           </p>
           <div className="hidden lg:block">{resetButton}</div>
         </div>
@@ -240,12 +240,12 @@ export function MarketplaceFilters({
             <SheetTrigger asChild>
               <Button variant="outline" className="h-12 flex-1 gap-2 text-base sm:flex-none lg:hidden">
                 <SlidersHorizontal className="h-5 w-5" weight="light" aria-hidden="true" />
-                {activeCount > 0 ? `الفلاتر (${activeCount})` : "الفلاتر"}
+                {activeCount > 0 ? t("الفلاتر ({0})", activeCount) : t("الفلاتر")}
               </Button>
             </SheetTrigger>
             <SheetContent side="bottom" onOpenAutoFocus={(e) => e.preventDefault()} className="max-h-[90vh] overflow-y-auto rounded-t-[8px] p-5">
               <SheetHeader className="pb-2">
-                <SheetTitle className="text-xl font-bold text-text">الفلاتر</SheetTitle>
+                <SheetTitle className="text-xl font-bold text-text">{t("الفلاتر")}</SheetTitle>
               </SheetHeader>
               {renderForm("sheet", "flex flex-col gap-5 py-3")}
               {resetButton}
@@ -255,7 +255,7 @@ export function MarketplaceFilters({
           {totalCount > 1 && (
           <Select value={values.sort} onValueChange={(sort) => apply({ sort: sort as Sort })}>
             <SelectTrigger
-              aria-label="الترتيب"
+              aria-label={t("الترتيب")}
               className="h-12 flex-1 whitespace-nowrap text-base sm:w-[190px] sm:flex-none"
             >
               <SelectValue />

@@ -1,5 +1,6 @@
+import { getRequestT } from "@/i18n/request";
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidateLocalizedPath } from "@/i18n/revalidate";
 import { z } from "zod";
 import { getSession } from "@/lib/auth-helpers";
 import { prisma } from "@/lib/prisma";
@@ -29,10 +30,11 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const t = await getRequestT();
   const session = await getSession();
   if (!session?.user?.id) {
     return NextResponse.json(
-      { error: "سجّلي دخولك بجوجل علشان تكملي", code: "UNAUTHENTICATED" },
+      { error: t("سجّلي دخولك بجوجل علشان تكملي"), code: "UNAUTHENTICATED" },
       { status: 401 }
     );
   }
@@ -40,7 +42,7 @@ export async function POST(request: Request) {
   const role = (session.user as { role?: string }).role;
   if (role !== "VISITOR") {
     return NextResponse.json(
-      { error: "المفضلة متاحة لحسابات الزائرات فقط", code: "FORBIDDEN" },
+      { error: t("المفضلة متاحة لحسابات الزائرات فقط"), code: "FORBIDDEN" },
       { status: 403 }
     );
   }
@@ -52,7 +54,7 @@ export async function POST(request: Request) {
   );
   if (!limit.allowed) {
     return NextResponse.json(
-      { error: "تم تجاوز الحد اليومي لتحديث المفضلة. حاولي لاحقاً." },
+      { error: t("تم تجاوز الحد اليومي لتحديث المفضلة. حاولي لاحقاً.") },
       { status: 429 }
     );
   }
@@ -61,13 +63,13 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "طلب غير صالح" }, { status: 400 });
+    return NextResponse.json({ error: t("طلب غير صالح") }, { status: 400 });
   }
 
   const parsed = toggleSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.issues[0]?.message ?? "بيانات غير صالحة" },
+      { error: t(parsed.error.issues[0]?.message ?? "بيانات غير صالحة") },
       { status: 400 }
     );
   }
@@ -91,8 +93,8 @@ export async function POST(request: Request) {
         },
       },
     });
-    revalidatePath("/account/favorites");
-    revalidatePath("/account");
+    revalidateLocalizedPath("/account/favorites");
+    revalidateLocalizedPath("/account");
     return NextResponse.json({ ok: true, favorited: false });
   }
 
@@ -107,7 +109,7 @@ export async function POST(request: Request) {
 
   if (!provider) {
     return NextResponse.json(
-      { error: "مقدم الخدمة غير متاح حالياً" },
+      { error: t("مقدم الخدمة غير متاح حالياً") },
       { status: 404 }
     );
   }
@@ -119,7 +121,7 @@ export async function POST(request: Request) {
     },
   });
 
-  revalidatePath("/account/favorites");
-  revalidatePath("/account");
+  revalidateLocalizedPath("/account/favorites");
+  revalidateLocalizedPath("/account");
   return NextResponse.json({ ok: true, favorited: true });
 }

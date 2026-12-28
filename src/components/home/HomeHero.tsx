@@ -1,3 +1,8 @@
+"use client";
+
+import { useT } from "@/i18n/client";
+import { translateDeep } from "@/i18n/translate";
+import type { TFunction } from "@/i18n/translate";
 import Image from "next/image";
 import {
   HomeSearchCard,
@@ -5,7 +10,7 @@ import {
 } from "@/components/marketplace/home-search-card";
 import { BridalVeil } from "@/components/home/BridalVeil";
 import { ScallopEdge } from "@/components/ui/scallop-edge";
-import { homeContent } from "@/content/home";
+import { homeContent as homeContent_SRC } from "@/content/home";
 
 export interface HomeHeroProps {
   categories: HomeSearchCategory[];
@@ -14,14 +19,16 @@ export interface HomeHeroProps {
   daysLeft: number | null;
 }
 
-function countdownText(days: number): string {
-  if (days <= 0) return "النهارده فرحك، ألف مبروك";
-  if (days === 1) return "فرحك بكرة، ألف مبروك";
-  if (days === 2) return "فاضل على فرحك يومين";
-  return `فاضل على فرحك ${days} ${days <= 10 ? "أيام" : "يوم"}`;
+function countdownText(t: TFunction, days: number): string {
+  if (days <= 0) return t("النهارده فرحك، ألف مبروك");
+  if (days === 1) return t("فرحك بكرة، ألف مبروك");
+  if (days === 2) return t("فاضل على فرحك يومين");
+  return t("فاضل على فرحك {0} {1}", days, days <= 10 ? t("أيام") : t("يوم"));
 }
 
 export function HomeHero({ categories, weddingDate, daysLeft }: HomeHeroProps) {
+  const t = useT();
+  const homeContent = translateDeep(homeContent_SRC, t);
   const { hero } = homeContent;
 
   return (
@@ -30,7 +37,7 @@ export function HomeHero({ categories, weddingDate, daysLeft }: HomeHeroProps) {
       className="relative -mt-16 w-full overflow-hidden bg-surface lg:flex lg:min-h-[max(100svh,40rem)] lg:items-center"
     >
       {/* Photo: short band on phones, everything under the header on desktop */}
-      <div className="relative mt-16 h-[34svh] min-h-[230px] lg:absolute lg:-left-[9%] lg:bottom-0 lg:right-0 lg:top-16 lg:mt-0 lg:h-auto">
+      <div className="relative mt-16 h-[34svh] min-h-[230px] lg:absolute lg:-left-[9%] lg:bottom-0 lg:right-0 lg:top-16 lg:mt-0 lg:h-auto ltr:lg:left-0 ltr:lg:-right-[9%] ltr:lg:-scale-x-100">
         <Image
           src="/images/home/hero-couple.webp"
           alt={hero.imageAlt}
@@ -62,13 +69,13 @@ export function HomeHero({ categories, weddingDate, daysLeft }: HomeHeroProps) {
 
           {daysLeft !== null && (
             <p className="mt-4 text-lg font-semibold text-primary lg:text-xl">
-              {countdownText(daysLeft)}
+              {countdownText(t, daysLeft)}
             </p>
           )}
         </div>
       </div>
 
-      <BridalVeil className="absolute inset-x-0 top-16 z-10 h-[max(34svh,230px)] w-full lg:h-[calc(100%-4rem)]" />
+      <BridalVeil className="absolute inset-x-0 top-16 z-10 h-[max(34svh,230px)] w-full lg:h-[calc(100%-4rem)] ltr:-scale-x-100" />
     </section>
   );
 }

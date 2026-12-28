@@ -1,8 +1,12 @@
 "use client";
 
+import { translateDeep } from "@/i18n/translate";
+import { useT } from "@/i18n/client";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import * as React from "react";
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import Link from "@/i18n/link";
+import { useLocalizedRouter as useRouter } from "@/i18n/client";
+import { useLocalizedPathname as usePathname } from "@/i18n/client";
 import {
   List,
   User,
@@ -17,14 +21,14 @@ import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
-  SheetContent,
+  SheetContent as SheetContent_SRC,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
 import {
   DropdownMenu,
-  DropdownMenuContent,
+  DropdownMenuContent as DropdownMenuContent_SRC,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -32,7 +36,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Container } from "@/components/ui/container";
 import { useSession, signOut } from "@/lib/auth-client";
-import { navigationContent } from "@/content/navigation";
+import { navigationContent as navigationContent_SRC } from "@/content/navigation";
 import { cn } from "@/lib/cn";
 
 export interface PublicHeaderProps {
@@ -47,6 +51,10 @@ export function PublicHeader({
   initialWeddingDate: _initialWeddingDate,
   over = "dark",
 }: PublicHeaderProps) {
+  const t = useT();
+  const navigationContent = translateDeep(navigationContent_SRC, t);
+  const DropdownMenuContent = translateDeep(DropdownMenuContent_SRC, t);
+  const SheetContent = translateDeep(SheetContent_SRC, t);
   const pathname = usePathname();
   const router = useRouter();
   const { data: session, isPending } = useSession();
@@ -100,7 +108,7 @@ export function PublicHeader({
 
         {/* Desktop Nav Links */}
         <nav
-          aria-label="القائمة الرئيسية"
+          aria-label={t("القائمة الرئيسية")}
           className="hidden md:flex items-center gap-8 text-base"
         >
           {navLinks.map((link) => {
@@ -125,6 +133,8 @@ export function PublicHeader({
 
         {/* Header Right Actions */}
         <div className="flex items-center gap-2 sm:gap-3">
+          <LanguageSwitcher />
+
           {/* Join CTA Button (Desktop) */}
           <Button
             asChild
@@ -146,11 +156,11 @@ export function PublicHeader({
                     variant="secondary"
                     size="sm"
                     className="min-h-11 gap-2 text-xs"
-                    aria-label="قائمة الحساب"
+                    aria-label={t("قائمة الحساب")}
                   >
                     <User className="h-4 w-4" weight="light" />
                     <span className="max-w-[110px] truncate">
-                      {user.name || user.email || "حسابي"}
+                      {user.name || user.email || t("حسابي")}
                     </span>
                     <CaretDown className="h-3 w-3 opacity-60" />
                   </Button>
@@ -159,7 +169,7 @@ export function PublicHeader({
                   <DropdownMenuLabel className="font-normal border-b border-border pb-2 mb-1">
                     <div className="flex flex-col space-y-1">
                       <p className="text-sm font-semibold text-text leading-none">
-                        {user.name || "مستخدم مسجل"}
+                        {user.name || t("مستخدم مسجل")}
                       </p>
                       {user.email && (
                         <p className="text-xs text-text-muted leading-none mt-1 truncate">
@@ -254,7 +264,7 @@ export function PublicHeader({
                 variant="ghost"
                 size="icon"
                 className="md:hidden h-11 w-11 min-h-11 min-w-11"
-                aria-label="فتح القائمة الرئيسية"
+                aria-label={t("فتح القائمة الرئيسية")}
               >
                 <List className="h-5 w-5" weight="light" />
               </Button>
@@ -268,7 +278,7 @@ export function PublicHeader({
 
               {/* Navigation Links */}
               <nav
-                aria-label="روابط القائمة للجوال"
+                aria-label={t("روابط القائمة للجوال")}
                 className="flex flex-col gap-1"
               >
                 {navLinks.map((link) => {
@@ -305,7 +315,7 @@ export function PublicHeader({
                 ) : user ? (
                   <div className="flex flex-col gap-2 pt-2 border-t border-border/60">
                     <div className="px-1 py-1 text-xs">
-                      <p className="font-semibold text-text">{user.name || "مستخدم مسجل"}</p>
+                      <p className="font-semibold text-text">{user.name || t("مستخدم مسجل")}</p>
                       {user.email && (
                         <p className="text-xs text-text-muted truncate">{user.email}</p>
                       )}

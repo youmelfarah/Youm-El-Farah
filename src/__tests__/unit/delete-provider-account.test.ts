@@ -82,7 +82,7 @@ vi.mock("next/cache", () => ({
 }));
 
 vi.mock("next/headers", () => ({
-  headers: vi.fn(async () => new Headers()),
+  headers: vi.fn(async () => new Headers({ "x-locale": "ar" })),
 }));
 
 vi.mock("@/lib/auth", () => ({
@@ -142,7 +142,7 @@ vi.mock("@/lib/cloudinary", async () => {
   };
 });
 
-import { deleteProviderAccountAction } from "@/app/admin/provider-accounts/actions";
+import { deleteProviderAccountAction } from "@/app/[lang]/admin/provider-accounts/actions";
 
 describe("deleteProviderAccountAction", () => {
   beforeEach(() => {
@@ -286,7 +286,8 @@ describe("deleteProviderAccountAction", () => {
       },
     });
     expect(mockDestroyCloudinaryImage).not.toHaveBeenCalled();
-    expect(mockRevalidatePath).toHaveBeenCalledWith("/admin/provider-accounts");
+    expect(mockRevalidatePath).toHaveBeenCalledWith("/en/admin/provider-accounts", undefined);
+    expect(mockRevalidatePath).toHaveBeenCalledWith("/ar/admin/provider-accounts", undefined);
   });
 
   it("deletes provider and user records in strict FK order, removes Cloudinary assets post-commit, and logs audit", async () => {
@@ -406,7 +407,8 @@ describe("deleteProviderAccountAction", () => {
       },
     });
 
-    expect(mockRevalidatePath).toHaveBeenCalledWith("/admin/provider-accounts");
+    expect(mockRevalidatePath).toHaveBeenCalledWith("/en/admin/provider-accounts", undefined);
+    expect(mockRevalidatePath).toHaveBeenCalledWith("/ar/admin/provider-accounts", undefined);
     expect(mockRevalidateProvider).toHaveBeenCalledWith(
       "full-provider",
       "prov-1"

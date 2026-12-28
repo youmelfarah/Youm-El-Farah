@@ -1,8 +1,9 @@
 "use client";
 
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import * as React from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "@/i18n/link";
+import { useLocalizedPathname as usePathname } from "@/i18n/client";
 import { List } from "@phosphor-icons/react";
 import { useSession } from "@/lib/auth-client";
 import { LogoutButton } from "@/components/logout-button";
@@ -46,6 +47,7 @@ export function SiteHeader() {
     <header className="border-b border-border bg-surface-raised sticky top-0 z-40">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
         <Logo href="/" variant="horizontal" size="sm" />
+        <LanguageSwitcher className="ms-auto" />
 
         {/* Desktop Navigation (>= 640px) */}
         <nav aria-label="التنقل الرئيسي" className="hidden sm:flex items-center gap-3">

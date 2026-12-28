@@ -1,8 +1,11 @@
 "use client";
 
+import { translateDeep } from "@/i18n/translate";
+import { useT } from "@/i18n/client";
 import * as React from "react";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import Link from "@/i18n/link";
+import { useSearchParams } from "next/navigation";
+import { useLocalizedRouter as useRouter } from "@/i18n/client";
 import type { ReviewStatus } from "@prisma/client";
 import {
   Flag,
@@ -24,7 +27,7 @@ import { Field } from "@/components/ui/field";
 import { EmptyState } from "@/components/ui/empty-state";
 import {
   Dialog,
-  DialogContent,
+  DialogContent as DialogContent_SRC,
   DialogDescription,
   DialogFooter,
   DialogHeader,
@@ -32,7 +35,7 @@ import {
 } from "@/components/ui/dialog";
 import {
   Pagination,
-  PaginationContent,
+  PaginationContent as PaginationContent_SRC,
   PaginationItem,
   PaginationLink,
   PaginationNext,
@@ -43,13 +46,13 @@ import { PhoneVerificationStep } from "@/components/phone/phone-verification-dia
 import {
   REVIEW_MAX_COMMENT_LENGTH,
   REVIEW_REPORT_MAX_REASON_LENGTH,
-  REVIEW_STATUS_LABELS_AR,
+  REVIEW_STATUS_LABELS_AR as REVIEW_STATUS_LABELS_AR_SRC,
 } from "@/lib/review-validation";
 import {
   deleteOwnReviewAction,
   reportReviewAction,
   submitReviewAction,
-} from "@/app/(public)/providers/[slug]/review-actions";
+} from "@/app/[lang]/(public)/providers/[slug]/review-actions";
 import { cn } from "@/lib/cn";
 
 export interface PublicReviewItem {
@@ -92,7 +95,7 @@ export interface ProviderReviewsSectionProps {
   };
 }
 
-const SORT_OPTIONS: Array<{
+const SORT_OPTIONS_SRC: Array<{
   value: "newest" | "highest" | "lowest";
   label: string;
 }> = [
@@ -117,6 +120,11 @@ export function ProviderReviewsSection({
   currentSort,
   viewer,
 }: ProviderReviewsSectionProps) {
+  const t = useT();
+  const REVIEW_STATUS_LABELS_AR = translateDeep(REVIEW_STATUS_LABELS_AR_SRC, t);
+  const SORT_OPTIONS = translateDeep(SORT_OPTIONS_SRC, t);
+  const PaginationContent = translateDeep(PaginationContent_SRC, t);
+  const DialogContent = translateDeep(DialogContent_SRC, t);
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -155,7 +163,7 @@ export function ProviderReviewsSection({
       if (isVisitor && !isOwnProvider) {
         setReviewDialogOpen(true);
       } else {
-        toast.info("التقييمات متاحة لحسابات الزائرات فقط");
+        toast.info(t("التقييمات متاحة لحسابات الزائرات فقط"));
       }
       const params = new URLSearchParams(searchParams.toString());
       params.delete("pendingAction");
@@ -175,8 +183,8 @@ export function ProviderReviewsSection({
     if (!isVisitor || isOwnProvider) {
       toast.error(
         isOwnProvider
-          ? "لا يمكنك تقييم حسابك كمقدم خدمة"
-          : "التقييمات متاحة لحسابات الزائرات فقط"
+          ? t("لا يمكنك تقييم حسابك كمقدم خدمة")
+          : t("التقييمات متاحة لحسابات الزائرات فقط")
       );
       return;
     }
@@ -190,7 +198,7 @@ export function ProviderReviewsSection({
   const handleSubmitReview = async (e: React.FormEvent) => {
     e.preventDefault();
     if (rating < 1 || rating > 5) {
-      setFormError("يرجى اختيار التقييم من 1 إلى 5 نجوم");
+      setFormError(t("يرجى اختيار التقييم من 1 إلى 5 نجوم"));
       return;
     }
     setSubmitting(true);
@@ -208,15 +216,15 @@ export function ProviderReviewsSection({
           setLoginDialogOpen(true);
           return;
         }
-        setFormError(res.error || "تعذر إرسال التقييم");
+        setFormError(res.error || t("تعذر إرسال التقييم"));
         return;
       }
-      const msg = res.message || "شكراً ليكِ! تقييمك هيظهر بعد المراجعة.";
+      const msg = res.message || t("شكراً ليكِ! تقييمك هيظهر بعد المراجعة.");
       setSubmittedMessage(msg);
       toast.success(msg);
       router.refresh();
     } catch {
-      setFormError("حدث خطأ أثناء إرسال التقييم");
+      setFormError(t("حدث خطأ أثناء إرسال التقييم"));
     } finally {
       setSubmitting(false);
     }
@@ -229,14 +237,14 @@ export function ProviderReviewsSection({
     try {
       const res = await deleteOwnReviewAction(viewer.existingReview.id);
       if (!res.ok) {
-        setFormError(res.error || "تعذر حذف التقييم");
+        setFormError(res.error || t("تعذر حذف التقييم"));
         return;
       }
-      toast.success("تم حذف تقييمك");
+      toast.success(t("تم حذف تقييمك"));
       setReviewDialogOpen(false);
       router.refresh();
     } catch {
-      setFormError("حدث خطأ أثناء حذف التقييم");
+      setFormError(t("حدث خطأ أثناء حذف التقييم"));
     } finally {
       setDeleting(false);
     }
@@ -264,13 +272,13 @@ export function ProviderReviewsSection({
         reason: reportReason,
       });
       if (!res.ok) {
-        setReportError(res.error || "تعذر إرسال البلاغ");
+        setReportError(res.error || t("تعذر إرسال البلاغ"));
         return;
       }
-      toast.success("تم استلام بلاغك وستراجعه الإدارة");
+      toast.success(t("تم استلام بلاغك وستراجعه الإدارة"));
       setReportTargetId(null);
     } catch {
-      setReportError("حدث خطأ أثناء إرسال البلاغ");
+      setReportError(t("حدث خطأ أثناء إرسال البلاغ"));
     } finally {
       setReporting(false);
     }
@@ -289,8 +297,8 @@ export function ProviderReviewsSection({
       <Container>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <SectionHeading
-            title="تقييمات العرائس"
-            description={`تجارب حقيقية وآراء موثقة حول ${providerName}.`}
+            title={t("تقييمات العرائس")}
+            description={t("تجارب حقيقية وآراء موثقة حول {0}.", providerName)}
           />
 
           <div className="flex flex-wrap items-center gap-3">
@@ -304,8 +312,7 @@ export function ProviderReviewsSection({
                     : "warning"
                 }
                 size="sm"
-              >
-                تقييمك: {REVIEW_STATUS_LABELS_AR[viewer.existingReview.status]}
+              >{t("تقييمك:")}{" "}{REVIEW_STATUS_LABELS_AR[viewer.existingReview.status]}
               </Badge>
             )}
             <Button
@@ -317,12 +324,12 @@ export function ProviderReviewsSection({
               {viewer.existingReview ? (
                 <>
                   <PencilSimple className="h-4 w-4" weight="light" />
-                  <span>تعديل تقييمك</span>
+                  <span>{t("تعديل تقييمك")}</span>
                 </>
               ) : (
                 <>
                   <Star className="h-4 w-4" weight="light" />
-                  <span>قيّمي تجربتك</span>
+                  <span>{t("قيّمي تجربتك")}</span>
                 </>
               )}
             </Button>
@@ -340,7 +347,7 @@ export function ProviderReviewsSection({
               <Rating value={averageRating} showScore={false} size="md" />
             </div>
             <p className="mt-2 text-xs text-text-muted">
-              {`بناءً على ${reviewCount} تقييم معتمد`}
+              {t("بناءً على {0} تقييم معتمد", reviewCount)}
             </p>
           </div>
 
@@ -375,13 +382,11 @@ export function ProviderReviewsSection({
         {/* Sort Bar */}
         {totalReviews > 0 && (
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs text-text-muted">
-              عرض {reviews.length} من أصل {totalReviews} تقييم
-            </p>
+            <p className="text-xs text-text-muted">{t("عرض {0} من أصل {1} تقييم", reviews.length, totalReviews)}</p>
             <div
               className="inline-flex items-center gap-1.5 rounded-[4px] border border-border bg-surface-raised p-1"
               role="group"
-              aria-label="ترتيب التقييمات"
+              aria-label={t("ترتيب التقييمات")}
             >
               {SORT_OPTIONS.map((opt) => {
                 const active = currentSort === opt.value;
@@ -412,10 +417,10 @@ export function ProviderReviewsSection({
               icon={<Star className="h-6 w-6" weight="light" />}
               title={
                 reviewCount > 0
-                  ? "لسه مفيش تقييمات مكتوبة."
-                  : "لسه مفيش تقييمات. كوني أول من تقيّم."
+                  ? t("لسه مفيش تقييمات مكتوبة.")
+                  : t("لسه مفيش تقييمات. كوني أول من تقيّم.")
               }
-              description="شاركي تجربتك لمساعدة العرائس في بني سويف على الاختيار."
+              description={t("شاركي تجربتك لمساعدة العرائس في بني سويف على الاختيار.")}
             />
           ) : (
             reviews.map((rev) => (
@@ -430,9 +435,7 @@ export function ProviderReviewsSection({
                         {rev.authorDisplayName}
                       </span>
                       {rev.isOwnReview && (
-                        <Badge variant="accent" size="sm">
-                          تقييمك
-                        </Badge>
+                        <Badge variant="accent" size="sm">{t("تقييمك")}</Badge>
                       )}
                     </div>
                     <p className="mt-0.5 text-xs text-text-muted tabular-nums">
@@ -449,10 +452,10 @@ export function ProviderReviewsSection({
                         size="sm"
                         onClick={() => handleOpenReport(rev.id)}
                         className="text-xs text-text-muted hover:text-danger gap-1 px-2 min-h-9"
-                        aria-label="إبلاغ عن التقييم"
+                        aria-label={t("إبلاغ عن التقييم")}
                       >
                         <Flag className="h-3.5 w-3.5" weight="light" />
-                        <span>إبلاغ</span>
+                        <span>{t("إبلاغ")}</span>
                       </Button>
                     )}
                   </div>
@@ -469,7 +472,7 @@ export function ProviderReviewsSection({
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <span className="inline-flex items-center gap-1.5 font-semibold text-text">
                         <ChatText className="h-3.5 w-3.5 text-accent-text" weight="light" />
-                        <span>رد {providerName}</span>
+                        <span>{t("رد {0}", providerName)}</span>
                       </span>
                       {rev.providerRepliedAtLabel && (
                         <span className="text-text-muted tabular-nums">
@@ -523,12 +526,12 @@ export function ProviderReviewsSection({
         <DialogContent className="max-w-lg">
           <DialogHeader>
             <DialogTitle>
-              {viewer.existingReview ? "تعديل تقييمك" : `قيّمي تجربتك مع ${providerName}`}
+              {viewer.existingReview ? t("تعديل تقييمك") : t("قيّمي تجربتك مع {0}", providerName)}
             </DialogTitle>
             <DialogDescription>
               {viewer.existingReview
-                ? "عند تعديل التقييم سيتم إرساله للمراجعة مجدداً قبل النشر."
-                : "تقييمك يساعد باقي العرائس ويُراجع قبل النشر لضمان المصداقية."}
+                ? t("عند تعديل التقييم سيتم إرساله للمراجعة مجدداً قبل النشر.")
+                : t("تقييمك يساعد باقي العرائس ويُراجع قبل النشر لضمان المصداقية.")}
             </DialogDescription>
           </DialogHeader>
 
@@ -543,9 +546,7 @@ export function ProviderReviewsSection({
                   type="button"
                   variant="primary"
                   onClick={() => setReviewDialogOpen(false)}
-                >
-                  حسناً
-                </Button>
+                >{t("حسناً")}</Button>
               </DialogFooter>
             </div>
           ) : needsPhoneStep ? (
@@ -560,12 +561,11 @@ export function ProviderReviewsSection({
             <form onSubmit={handleSubmitReview} className="space-y-5">
               {/* Keyboard-accessible 1-5 star selector */}
               <div className="space-y-2">
-                <label className="block text-sm font-medium text-text">
-                  التقييم <span className="text-danger">*</span>
+                <label className="block text-sm font-medium text-text">{t("التقييم")}{" "}<span className="text-danger">*</span>
                 </label>
                 <div
                   role="radiogroup"
-                  aria-label="اختاري عدد النجوم من 1 إلى 5"
+                  aria-label={t("اختاري عدد النجوم من 1 إلى 5")}
                   className="flex items-center gap-2"
                   dir="ltr"
                 >
@@ -577,7 +577,7 @@ export function ProviderReviewsSection({
                         type="button"
                         role="radio"
                         aria-checked={rating === starVal}
-                        aria-label={`${starVal} من 5 نجوم`}
+                        aria-label={t("{0} من 5 نجوم", starVal)}
                         onClick={() => setRating(starVal)}
                         onKeyDown={(e) => {
                           if (e.key === "ArrowRight" || e.key === "ArrowUp") {
@@ -603,21 +603,21 @@ export function ProviderReviewsSection({
                       </button>
                     );
                   })}
-                  <span className="ms-2 tabular-nums text-xs text-text-muted" dir="rtl">
-                    {rating > 0 ? `${rating} / 5` : "اختاري النجوم"}
+                  <span className="ms-2 tabular-nums text-xs text-text-muted">
+                    {rating > 0 ? `${rating} / 5` : t("اختاري النجوم")}
                   </span>
                 </div>
               </div>
 
               <Field
-                label="تعليقك (اختياري)"
+                label={t("تعليقك (اختياري)")}
                 htmlFor="review-comment"
-                helpText={`${comment.length} / ${REVIEW_MAX_COMMENT_LENGTH} حرف`}
+                helpText={t("{0} / {1} حرف", comment.length, REVIEW_MAX_COMMENT_LENGTH)}
               >
                 <Textarea
                   id="review-comment"
                   maxLength={REVIEW_MAX_COMMENT_LENGTH}
-                  placeholder="احكي عن تجربتك مع الخدمة والالتزام بالمواعيد والتعامل..."
+                  placeholder={t("احكي عن تجربتك مع الخدمة والالتزام بالمواعيد والتعامل...")}
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                 />
@@ -642,7 +642,7 @@ export function ProviderReviewsSection({
                     onClick={handleDeleteReview}
                   >
                     <Trash className="h-4 w-4" weight="light" />
-                    <span>حذف التقييم</span>
+                    <span>{t("حذف التقييم")}</span>
                   </Button>
                 ) : (
                   <span />
@@ -653,11 +653,9 @@ export function ProviderReviewsSection({
                     type="button"
                     variant="secondary"
                     onClick={() => setReviewDialogOpen(false)}
-                  >
-                    إلغاء
-                  </Button>
+                  >{t("إلغاء")}</Button>
                   <Button type="submit" variant="primary" loading={submitting}>
-                    {viewer.existingReview ? "حفظ التعديل" : "إرسال التقييم"}
+                    {viewer.existingReview ? t("حفظ التعديل") : t("إرسال التقييم")}
                   </Button>
                 </div>
               </DialogFooter>
@@ -675,23 +673,21 @@ export function ProviderReviewsSection({
       >
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>الإبلاغ عن تقييم</DialogTitle>
-            <DialogDescription>
-              وضّحي سبب البلاغ وستراجعه إدارة المنصة في أقرب وقت.
-            </DialogDescription>
+            <DialogTitle>{t("الإبلاغ عن تقييم")}</DialogTitle>
+            <DialogDescription>{t("وضّحي سبب البلاغ وستراجعه إدارة المنصة في أقرب وقت.")}</DialogDescription>
           </DialogHeader>
           <form onSubmit={handleSubmitReport} className="space-y-4">
             <Field
-              label="سبب البلاغ"
+              label={t("سبب البلاغ")}
               htmlFor="report-reason"
               required
-              helpText={`${reportReason.length} / ${REVIEW_REPORT_MAX_REASON_LENGTH} حرف`}
+              helpText={t("{0} / {1} حرف", reportReason.length, REVIEW_REPORT_MAX_REASON_LENGTH)}
             >
               <Textarea
                 id="report-reason"
                 maxLength={REVIEW_REPORT_MAX_REASON_LENGTH}
                 required
-                placeholder="مثال: محتوى غير لائق أو معلومات غير صحيحة..."
+                placeholder={t("مثال: محتوى غير لائق أو معلومات غير صحيحة...")}
                 value={reportReason}
                 onChange={(e) => setReportReason(e.target.value)}
               />
@@ -711,12 +707,8 @@ export function ProviderReviewsSection({
                 type="button"
                 variant="secondary"
                 onClick={() => setReportTargetId(null)}
-              >
-                إلغاء
-              </Button>
-              <Button type="submit" variant="primary" loading={reporting}>
-                إرسال البلاغ
-              </Button>
+              >{t("إلغاء")}</Button>
+              <Button type="submit" variant="primary" loading={reporting}>{t("إرسال البلاغ")}</Button>
             </DialogFooter>
           </form>
         </DialogContent>

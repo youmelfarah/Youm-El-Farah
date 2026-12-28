@@ -1,3 +1,4 @@
+import { getT } from "@/i18n/server";
 import { prisma } from "@/lib/prisma";
 import { buildProviderWhere } from "@/lib/provider-filters";
 import type { MarketplaceQueryResult, ValidatedListingParams } from "@/lib/marketplace-query";
@@ -32,6 +33,7 @@ export async function ListingView({
   cookieDate,
   result,
 }: ListingViewProps) {
+  const t = await getT();
   const { providers, totalCount, totalPages, currentPage, isDateExclusion, activeDate } = result;
 
   const categories = await prisma.category.findMany({
@@ -67,7 +69,7 @@ export async function ListingView({
         <MarketplaceFilters initialParams={params} totalCount={totalCount} cookieDate={cookieDate}>
           {providers.length > 0 ? (
             <>
-              <h2 className="sr-only">مقدمين الخدمة</h2>
+              <h2 className="sr-only">{t("مقدمين الخدمة")}</h2>
               <div className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3 lg:gap-y-14">
                 {providers.map((p, i) => (
                   <ProviderCard

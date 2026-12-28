@@ -1,10 +1,12 @@
 "use client";
 
+import { translateDeep } from "@/i18n/translate";
+import { useT } from "@/i18n/client";
 import * as React from "react";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 import {
-  ARABIC_MONTHS,
-  ARABIC_WEEKDAYS_SHORT,
+  ARABIC_MONTHS as ARABIC_MONTHS_SRC,
+  ARABIC_WEEKDAYS_SHORT as ARABIC_WEEKDAYS_SHORT_SRC,
   daysInMonth,
   formatYmd,
   getFirstWeekdayOffsetSaturdayStart,
@@ -26,6 +28,9 @@ export function WeddingDateCalendar({
   onSelectDate,
   className,
 }: WeddingDateCalendarProps) {
+  const t = useT();
+  const ARABIC_MONTHS = translateDeep(ARABIC_MONTHS_SRC, t);
+  const ARABIC_WEEKDAYS_SHORT = translateDeep(ARABIC_WEEKDAYS_SHORT_SRC, t);
   const todayStr = React.useMemo(() => getCairoTodayString(), []);
   const maxDateStr = React.useMemo(() => addMonthsToDateString(todayStr, 24), [todayStr]);
 
@@ -99,10 +104,10 @@ export function WeddingDateCalendar({
           size="icon"
           onClick={handlePrevMonth}
           disabled={!canGoPrev}
-          aria-label="الشهر السابق"
+          aria-label={t("الشهر السابق")}
           className="h-11 w-11 min-h-11 min-w-11"
         >
-          <CaretRight className="h-4 w-4" weight="bold" />
+          <CaretRight className="ltr:-scale-x-100 h-4 w-4" weight="bold" />
         </Button>
 
         <span className="font-bold text-sm text-text">
@@ -116,10 +121,10 @@ export function WeddingDateCalendar({
           size="icon"
           onClick={handleNextMonth}
           disabled={!canGoNext}
-          aria-label="الشهر التالي"
+          aria-label={t("الشهر التالي")}
           className="h-11 w-11 min-h-11 min-w-11"
         >
-          <CaretLeft className="h-4 w-4" weight="bold" />
+          <CaretLeft className="ltr:-scale-x-100 h-4 w-4" weight="bold" />
         </Button>
       </div>
 
@@ -136,7 +141,7 @@ export function WeddingDateCalendar({
       </div>
 
       {/* Day cells grid */}
-      <div className="grid grid-cols-7 gap-1 pt-1" role="grid" aria-label="تقويم تحديد يوم الفرح">
+      <div className="grid grid-cols-7 gap-1 pt-1" role="grid" aria-label={t("تقويم تحديد يوم الفرح")}>
         {Array.from({ length: leadingOffset }).map((_, i) => (
           <div key={`empty-${i}`} className="min-h-11 min-w-11" aria-hidden="true" />
         ))}

@@ -1,7 +1,10 @@
 "use client";
 
+import { useT } from "@/i18n/client";
 import * as React from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { useLocalizedRouter as useRouter } from "@/i18n/client";
+import { useLocalizedPathname as usePathname } from "@/i18n/client";
 import { Heart } from "@phosphor-icons/react";
 import { toast } from "sonner";
 import { useSession } from "@/lib/auth-client";
@@ -74,6 +77,7 @@ export function FavoriteButton({
   className,
   onRemoved,
 }: FavoriteButtonProps) {
+  const t = useT();
   const { data: session } = useSession();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -151,7 +155,7 @@ export function FavoriteButton({
             setLoginOpen(true);
             return;
           }
-          toast.error(data.error || "تعذر تحديث المفضلة");
+          toast.error(data.error || t("تعذر تحديث المفضلة"));
           return;
         }
 
@@ -159,7 +163,7 @@ export function FavoriteButton({
         setFavorited(nextState);
         setCachedFavorite(providerId, nextState);
         toast.success(
-          nextState ? "تمت الإضافة إلى المفضلة" : "تمت الإزالة من المفضلة"
+          nextState ? t("تمت الإضافة إلى المفضلة") : t("تمت الإزالة من المفضلة")
         );
         if (!nextState) {
           onRemoved?.();
@@ -168,7 +172,7 @@ export function FavoriteButton({
       } catch {
         setFavorited(previous);
         setCachedFavorite(providerId, previous);
-        toast.error("حدث خطأ في الاتصال. حاولي مرة أخرى.");
+        toast.error(t("حدث خطأ في الاتصال. حاولي مرة أخرى."));
       } finally {
         setPending(false);
       }
@@ -203,7 +207,7 @@ export function FavoriteButton({
       return;
     }
     if (userRole !== "VISITOR") {
-      toast.info("المفضلة متاحة لحسابات الزائرات فقط");
+      toast.info(t("المفضلة متاحة لحسابات الزائرات فقط"));
       return;
     }
     void executeToggle(false);
@@ -219,7 +223,7 @@ export function FavoriteButton({
           onClick={handleClick}
           disabled={pending}
           aria-pressed={favorited}
-          aria-label={favorited ? "إزالة من المفضلة" : "إضافة إلى المفضلة"}
+          aria-label={favorited ? t("إزالة من المفضلة") : t("إضافة إلى المفضلة")}
           className={cn(
             "min-h-11 gap-2",
             !favorited && "border-border-strong",
@@ -230,7 +234,7 @@ export function FavoriteButton({
             className={cn("h-4 w-4", favorited && "text-danger")}
             weight={favorited ? "fill" : "light"}
           />
-          <span>{favorited ? "في المفضلة" : "حفظ في المفضلة"}</span>
+          <span>{favorited ? t("في المفضلة") : t("حفظ في المفضلة")}</span>
         </Button>
 
         <LoginRequiredDialog
@@ -249,7 +253,7 @@ export function FavoriteButton({
         onClick={handleClick}
         disabled={pending}
         aria-pressed={favorited}
-        aria-label={favorited ? "إزالة من المفضلة" : "إضافة إلى المفضلة"}
+        aria-label={favorited ? t("إزالة من المفضلة") : t("إضافة إلى المفضلة")}
         className={cn(
           "flex h-10 w-10 items-center justify-center rounded-[4px] border border-border bg-surface-raised/95 text-text transition-colors cursor-pointer",
           "hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",

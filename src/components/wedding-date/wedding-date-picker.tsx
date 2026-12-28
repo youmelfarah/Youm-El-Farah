@@ -1,17 +1,19 @@
 "use client";
 
+import { translateDeep } from "@/i18n/translate";
+import { useT } from "@/i18n/client";
 import * as React from "react";
-import { useRouter } from "next/navigation";
+import { useLocalizedRouter as useRouter } from "@/i18n/client";
 import { CalendarHeart, X } from "@phosphor-icons/react";
 import {
   Popover,
   PopoverTrigger,
-  PopoverContent,
+  PopoverContent as PopoverContent_SRC,
 } from "@/components/ui/popover";
 import {
   Sheet,
   SheetTrigger,
-  SheetContent,
+  SheetContent as SheetContent_SRC,
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
@@ -41,6 +43,9 @@ export function WeddingDatePicker({
   variant = "solid",
   dateOnly = false,
 }: WeddingDatePickerProps) {
+  const t = useT();
+  const PopoverContent = translateDeep(PopoverContent_SRC, t);
+  const SheetContent = translateDeep(SheetContent_SRC, t);
   const router = useRouter();
   const [openDesktop, setOpenDesktop] = React.useState(false);
   const [openMobile, setOpenMobile] = React.useState(false);
@@ -85,14 +90,14 @@ export function WeddingDatePicker({
     >
       <CalendarHeart className="h-4 w-4 text-accent-text" weight="fill" />
       <span className="font-medium">
-        {!dateOnly && "يوم فرحك: "}
-        {formatArabicDateString(currentDate)}
+        {!dateOnly && t("يوم فرحك: ")}
+        {formatArabicDateString(currentDate, t)}
       </span>
       <button
         type="button"
         onClick={handleClear}
         disabled={isPending}
-        aria-label="مسح تاريخ الزفاف"
+        aria-label={t("مسح تاريخ الزفاف")}
         className="ms-1 flex h-6 w-6 items-center justify-center rounded-[2px] text-text-muted hover:text-danger hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <X className="h-3.5 w-3.5" weight="bold" />
@@ -105,7 +110,7 @@ export function WeddingDatePicker({
       className={cn("min-h-11 gap-2 text-xs", className)}
     >
       <CalendarHeart className="h-4 w-4" weight="light" />
-      <span>اختاري يوم فرحك</span>
+      <span>{t("اختاري يوم فرحك")}</span>
     </Button>
   );
 
@@ -125,15 +130,13 @@ export function WeddingDatePicker({
           </PopoverTrigger>
           <PopoverContent align="center" sideOffset={8} className="p-4">
             <div className="mb-2 pb-2 border-b border-border flex items-center justify-between">
-              <span className="text-xs font-semibold text-text">حددي تاريخ الزفاف</span>
+              <span className="text-xs font-semibold text-text">{t("حددي تاريخ الزفاف")}</span>
               {currentDate && (
                 <button
                   type="button"
                   onClick={handleClear}
                   className="text-xs text-text-muted hover:text-danger transition-colors"
-                >
-                  مسح التاريخ
-                </button>
+                >{t("مسح التاريخ")}</button>
               )}
             </div>
             <WeddingDateCalendar
@@ -158,9 +161,7 @@ export function WeddingDatePicker({
           </SheetTrigger>
           <SheetContent side="bottom" className="rounded-t-[12px] p-5 max-h-[90vh] overflow-y-auto">
             <SheetHeader className="pb-3 border-b border-border">
-              <SheetTitle className="text-base font-bold text-text">
-                اختاري يوم فرحكِ
-              </SheetTitle>
+              <SheetTitle className="text-base font-bold text-text">{t("اختاري يوم فرحكِ")}</SheetTitle>
             </SheetHeader>
             <div className="flex flex-col items-center justify-center pt-4">
               <WeddingDateCalendar
@@ -174,9 +175,7 @@ export function WeddingDatePicker({
                   size="sm"
                   onClick={handleClear}
                   className="mt-4 text-xs text-danger hover:text-danger min-h-11"
-                >
-                  مسح التاريخ المحدد
-                </Button>
+                >{t("مسح التاريخ المحدد")}</Button>
               )}
             </div>
           </SheetContent>

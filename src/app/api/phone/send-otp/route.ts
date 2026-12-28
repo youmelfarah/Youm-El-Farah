@@ -1,3 +1,4 @@
+import { getRequestT } from "@/i18n/request";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { AuthError, requireUser } from "@/lib/auth-helpers";
@@ -8,27 +9,28 @@ const sendOtpBodySchema = z.object({
 });
 
 export async function POST(request: Request) {
+  const t = await getRequestT();
   let session;
   try {
     session = await requireUser({ isServerAction: true });
   } catch (err) {
     if (err instanceof AuthError) {
-      return NextResponse.json({ error: err.message }, { status: 401 });
+      return NextResponse.json({ error: t(err.message) }, { status: 401 });
     }
-    return NextResponse.json({ error: "يجب تسجيل الدخول" }, { status: 401 });
+    return NextResponse.json({ error: t("يجب تسجيل الدخول") }, { status: 401 });
   }
 
   let body: unknown;
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "بيانات غير صالحة" }, { status: 400 });
+    return NextResponse.json({ error: t("بيانات غير صالحة") }, { status: 400 });
   }
 
   const parsed = sendOtpBodySchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.issues[0]?.message ?? "بيانات غير صالحة" },
+      { error: t(parsed.error.issues[0]?.message ?? "بيانات غير صالحة") },
       { status: 400 }
     );
   }

@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/i18n/client";
 import * as React from "react";
 import { Copy, Check } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
@@ -18,18 +19,19 @@ export function CopyReportButton({
   whatsapp,
   call,
 }: CopyReportButtonProps) {
+  const t = useT();
   const [copied, setCopied] = React.useState(false);
 
   const handleCopy = async () => {
-    const message = `أهلاً ${name}، ملخص آخر 30 يوم على يوم الفرح: ${views} زيارة لملفك، ${whatsapp} ضغطة تواصل واتساب، ${call} ضغطة اتصال.`;
+    const message = t("أهلاً {0}، ملخص آخر 30 يوم على يوم الفرح: {1} زيارة لملفك، {2} ضغطة تواصل واتساب، {3} ضغطة اتصال.", name, views, whatsapp, call);
     try {
       await navigator.clipboard.writeText(message);
       setCopied(true);
-      toast.success("تم نسخ التقرير الشهري بنجاح!");
+      toast.success(t("تم نسخ التقرير الشهري بنجاح!"));
       setTimeout(() => setCopied(false), 2500);
     } catch (err) {
       console.error("Failed to copy report:", err);
-      toast.error("فشل نسخ التقرير، يرجى المحاولة يدوياً.");
+      toast.error(t("فشل نسخ التقرير، يرجى المحاولة يدوياً."));
     }
   };
 
@@ -46,7 +48,7 @@ export function CopyReportButton({
       ) : (
         <Copy className="h-4 w-4" weight="light" />
       )}
-      <span>{copied ? "تم النسخ" : "نسخ تقرير شهري"}</span>
+      <span>{copied ? t("تم النسخ") : t("نسخ تقرير شهري")}</span>
     </Button>
   );
 }

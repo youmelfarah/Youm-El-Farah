@@ -1,13 +1,20 @@
-import Link from "next/link";
+"use client";
+
+import { useT } from "@/i18n/client";
+import { translateDeep } from "@/i18n/translate";
+import Link from "@/i18n/link";
 import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { ScallopEdge } from "@/components/ui/scallop-edge";
-import { navigationContent } from "@/content/navigation";
-import { brand, isBrandConfigured } from "@/lib/brand";
+import { navigationContent as navigationContent_SRC } from "@/content/navigation";
+import { brand as brand_SRC, isBrandConfigured } from "@/lib/brand";
 import { formatLocalPhone, normalizeWhatsAppDigits } from "@/lib/whatsapp";
 
 export function PublicFooter() {
+  const t = useT();
+  const navigationContent = translateDeep(navigationContent_SRC, t);
+  const brand = translateDeep(brand_SRC, t);
   const { footer } = navigationContent;
   const waDigits = isBrandConfigured(brand.whatsapp)
     ? normalizeWhatsAppDigits(brand.whatsapp)

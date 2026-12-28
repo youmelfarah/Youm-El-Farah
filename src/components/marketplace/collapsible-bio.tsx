@@ -1,11 +1,13 @@
 "use client";
 
+import { useT } from "@/i18n/client";
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 
 const BIO_COLLAPSE_THRESHOLD = 600;
 
 export function CollapsibleBio({ bio }: { bio: string }) {
+  const t = useT();
   const [expanded, setExpanded] = React.useState(false);
   const needsCollapse = bio.length > BIO_COLLAPSE_THRESHOLD;
 
@@ -30,7 +32,7 @@ export function CollapsibleBio({ bio }: { bio: string }) {
           aria-expanded={expanded}
           className="px-0 text-xs font-semibold text-accent-text hover:bg-transparent hover:underline"
         >
-          {expanded ? "عرض أقل" : "اقرأ المزيد"}
+          {expanded ? t("عرض أقل") : t("اقرأ المزيد")}
         </Button>
       )}
     </div>

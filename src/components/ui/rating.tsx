@@ -1,3 +1,6 @@
+"use client";
+
+import { useT } from "@/i18n/client";
 import * as React from "react";
 import { Star } from "@phosphor-icons/react/dist/ssr";
 import { cn } from "@/lib/cn";
@@ -19,13 +22,14 @@ export function Rating({
   className,
   ...props
 }: RatingProps) {
+  const t = useT();
   const stars = Array.from({ length: max }, (_, i) => i + 1);
   const iconSize = size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4";
 
   return (
     <div
       className={cn("inline-flex items-center gap-1.5 text-text", className)}
-      aria-label={`التقييم ${value} من ${max}`}
+      aria-label={t("التقييم {0} من {1}", value, max)}
       {...props}
     >
       <div className="flex items-center gap-0.5 text-star" dir="ltr">

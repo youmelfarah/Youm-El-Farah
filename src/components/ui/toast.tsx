@@ -1,13 +1,16 @@
 "use client";
 
 import { Toaster as Sonner, toast } from "sonner";
+import { useLocale } from "@/i18n/client";
+import { dirFor } from "@/i18n/config";
 
 type ToasterProps = React.ComponentProps<typeof Sonner>;
 
 export function Toaster({ ...props }: ToasterProps) {
+  const locale = useLocale();
   return (
     <Sonner
-      dir="rtl"
+      dir={dirFor(locale)}
       className="toaster group"
       toastOptions={{
         classNames: {

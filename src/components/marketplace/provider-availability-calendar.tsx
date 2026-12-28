@@ -1,7 +1,9 @@
 "use client";
 
+import { translateDeep } from "@/i18n/translate";
+import { useT } from "@/i18n/client";
 import * as React from "react";
-import { useRouter } from "next/navigation";
+import { useLocalizedRouter as useRouter } from "@/i18n/client";
 import {
   CaretLeft,
   CaretRight,
@@ -11,8 +13,8 @@ import {
   Info,
 } from "@phosphor-icons/react";
 import {
-  ARABIC_MONTHS,
-  ARABIC_WEEKDAYS_SHORT,
+  ARABIC_MONTHS as ARABIC_MONTHS_SRC,
+  ARABIC_WEEKDAYS_SHORT as ARABIC_WEEKDAYS_SHORT_SRC,
   daysInMonth,
   formatArabicDateString,
   formatYmd,
@@ -43,6 +45,9 @@ export function ProviderAvailabilityCalendar({
   phone,
   initialSelectedDate = null,
 }: ProviderAvailabilityCalendarProps) {
+  const t = useT();
+  const ARABIC_MONTHS = translateDeep(ARABIC_MONTHS_SRC, t);
+  const ARABIC_WEEKDAYS_SHORT = translateDeep(ARABIC_WEEKDAYS_SHORT_SRC, t);
   const router = useRouter();
   const todayStr = React.useMemo(() => getCairoTodayString(), []);
   const maxDateStr = React.useMemo(() => addMonthsToDateString(todayStr, 12), [todayStr]);
@@ -85,8 +90,8 @@ export function ProviderAvailabilityCalendar({
 
   const isSelectedDateBlocked = selectedDate ? blockedSet.has(selectedDate) : false;
   const whatsappUrl = selectedDate
-    ? buildWhatsAppUrl({ whatsapp, phone, date: selectedDate })
-    : buildWhatsAppUrl({ whatsapp, phone });
+    ? buildWhatsAppUrl({ whatsapp, phone, date: selectedDate }, t)
+    : buildWhatsAppUrl({ whatsapp, phone }, t);
 
   return (
     <div className="flex flex-col gap-6 rounded-[8px] border border-border bg-surface-raised p-5 sm:p-6">
@@ -98,10 +103,10 @@ export function ProviderAvailabilityCalendar({
           size="icon"
           onClick={() => setMonthOffset((m) => Math.max(0, m - 1))}
           disabled={!canGoPrev}
-          aria-label="الشهر السابق"
+          aria-label={t("الشهر السابق")}
           className="h-11 w-11 min-h-11 min-w-11"
         >
-          <CaretRight className="h-4 w-4" weight="bold" />
+          <CaretRight className="ltr:-scale-x-100 h-4 w-4" weight="bold" />
         </Button>
 
         <span className="font-bold text-base text-text">
@@ -114,10 +119,10 @@ export function ProviderAvailabilityCalendar({
           size="icon"
           onClick={() => setMonthOffset((m) => Math.min(11, m + 1))}
           disabled={!canGoNext}
-          aria-label="الشهر التالي"
+          aria-label={t("الشهر التالي")}
           className="h-11 w-11 min-h-11 min-w-11"
         >
-          <CaretLeft className="h-4 w-4" weight="bold" />
+          <CaretLeft className="ltr:-scale-x-100 h-4 w-4" weight="bold" />
         </Button>
       </div>
 
@@ -131,7 +136,7 @@ export function ProviderAvailabilityCalendar({
       </div>
 
       {/* Day Cells Grid */}
-      <div className="grid grid-cols-7 gap-1.5" role="grid" aria-label="تقويم التوافر">
+      <div className="grid grid-cols-7 gap-1.5" role="grid" aria-label={t("تقويم التوافر")}>
         {Array.from({ length: leadingOffset }).map((_, i) => (
           <div key={`empty-${i}`} className="min-h-11 min-w-11" aria-hidden="true" />
         ))}
@@ -154,7 +159,7 @@ export function ProviderAvailabilityCalendar({
               disabled={isDisabled}
               onClick={() => handleSelectDate(dateStr)}
               aria-label={`${day} ${ARABIC_MONTHS[currentMonth - 1]} ${currentYear}${
-                isBlocked ? " (محجوز)" : " (متاح)"
+                isBlocked ? t(" (محجوز)") : t(" (متاح)")
               }`}
               aria-selected={isSelected}
               className={cn(
@@ -170,7 +175,7 @@ export function ProviderAvailabilityCalendar({
             >
               <span>{day}</span>
               {isBlocked && !isSelected && (
-                <span className="text-xs text-danger leading-none">محجوز</span>
+                <span className="text-xs text-danger leading-none">{t("محجوز")}</span>
               )}
             </button>
           );
@@ -189,19 +194,19 @@ export function ProviderAvailabilityCalendar({
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-semibold text-sm text-text">
-                  {formatArabicDateString(selectedDate)}
+                  {formatArabicDateString(selectedDate, t)}
                 </span>
                 <Badge
                   variant={isSelectedDateBlocked ? "danger" : "success"}
                   size="sm"
                 >
-                  {isSelectedDateBlocked ? "محجوز" : "متاح للحجز"}
+                  {isSelectedDateBlocked ? t("محجوز") : t("متاح للحجز")}
                 </Badge>
               </div>
               <p className="text-xs text-text-muted mt-0.5">
                 {isSelectedDateBlocked
-                  ? "الموعد مسجل كمحجوز في جدول مقدم الخدمة، تواصلي معه للتأكد."
-                  : "الموعد متاح ومسجل كيوم زفافكِ، تواصلي لتأكيد الحجز."}
+                  ? t("الموعد مسجل كمحجوز في جدول مقدم الخدمة، تواصلي معه للتأكد.")
+                  : t("الموعد متاح ومسجل كيوم زفافكِ، تواصلي لتأكيد الحجز.")}
               </p>
             </div>
           </div>
@@ -216,7 +221,7 @@ export function ProviderAvailabilityCalendar({
             >
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                 <WhatsappLogo className="h-4 w-4" weight="fill" />
-                <span>تواصلي لتأكيد الموعد</span>
+                <span>{t("تواصلي لتأكيد الموعد")}</span>
               </a>
             </Button>
           )}
@@ -226,9 +231,7 @@ export function ProviderAvailabilityCalendar({
       {/* Note */}
       <div className="flex items-center gap-2 pt-2 border-t border-border text-xs text-text-muted">
         <Info className="h-4 w-4 text-accent-text shrink-0" />
-        <span>
-          التوافر بحسب ما سجله مقدم الخدمة، يرجى التواصل معه مباشرة للتأكيد النهائي.
-        </span>
+        <span>{t("التوافر بحسب ما سجله مقدم الخدمة، يرجى التواصل معه مباشرة للتأكيد النهائي.")}</span>
       </div>
     </div>
   );

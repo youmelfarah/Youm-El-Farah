@@ -1,11 +1,16 @@
 "use client";
 
+import { translateDeep } from "@/i18n/translate";
+import { useT } from "@/i18n/client";
+import { useLocale } from "@/i18n/client";
+import { localizeHref } from "@/i18n/config";
 import * as React from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { useLocalizedPathname as usePathname } from "@/i18n/client";
 import { authClient } from "@/lib/auth-client";
 import {
   Dialog,
-  DialogContent,
+  DialogContent as DialogContent_SRC,
   DialogDescription,
   DialogHeader,
   DialogTitle,
@@ -43,8 +48,11 @@ export function LoginRequiredDialog({
   pendingAction,
   returnTo,
 }: LoginRequiredDialogProps) {
+  const t = useT();
+  const DialogContent = translateDeep(DialogContent_SRC, t);
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const locale = useLocale();
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState("");
 
@@ -66,10 +74,10 @@ export function LoginRequiredDialog({
     try {
       await authClient.signIn.social({
         provider: "google",
-        callbackURL,
+        callbackURL: localizeHref(callbackURL, locale),
       });
     } catch {
-      setError("تعذر بدء تسجيل الدخول بحساب جوجل. حاولي مرة أخرى.");
+      setError(t("تعذر بدء تسجيل الدخول بحساب جوجل. حاولي مرة أخرى."));
       setLoading(false);
     }
   };
@@ -78,8 +86,8 @@ export function LoginRequiredDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>{description}</DialogDescription>
+          <DialogTitle>{t(title)}</DialogTitle>
+          <DialogDescription>{t(description)}</DialogDescription>
         </DialogHeader>
 
         <div className="space-y-3 pt-2">
@@ -108,7 +116,7 @@ export function LoginRequiredDialog({
                 d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
               />
             </svg>
-            <span>تسجيل الدخول بحساب جوجل</span>
+            <span>{t("تسجيل الدخول بحساب جوجل")}</span>
           </Button>
 
           {error && (

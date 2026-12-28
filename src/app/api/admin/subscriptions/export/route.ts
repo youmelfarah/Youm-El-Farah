@@ -1,3 +1,4 @@
+import { getRequestT } from "@/i18n/request";
 import { NextRequest, NextResponse } from "next/server";
 import { AuthError, requireRole } from "@/lib/auth-helpers";
 import { prisma } from "@/lib/prisma";
@@ -22,6 +23,7 @@ function escapeCsvField(field: string | number | null | undefined): string {
 }
 
 export async function GET(request: NextRequest) {
+  const t = await getRequestT();
   try {
     await requireRole("ADMIN");
   } catch (err) {
@@ -92,31 +94,31 @@ export async function GET(request: NextRequest) {
   }
 
   const stateLabels: Record<SubscriptionState, string> = {
-    ACTIVE: "نشط",
-    EXPIRING: "أوشك على الانتهاء",
-    EXPIRED: "منتهي",
-    FUTURE: "مستقبلي",
-    CANCELLED: "ملغي",
-    NONE: "بدون اشتراك",
+    ACTIVE: t("نشط"),
+    EXPIRING: t("أوشك على الانتهاء"),
+    EXPIRED: t("منتهي"),
+    FUTURE: t("مستقبلي"),
+    CANCELLED: t("ملغي"),
+    NONE: t("بدون اشتراك"),
   };
 
   const methodLabels: Record<string, string> = {
-    CASH: "نقداً",
-    INSTAPAY: "إنستاباي",
-    VODAFONE_CASH: "فودافون كاش",
-    OTHER: "أخرى",
+    CASH: t("نقداً"),
+    INSTAPAY: t("إنستاباي"),
+    VODAFONE_CASH: t("فودافون كاش"),
+    OTHER: t("أخرى"),
   };
 
   const BOM = "\uFEFF";
   const headers = [
-    "مقدم الخدمة",
-    "حالة الاشتراك",
-    "تاريخ البدء",
-    "آخر يوم مشمول",
-    "المبلغ بالجنيه",
-    "طريقة الدفع",
-    "ملاحظة الدفع",
-    "تاريخ التسجيل",
+    t("مقدم الخدمة"),
+    t("حالة الاشتراك"),
+    t("تاريخ البدء"),
+    t("آخر يوم مشمول"),
+    t("المبلغ بالجنيه"),
+    t("طريقة الدفع"),
+    t("ملاحظة الدفع"),
+    t("تاريخ التسجيل"),
   ];
 
   const rows = filtered.map(({ sub, provState }) => {
@@ -127,7 +129,7 @@ export async function GET(request: NextRequest) {
     const amountStr = sub.amountPaid !== null ? String(sub.amountPaid) : "";
     const methodStr = sub.paymentMethod ? methodLabels[sub.paymentMethod] || sub.paymentMethod : "";
     const noteStr = sub.paymentNote || "";
-    const createdStr = formatArabicDateString(toCairoDateString(sub.createdAt));
+    const createdStr = formatArabicDateString(toCairoDateString(sub.createdAt), t);
 
     return [
       escapeCsvField(providerName),
