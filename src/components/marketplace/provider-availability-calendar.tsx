@@ -104,7 +104,7 @@ export function ProviderAvailabilityCalendar({
           <CaretRight className="h-4 w-4" weight="bold" />
         </Button>
 
-        <span className="font-display font-bold text-base text-text">
+        <span className="font-bold text-base text-text">
           {ARABIC_MONTHS[currentMonth - 1]} {currentYear}
         </span>
 
@@ -158,19 +158,19 @@ export function ProviderAvailabilityCalendar({
               }`}
               aria-selected={isSelected}
               className={cn(
-                "min-h-11 min-w-11 flex flex-col items-center justify-center rounded-[4px] font-latin text-sm transition-colors relative",
+                "min-h-11 min-w-11 flex flex-col items-center justify-center rounded-[4px] tabular-nums text-sm transition-colors relative",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                isDisabled && "text-text-muted/30 opacity-40 cursor-not-allowed",
+                isDisabled && "text-text-muted opacity-50 cursor-not-allowed",
                 !isDisabled && isBlocked && "bg-surface-muted text-text-muted line-through hover:bg-surface-muted/80",
                 !isDisabled && !isBlocked && "hover:bg-surface-muted text-text font-medium cursor-pointer",
                 isSelected &&
-                  "bg-text text-text-inverse font-bold hover:bg-text hover:text-text-inverse line-through-none",
+                  "bg-primary text-on-primary font-bold hover:bg-primary-hover hover:text-on-primary no-underline",
                 isToday && !isSelected && "border border-accent-text"
               )}
             >
               <span>{day}</span>
               {isBlocked && !isSelected && (
-                <span className="text-[9px] font-body text-danger leading-none">محجوز</span>
+                <span className="text-xs text-danger leading-none">محجوز</span>
               )}
             </button>
           );

@@ -64,7 +64,7 @@ export default function ChangePasswordPage() {
         <div className="flex flex-col items-center text-center gap-3">
           <Logo variant="stacked" size="md" />
           <div>
-            <h1 className="font-display text-2xl font-bold text-text">تغيير كلمة المرور</h1>
+            <h1 className="text-2xl font-bold text-text">تغيير كلمة المرور</h1>
             <p className="mt-1 text-xs text-text-muted">
               يجب تغيير كلمة المرور المؤقتة قبل المتابعة واستخدام لوحة التحكم
             </p>

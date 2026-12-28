@@ -48,10 +48,8 @@ export default async function JoinPage() {
       <PublicHeader variant="solid" initialWeddingDate={weddingDate} />
 
       <ListingHero
-        variant="plain"
-        scallop={false}
         title={joinContent.hero.title}
-        intro={{ description: joinContent.hero.lead, tint: "blush" }}
+        intro={joinContent.hero.intro}
       />
 
       {/* What the provider gets */}
@@ -69,16 +67,16 @@ export default async function JoinPage() {
       </section>
 
       {/* How to start */}
-      <section className="bg-tint-peach py-14 lg:py-16">
+      <section className="bg-tint-petal py-14 lg:py-16">
         <Container>
           <h2 className="font-bold">{joinContent.steps.title}</h2>
           <ol className="mt-8 grid list-none gap-8 p-0 md:grid-cols-3 md:gap-10 lg:mt-10">
             {joinContent.steps.list.map((step) => (
               <li key={step.number}>
-                <span aria-hidden="true" className="font-latin text-4xl font-medium text-accent-text">
+                <span aria-hidden="true" className="text-3xl font-bold tabular-nums text-primary">
                   {step.number}
                 </span>
-                <h3 className="mt-2 font-display text-2xl font-semibold text-primary">{step.title}</h3>
+                <h3 className="mt-1 text-xl font-semibold">{step.title}</h3>
                 <p className="mt-1 text-lg">{step.description}</p>
               </li>
             ))}

@@ -157,7 +157,7 @@ export function DataPagination({
   if (totalPages <= 1) {
     return (
       <div className={cn("flex items-center justify-between border-t border-border bg-surface-raised px-4 py-3 text-xs text-text-muted", className)}>
-        <span>إجمالي النتائج: <strong className="font-latin text-text">{totalItems}</strong></span>
+        <span>إجمالي النتائج: <strong className="tabular-nums text-text">{totalItems}</strong></span>
       </div>
     );
   }
@@ -173,7 +173,7 @@ export function DataPagination({
 
   return (
     <div className={cn("flex flex-wrap items-center justify-between gap-3 border-t border-border bg-surface-raised px-4 py-3 text-xs text-text-muted", className)}>
-      <div className="font-latin">
+      <div className="tabular-nums">
         عرض {startItem} إلى {endItem} من أصل {totalItems} نتيجة
       </div>
       <div className="flex items-center gap-2">
@@ -190,7 +190,7 @@ export function DataPagination({
           </span>
         )}
 
-        <span className="px-2 font-medium font-latin text-text">
+        <span className="px-2 font-medium tabular-nums text-text">
           صفحة {currentPage} من {totalPages}
         </span>
 

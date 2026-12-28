@@ -99,7 +99,7 @@ export function AdminNav({
                   <Icon className="h-4 w-4 shrink-0" weight={active ? "bold" : "light"} />
                   <span className="flex-1">{item.label}</span>
                   {item.badgeKey === "pendingReviews" && pendingReviewsCount > 0 && (
-                    <span className="rounded-[2px] bg-accent px-1.5 py-0.5 font-latin text-[11px] font-semibold text-accent-contrast">
+                    <span className="rounded-[2px] bg-accent px-1.5 py-0.5 tabular-nums text-xs font-semibold text-accent-contrast">
                       {pendingReviewsCount}
                     </span>
                   )}
@@ -120,7 +120,7 @@ export function AdminNav({
       <aside className="hidden h-screen w-64 shrink-0 flex-col border-e border-border bg-surface-raised p-5 md:flex">
         <div className="mb-6 flex flex-col gap-1 border-b border-border pb-5">
           <Logo href="/" variant="stacked" size="sm" />
-          <span className="font-latin text-[10px] uppercase tracking-widest text-accent-text mt-1">
+          <span className="tabular-nums text-xs uppercase tracking-widest text-accent-text mt-1">
             ADMINISTRATION CONSOLE
           </span>
         </div>
@@ -150,7 +150,7 @@ export function AdminNav({
         <div className="mt-auto border-t border-border pt-4">
           <div className="mb-3">
             <p className="text-xs font-semibold text-text">{user.name}</p>
-            <p className="text-xs text-text-muted truncate font-latin" dir="ltr">
+            <p className="text-xs text-text-muted truncate tabular-nums" dir="ltr">
               {user.email}
             </p>
           </div>

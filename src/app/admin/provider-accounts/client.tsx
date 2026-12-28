@@ -74,7 +74,7 @@ export function ProviderAccountsClient() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold text-text sm:text-3xl">
+          <h1 className="text-2xl font-bold text-text sm:text-3xl">
             حسابات مقدمي الخدمة
           </h1>
           <p className="mt-1 text-xs text-text-muted">
@@ -169,7 +169,7 @@ function CreateProviderForm({ onCreated }: { onCreated: () => void }) {
     return (
       <Card className="border-warning/40 bg-warning-muted/30 p-6 space-y-4">
         <div>
-          <h3 className="font-display text-base font-semibold text-text">
+          <h3 className="text-base font-semibold text-text">
             تم إنشاء حساب مقدم الخدمة بنجاح
           </h3>
           <p className="mt-1 text-xs text-text-muted">
@@ -179,7 +179,7 @@ function CreateProviderForm({ onCreated }: { onCreated: () => void }) {
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
           <code
-            className="flex-1 rounded-[4px] border border-border bg-surface-raised px-3.5 py-2 font-mono text-sm text-text"
+            className="flex-1 rounded-[4px] border border-border bg-surface-raised px-3.5 py-2 tabular-nums text-sm text-text"
             dir="ltr"
           >
             {tempPassword}
@@ -311,7 +311,7 @@ function DeleteProviderButton({
           </TooltipTrigger>
           <TooltipContent>{SUBSCRIPTION_BLOCK_REASON}</TooltipContent>
         </Tooltip>
-        <span className="text-[11px] text-text-muted">
+        <span className="text-xs text-text-muted">
           {SUBSCRIPTION_BLOCK_REASON}
         </span>
       </div>
@@ -447,7 +447,7 @@ function ProvidersTable({
           </p>
           <div className="flex items-center gap-2">
             <code
-              className="flex-1 rounded-[4px] border border-border bg-surface-raised px-3 py-1.5 font-mono text-sm text-text"
+              className="flex-1 rounded-[4px] border border-border bg-surface-raised px-3 py-1.5 tabular-nums text-sm text-text"
               dir="ltr"
             >
               {resetResult.password}
@@ -477,7 +477,7 @@ function ProvidersTable({
             <div className="flex items-start justify-between gap-2">
               <div>
                 <p className="font-semibold text-text">{provider.name}</p>
-                <p className="text-xs text-text-muted font-latin" dir="ltr">
+                <p className="text-xs text-text-muted tabular-nums" dir="ltr">
                   {provider.email}
                 </p>
               </div>
@@ -495,7 +495,7 @@ function ProvidersTable({
                 )}
               </MobileCardRow>
               <MobileCardRow label="تاريخ الإنشاء">
-                <span className="font-latin">
+                <span className="tabular-nums">
                   {new Date(provider.createdAt).toLocaleDateString("en-US")}
                 </span>
               </MobileCardRow>
@@ -546,7 +546,7 @@ function ProvidersTable({
             {providers.map((provider) => (
               <TableRow key={provider.id}>
                 <TableCell className="font-medium">{provider.name}</TableCell>
-                <TableCell dir="ltr" className="font-latin text-xs">
+                <TableCell dir="ltr" className="tabular-nums text-xs">
                   {provider.email}
                 </TableCell>
                 <TableCell>
@@ -561,7 +561,7 @@ function ProvidersTable({
                     <span className="text-text-muted text-xs">لا</span>
                   )}
                 </TableCell>
-                <TableCell className="font-latin text-xs text-text-muted">
+                <TableCell className="tabular-nums text-xs text-text-muted">
                   {new Date(provider.createdAt).toLocaleDateString("en-US")}
                 </TableCell>
                 <TableCell className="text-end">
@@ -627,7 +627,7 @@ function ProvidersTable({
 
           <div className="rounded-[4px] border border-border bg-surface-muted px-3 py-2 text-xs">
             <span className="text-text-muted">البريد الإلكتروني للحساب: </span>
-            <code dir="ltr" className="font-mono font-semibold text-text">
+            <code dir="ltr" className="tabular-nums font-semibold text-text">
               {deleteTarget?.email}
             </code>
           </div>

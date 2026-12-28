@@ -58,7 +58,6 @@ export default async function AccountPage() {
       <Section spacing="sm">
         <Container className="max-w-4xl space-y-8">
           <SectionHeading
-            eyebrow="MY ACCOUNT"
             title="حسابي"
             description="إدارة المفضلة والتقييمات وطلبات عروض الأسعار المرسلة."
           />
@@ -69,15 +68,15 @@ export default async function AccountPage() {
               <div className="flex items-center gap-4">
                 <Avatar className="h-16 w-16 border border-border">
                   {user.image ? <AvatarImage src={user.image} alt={user.name} /> : null}
-                  <AvatarFallback className="font-display text-lg font-semibold">
+                  <AvatarFallback className="text-lg font-semibold">
                     {user.name.slice(0, 2)}
                   </AvatarFallback>
                 </Avatar>
                 <div>
-                  <h2 className="font-display text-xl font-semibold text-text">
+                  <h2 className="text-xl font-semibold text-text">
                     {user.name}
                   </h2>
-                  <p className="text-xs text-text-muted font-latin mt-0.5" dir="ltr">
+                  <p className="text-xs text-text-muted tabular-nums mt-0.5" dir="ltr">
                     {user.email}
                   </p>
                 </div>
@@ -108,7 +107,7 @@ export default async function AccountPage() {
                     <span className="text-xs text-text-muted">المفضلة</span>
                     <Heart className="h-4 w-4 text-accent-text" weight="light" />
                   </div>
-                  <p className="mt-2 font-latin text-2xl font-bold text-text">
+                  <p className="mt-2 tabular-nums text-2xl font-bold text-text">
                     {favoritesCount}
                   </p>
                   <span className="mt-2 inline-flex items-center gap-1 text-xs text-accent-text">
@@ -125,7 +124,7 @@ export default async function AccountPage() {
                     <span className="text-xs text-text-muted">تقييماتي</span>
                     <Star className="h-4 w-4 text-accent-text" weight="light" />
                   </div>
-                  <p className="mt-2 font-latin text-2xl font-bold text-text">
+                  <p className="mt-2 tabular-nums text-2xl font-bold text-text">
                     {reviewsCount}
                   </p>
                   <span className="mt-2 inline-flex items-center gap-1 text-xs text-accent-text">
@@ -139,7 +138,7 @@ export default async function AccountPage() {
                     <span className="text-xs text-text-muted">الطلبات المرسلة</span>
                     <PaperPlaneTilt className="h-4 w-4 text-accent-text" weight="light" />
                   </div>
-                  <p className="mt-2 font-latin text-2xl font-bold text-text">
+                  <p className="mt-2 tabular-nums text-2xl font-bold text-text">
                     {leadsSent.length}
                   </p>
                   <span className="mt-2 inline-block text-xs text-text-muted">
@@ -178,12 +177,12 @@ export default async function AccountPage() {
                           <div>
                             <Link
                               href={`/providers/${lead.provider.slug}`}
-                              className="font-display font-semibold text-text hover:text-accent-text transition-colors"
+                              className="font-semibold text-text hover:text-accent-text transition-colors"
                             >
                               {lead.provider.name}
                             </Link>
                             <div className="flex flex-wrap items-center gap-2 text-xs text-text-muted mt-0.5">
-                              <span className="font-latin">
+                              <span className="tabular-nums">
                                 {formatArabicDateString(toCairoDateString(lead.createdAt))}
                               </span>
                               {lead.offer && <span>• {lead.offer.title}</span>}

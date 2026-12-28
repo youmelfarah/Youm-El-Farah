@@ -14,8 +14,8 @@ export default function UnauthorizedPage() {
         </div>
 
         <div className="space-y-2">
-          <span className="font-latin text-3xl font-semibold text-danger">403</span>
-          <h1 className="font-display text-2xl font-bold text-text">
+          <span className="tabular-nums text-3xl font-semibold text-danger">403</span>
+          <h1 className="text-2xl font-bold text-text">
             غير مصرح بالدخول
           </h1>
           <p className="text-xs sm:text-sm text-text-muted leading-relaxed">

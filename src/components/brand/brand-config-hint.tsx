@@ -22,7 +22,7 @@ export function BrandConfigHint({ field, className = "" }: BrandConfigHintProps)
   return (
     <span
       role="note"
-      className={`inline-flex items-center gap-1.5 rounded-[2px] border border-warning/40 bg-warning/10 px-2 py-0.5 text-[11px] font-medium text-warning ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-[2px] border border-warning/40 bg-warning/10 px-2 py-0.5 text-xs font-medium text-warning ${className}`}
     >
       <span>اضبطي brand.ts{field ? ` (${field})` : ""}</span>
       <button

@@ -46,7 +46,7 @@ export function HomeSearchCard({
     <form
       onSubmit={handleSubmit}
       data-theme="light"
-      className="w-full rounded-[4px] bg-surface-raised p-4 text-text sm:p-5"
+      className="w-full rounded-[8px] bg-surface-raised p-4 shadow-popover text-text sm:p-5"
       aria-label="البحث عن خدمات ومقدمي الأفراح"
     >
       <div className="grid grid-cols-[4fr_5fr] gap-3 sm:grid-cols-12 sm:items-end lg:grid-cols-[4fr_5fr] xl:grid-cols-12">
@@ -58,7 +58,7 @@ export function HomeSearchCard({
           <Select value={category} onValueChange={setCategory}>
             <SelectTrigger
               id="hero-category-select"
-              className="h-12 w-full whitespace-nowrap px-2.5 text-sm sm:text-base bg-surface-raised text-text min-h-11"
+              className="h-12 w-full whitespace-nowrap px-2.5 text-sm sm:text-base border-border-strong bg-surface-raised text-text min-h-11"
             >
               <SelectValue placeholder={cardContent.categoryPlaceholder} />
             </SelectTrigger>
@@ -84,7 +84,7 @@ export function HomeSearchCard({
             onClearDate={() => setDate(null)}
             variant="solid"
             dateOnly
-            className="w-full justify-between whitespace-nowrap h-12 gap-1.5 px-2.5 text-sm sm:text-base [&_svg]:shrink-0 min-h-11"
+            className="w-full justify-between whitespace-nowrap h-12 gap-1.5 px-2.5 text-sm sm:text-base border-border-strong font-normal [&_svg]:shrink-0 min-h-11"
           />
         </div>
 

@@ -61,7 +61,7 @@ export function HomeHero({ categories, weddingDate, daysLeft }: HomeHeroProps) {
           </div>
 
           {daysLeft !== null && (
-            <p className="mt-4 font-invite text-2xl text-accent-text lg:text-3xl">
+            <p className="mt-4 text-lg font-semibold text-primary lg:text-xl">
               {countdownText(daysLeft)}
             </p>
           )}

@@ -78,7 +78,7 @@ export function ProviderCover({ slug, categorySlug, index }: ProviderCoverProps)
       aria-hidden="true"
       className={cn("provider-cover absolute inset-0 flex select-none items-center justify-center overflow-hidden", `cover-tone-${tone}`)}
     >
-      {layout.lace && <LaceEdge className="absolute inset-y-0 left-0 text-surface-raised" />}
+      {layout.lace && <LaceEdge className="absolute inset-y-0 left-0 text-[color:var(--cover-lace)]" />}
       <Drawing weight="fill" className={cn("provider-cover-drawing relative aspect-square w-auto", layout.icon)} />
     </div>
   );

@@ -73,7 +73,6 @@ export default async function AccountReviewsPage() {
         <Container className="max-w-3xl space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading
-              eyebrow="MY REVIEWS"
               title="تقييماتي"
               description="تابعي حالة تقييماتك لمقدمي الخدمات ويمكنك تعديلها أو حذفها في أي وقت."
             />

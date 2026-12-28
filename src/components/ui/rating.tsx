@@ -28,7 +28,7 @@ export function Rating({
       aria-label={`التقييم ${value} من ${max}`}
       {...props}
     >
-      <div className="flex items-center gap-0.5 text-accent-text" dir="ltr">
+      <div className="flex items-center gap-0.5 text-star" dir="ltr">
         {stars.map((starIndex) => {
           const isFilled = starIndex <= Math.round(value);
           return (
@@ -42,7 +42,7 @@ export function Rating({
       </div>
 
       {showScore && (
-        <span className="font-latin text-xs font-semibold text-text ms-1">
+        <span className="tabular-nums text-xs font-semibold text-text ms-1">
           {value.toFixed(1)}
         </span>
       )}

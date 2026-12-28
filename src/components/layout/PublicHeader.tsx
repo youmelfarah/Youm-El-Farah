@@ -307,7 +307,7 @@ export function PublicHeader({
                     <div className="px-1 py-1 text-xs">
                       <p className="font-semibold text-text">{user.name || "مستخدم مسجل"}</p>
                       {user.email && (
-                        <p className="text-[11px] text-text-muted truncate">{user.email}</p>
+                        <p className="text-xs text-text-muted truncate">{user.email}</p>
                       )}
                     </div>
                     {user.role === "ADMIN" && (

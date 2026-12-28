@@ -267,7 +267,7 @@ export default async function AdminSubscriptionsPage(props: {
                 </div>
                 <div>
                   <span className="text-text-muted">المبلغ: </span>
-                  <span className="font-bold font-latin">
+                  <span className="font-bold tabular-nums">
                     {formatMoney(item.amountPaid)}
                   </span>
                 </div>
@@ -349,7 +349,7 @@ export default async function AdminSubscriptionsPage(props: {
                       <span className="text-xs font-bold text-danger">منتهي</span>
                     )}
                   </AdminTd>
-                  <AdminTd className="text-xs font-bold font-latin text-text">
+                  <AdminTd className="text-xs font-bold tabular-nums text-text">
                     {formatMoney(item.amountPaid)}
                   </AdminTd>
                   <AdminTd className="text-xs">{formatPaymentMethod(item.paymentMethod)}</AdminTd>

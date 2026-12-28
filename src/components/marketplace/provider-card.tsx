@@ -74,7 +74,6 @@ export function ProviderCard({
 
       <div className="flex flex-1 flex-col pt-4">
         <h3
-          style={{ fontFamily: "inherit" }}
           className="line-clamp-2 text-xl font-semibold text-text transition-colors group-hover:text-primary"
         >
           {provider.name}
@@ -95,7 +94,7 @@ export function ProviderCard({
           </p>
           {provider.reviewCount > 0 ? (
             <span className="inline-flex shrink-0 items-center gap-1" dir="ltr">
-              <Star className="h-4 w-4 shrink-0 fill-accent text-accent" aria-hidden="true" />
+              <Star className="h-4 w-4 shrink-0 fill-star text-star" aria-hidden="true" />
               <span className="font-semibold">{provider.averageRating.toFixed(1)}</span>
               <span className="text-sm text-text-muted">({provider.reviewCount})</span>
             </span>

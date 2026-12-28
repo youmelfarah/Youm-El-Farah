@@ -176,7 +176,7 @@ export function CategoriesClient({
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <span className="font-semibold text-text">{cat.nameAr}</span>
-                        <p dir="ltr" className="font-mono text-xs text-text-muted mt-0.5">
+                        <p dir="ltr" className="tabular-nums text-xs text-text-muted mt-0.5">
                           {cat.slug}
                         </p>
                       </div>
@@ -184,7 +184,7 @@ export function CategoriesClient({
                         <Badge variant={cat.isActive ? "success" : "neutral"} size="sm">
                           {cat.isActive ? "نشط" : "معطل"}
                         </Badge>
-                        <Badge variant="neutral" size="sm" className="font-latin">
+                        <Badge variant="neutral" size="sm" className="tabular-nums">
                           {cat.providerCount} مقدم
                         </Badge>
                       </div>
@@ -297,11 +297,11 @@ export function CategoriesClient({
                         </TableCell>
                         <TableCell className="font-semibold text-text">{cat.nameAr}</TableCell>
                         <TableCell>
-                          <span dir="ltr" className="font-mono text-xs text-text-muted">
+                          <span dir="ltr" className="tabular-nums text-xs text-text-muted">
                             {cat.slug}
                           </span>
                         </TableCell>
-                        <TableCell className="text-xs font-semibold font-latin text-text">
+                        <TableCell className="text-xs font-semibold tabular-nums text-text">
                           {cat.providerCount}
                         </TableCell>
                         <TableCell>
@@ -387,7 +387,7 @@ export function CategoriesClient({
                   <Input
                     placeholder="wedding-venues"
                     dir="ltr"
-                    className="font-mono"
+                    className="tabular-nums"
                     value={createSlug}
                     onChange={(e) => setCreateSlug(e.target.value.toLowerCase())}
                     required
@@ -411,7 +411,7 @@ export function CategoriesClient({
       {editingCategory && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-text/40 p-4">
           <div className="w-full max-w-md rounded-[8px] bg-surface-raised border border-border p-6 shadow-popover space-y-4">
-            <h3 className="font-display text-base font-semibold text-text">تعديل اسم الفئة</h3>
+            <h3 className="text-base font-semibold text-text">تعديل اسم الفئة</h3>
             <p className="text-xs text-text-muted">
               المعرف الإنجليزي ({editingCategory.slug}) ثابت وغير قابل للتغيير.
             </p>

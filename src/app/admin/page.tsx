@@ -166,7 +166,7 @@ export default async function AdminDashboardOverviewPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-bold text-text sm:text-3xl">نظرة عامة</h1>
+        <h1 className="text-2xl font-bold text-text sm:text-3xl">نظرة عامة</h1>
         <p className="mt-1 text-xs text-text-muted">
           إحصائيات المنصة، حالة مقدمي الخدمة والاشتراكات، ومتابعة الإيرادات.
         </p>
@@ -198,7 +198,7 @@ export default async function AdminDashboardOverviewPage() {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         <Card className="p-4">
           <p className="text-xs text-text-muted">إجمالي المقدمين</p>
-          <p className="mt-1 font-display text-2xl font-semibold text-text">{totalProviders}</p>
+          <p className="mt-1 text-2xl font-semibold text-text">{totalProviders}</p>
           <Link
             href="/admin/providers"
             className="mt-2 inline-flex items-center gap-1 text-xs text-accent-text hover:underline"
@@ -209,7 +209,7 @@ export default async function AdminDashboardOverviewPage() {
 
         <Card className="p-4">
           <p className="text-xs text-text-muted">قيد المراجعة</p>
-          <p className="mt-1 font-display text-2xl font-semibold text-warning">
+          <p className="mt-1 text-2xl font-semibold text-warning">
             {pendingProvidersCount}
           </p>
           <Link
@@ -222,7 +222,7 @@ export default async function AdminDashboardOverviewPage() {
 
         <Card className="p-4">
           <p className="text-xs text-text-muted">اشتراكات فعّالة</p>
-          <p className="mt-1 font-display text-2xl font-semibold text-success">{activeCount}</p>
+          <p className="mt-1 text-2xl font-semibold text-success">{activeCount}</p>
           <Link
             href="/admin/subscriptions?state=ACTIVE"
             className="mt-2 inline-flex items-center gap-1 text-xs text-accent-text hover:underline"
@@ -233,7 +233,7 @@ export default async function AdminDashboardOverviewPage() {
 
         <Card className="p-4">
           <p className="text-xs text-text-muted">تنتهي خلال 30 يوماً</p>
-          <p className="mt-1 font-display text-2xl font-semibold text-warning">{expiringCount}</p>
+          <p className="mt-1 text-2xl font-semibold text-warning">{expiringCount}</p>
           <Link
             href="/admin/subscriptions?state=EXPIRING"
             className="mt-2 inline-flex items-center gap-1 text-xs text-accent-text hover:underline"
@@ -244,7 +244,7 @@ export default async function AdminDashboardOverviewPage() {
 
         <Card className="p-4">
           <p className="text-xs text-text-muted">اشتراكات منتهية</p>
-          <p className="mt-1 font-display text-2xl font-semibold text-danger">{expiredCount}</p>
+          <p className="mt-1 text-2xl font-semibold text-danger">{expiredCount}</p>
           <Link
             href="/admin/subscriptions?state=EXPIRED"
             className="mt-2 inline-flex items-center gap-1 text-xs text-accent-text hover:underline"
@@ -255,7 +255,7 @@ export default async function AdminDashboardOverviewPage() {
 
         <Card className="p-4">
           <p className="text-xs text-text-muted">معتمدون بلا اشتراك</p>
-          <p className="mt-1 font-display text-2xl font-semibold text-text">
+          <p className="mt-1 text-2xl font-semibold text-text">
             {approvedWithoutSubCount}
           </p>
           <span className="mt-2 block text-xs text-text-muted">غير ظاهرين للزوار</span>
@@ -263,7 +263,7 @@ export default async function AdminDashboardOverviewPage() {
 
         <Card className="p-4">
           <p className="text-xs text-text-muted">إيرادات هذا الشهر</p>
-          <p className="mt-1 font-display text-xl font-semibold text-text">
+          <p className="mt-1 text-xl font-semibold text-text">
             {formatMoney(revenueMonth)}
           </p>
           <span className="mt-2 block text-xs text-text-muted">بتوقيت القاهرة</span>
@@ -271,7 +271,7 @@ export default async function AdminDashboardOverviewPage() {
 
         <Card className="p-4">
           <p className="text-xs text-text-muted">إيرادات هذا العام / الإجمالي</p>
-          <p className="mt-1 font-display text-base font-semibold text-text">
+          <p className="mt-1 text-base font-semibold text-text">
             {formatMoney(revenueYear)}
           </p>
           <p className="mt-1 text-xs text-text-muted">
@@ -437,7 +437,7 @@ export default async function AdminDashboardOverviewPage() {
             </div>
             <div className="rounded-[4px] border border-border bg-surface-muted/50 p-3 flex items-center justify-between gap-2">
               <span className="text-text-muted">مزود SMS</span>
-              <Badge variant="neutral" size="sm" className="font-latin">
+              <Badge variant="neutral" size="sm" className="tabular-nums">
                 {process.env.SMS_PROVIDER || "console"}
               </Badge>
             </div>

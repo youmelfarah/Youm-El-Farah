@@ -1,10 +1,25 @@
 @import "tailwindcss";
 
-@theme {
-  --font-display: var(--font-display-ar), var(--font-display-latin), serif;
-  --font-body: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-latin: var(--font-display-latin), serif;
+/* Latin letters and digits inside Ruqaa headings, so they match the body face.
+   Declared by hand: next/font adds an Arial fallback that would claim the Arabic letters. */
+@font-face {
+  font-family: "Plex Heading Latin";
+  src: url("/fonts/ibm-plex-sans-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 80%;
+  unicode-range: U+0021-007E, U+00A1-00FF;
+}
 
+/* Two voices, never mixed:
+   font-heading = Aref Ruqaa: the logo, page titles (h1) and section titles (large h2)
+   font-body    = IBM Plex Sans Arabic: everything else, small headings and numbers included */
+@theme inline {
+  --font-heading: "Plex Heading Latin", var(--ff-heading), var(--ff-body), serif;
+  --font-body: var(--ff-body), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@theme {
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
   --color-surface-muted: var(--surface-muted);
@@ -25,11 +40,12 @@
   --color-accent-contrast: var(--accent-contrast);
   --color-accent-hover: var(--accent-hover);
 
+  --color-star: var(--star);
+  --color-scrim: var(--scrim);
+
+  --color-tint-petal: var(--tint-petal);
   --color-tint-blush: var(--tint-blush);
-  --color-tint-peach: var(--tint-peach);
-  --color-tint-mint: var(--tint-mint);
-  --color-tint-sky: var(--tint-sky);
-  --color-tint-butter: var(--tint-butter);
+  --color-tint-rose: var(--tint-rose);
 
   --color-ring: var(--ring);
 
@@ -52,42 +68,45 @@
 
 :root,
 [data-theme="light"] {
-  --surface: #FFFCF9;
+  /* One hue family: neutrals, tints and darks are all mixed from the primary rose.
+     Gold appears only on rating stars; green and amber only on status messages. */
+  --surface: #FFFBFA;
   --surface-raised: #FFFFFF;
-  --surface-muted: #FDF0E9;
+  --surface-muted: #FBEFEF;
 
-  --border: #EEDFD5;
-  --border-strong: #8F7F75;
+  --border: #F0DCDD;
+  --border-strong: #96757C;
 
-  --text: #23352F;
-  --text-muted: #58675F;
-  --text-inverse: #FFFCF9;
+  --text: #35141F;
+  --text-muted: #73525A;
+  --text-inverse: #FFFBFA;
 
   --primary: #B93555;
-  --primary-hover: #9B2944;
+  --primary-hover: #972842;
   --on-primary: #FFFFFF;
 
-  --accent: #E0A526;
-  --accent-text: #8A5F0A;
-  --accent-contrast: #23352F;
-  --accent-hover: #C8901A;
+  --accent: #B93555;
+  --accent-text: #A42D4A;
+  --accent-contrast: #FFFFFF;
+  --accent-hover: #972842;
 
-  --tint-blush: #FDE6E3;
-  --tint-peach: #FFE3D3;
-  --tint-mint: #DFF0E4;
-  --tint-sky: #DDEFF1;
-  --tint-butter: #FFF0C9;
+  --star: #D9962A;
+  --scrim: #2C0D18;
+
+  --tint-petal: #FDF3F2;
+  --tint-blush: #FBE5E6;
+  --tint-rose: #F7D5D9;
 
   --ring: #B93555;
 
   --danger: #A4372D;
-  --danger-muted: #FDE6E3;
-  --success: #2F6B58;
-  --success-muted: #DFF0E4;
-  --warning: #B7832F;
-  --warning-muted: #FFF0C9;
+  --danger-muted: #FCE8E4;
+  --success: #356650;
+  --success-muted: #E6F1EA;
+  --warning: #855510;
+  --warning-muted: #FBEFD8;
 
-  --shadow-popover: 0 4px 20px -2px rgba(35, 53, 47, 0.08), 0 2px 6px -1px rgba(35, 53, 47, 0.04);
+  --shadow-popover: 0 4px 20px -2px rgb(53 20 31 / 0.1), 0 2px 6px -1px rgb(53 20 31 / 0.05);
   color-scheme: light;
 
   --color-surface: var(--surface);
@@ -105,6 +124,10 @@
   --color-accent-text: var(--accent-text);
   --color-accent-contrast: var(--accent-contrast);
   --color-accent-hover: var(--accent-hover);
+  --color-star: var(--star);
+  --color-tint-petal: var(--tint-petal);
+  --color-tint-blush: var(--tint-blush);
+  --color-tint-rose: var(--tint-rose);
   --color-ring: var(--ring);
   --color-danger: var(--danger);
   --color-danger-muted: var(--danger-muted);
@@ -115,36 +138,42 @@
 }
 
 [data-theme="dark"] {
-  --surface: #1F4A42;
-  --surface-raised: #2A5A51;
-  --surface-muted: #2A5A51;
+  --surface: #4A1628;
+  --surface-raised: #5E2136;
+  --surface-muted: #5E2136;
 
-  --border: #3F6F65;
-  --border-strong: #7FA79D;
+  --border: #7F4458;
+  --border-strong: #C693A2;
 
-  --text: #FFFCF9;
-  --text-muted: #D6E6DF;
-  --text-inverse: #1F4A42;
+  --text: #FFF8F6;
+  --text-muted: #F1D5D9;
+  --text-inverse: #4A1628;
 
-  --primary: #FFFCF9;
-  --primary-hover: #FDE6E3;
-  --on-primary: #1F4A42;
+  --primary: #FFF8F6;
+  --primary-hover: #FBE5E6;
+  --on-primary: #7A1F38;
 
-  --accent: #F5C76B;
-  --accent-text: #F5C76B;
-  --accent-contrast: #1F4A42;
-  --accent-hover: #F8D68F;
+  --accent: #F2B9C2;
+  --accent-text: #F6C6CD;
+  --accent-contrast: #4A1628;
+  --accent-hover: #F7D5D9;
 
-  --ring: #F5C76B;
+  --star: #F2C879;
 
-  --danger: #FFB8AE;
-  --danger-muted: #5A3A35;
-  --success: #A5E3C8;
-  --success-muted: #285F4E;
-  --warning: #F5C76B;
-  --warning-muted: #5A4A25;
+  --tint-petal: #4A1628;
+  --tint-blush: #5E2136;
+  --tint-rose: #7F4458;
 
-  --shadow-popover: 0 4px 20px -2px rgba(10, 28, 24, 0.4), 0 2px 6px -1px rgba(10, 28, 24, 0.2);
+  --ring: #F6C6CD;
+
+  --danger: #FFC0B5;
+  --danger-muted: #6B2A26;
+  --success: #B4E3C8;
+  --success-muted: #2F5343;
+  --warning: #F2C879;
+  --warning-muted: #5F4319;
+
+  --shadow-popover: 0 4px 20px -2px rgb(30 6 14 / 0.4), 0 2px 6px -1px rgb(30 6 14 / 0.2);
   color-scheme: dark;
   background-color: var(--surface);
   color: var(--text);
@@ -164,6 +193,10 @@
   --color-accent-text: var(--accent-text);
   --color-accent-contrast: var(--accent-contrast);
   --color-accent-hover: var(--accent-hover);
+  --color-star: var(--star);
+  --color-tint-petal: var(--tint-petal);
+  --color-tint-blush: var(--tint-blush);
+  --color-tint-rose: var(--tint-rose);
   --color-ring: var(--ring);
   --color-danger: var(--danger);
   --color-danger-muted: var(--danger-muted);
@@ -192,45 +225,61 @@ body {
   line-height: 1.85;
   color: var(--text);
   background-color: var(--surface);
-  font-family: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--ff-body), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   letter-spacing: 0;
 }
 
-/* Headings Arabic line-height 1.3, Latin headings 1.1 */
+::selection {
+  background-color: var(--tint-rose);
+  color: var(--text);
+}
+
+/* Small headings stay in the body face and lead with weight, not with a second font */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-display-ar), var(--font-display-latin), serif;
-  line-height: 1.3;
+  line-height: 1.5;
   letter-spacing: 0;
 }
 
+/* Page titles everywhere and section titles on public pages. Ruqaa needs size to stay
+   legible, so a heading that asks for text-base/lg/xl keeps the body face. */
+h1:not(.text-base, .text-lg, .text-xl),
+.bridal h2:not(.text-base, .text-lg, .text-xl) {
+  font-family: "Plex Heading Latin", var(--ff-heading), var(--ff-body), serif;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+h1:not([style], .text-base, .text-lg, .text-xl) {
+  font-size: clamp(1.875rem, 2.2vw, 2.25rem);
+}
+
 .text-display {
-  font-family: var(--font-display-ar), var(--font-display-latin), serif;
+  font-family: "Plex Heading Latin", var(--ff-heading), var(--ff-body), serif;
   font-size: clamp(2.75rem, 5vw + 1.5rem, 5.5rem);
   line-height: 1.2;
   letter-spacing: 0;
 }
 
 .text-h1 {
-  font-family: var(--font-display-ar), var(--font-display-latin), serif;
+  font-family: "Plex Heading Latin", var(--ff-heading), var(--ff-body), serif;
   font-size: clamp(2.25rem, 3vw + 1.5rem, 3.75rem);
   line-height: 1.25;
   letter-spacing: 0;
 }
 
 .text-h2 {
-  font-family: var(--font-display-ar), var(--font-display-latin), serif;
+  font-family: "Plex Heading Latin", var(--ff-heading), var(--ff-body), serif;
   font-size: clamp(1.75rem, 2vw + 1.25rem, 2.75rem);
   line-height: 1.3;
   letter-spacing: 0;
 }
 
 .text-h3 {
-  font-family: var(--font-display-ar), var(--font-display-latin), serif;
   font-size: clamp(1.375rem, 1vw + 1.125rem, 1.75rem);
   line-height: 1.35;
   letter-spacing: 0;
@@ -256,14 +305,6 @@ h6 {
   line-height: 1.5;
 }
 
-.eyebrow {
-  font-family: var(--font-display-latin), serif;
-  font-size: var(--text-xs);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  line-height: 1.1;
-}
-
 /* Motion transition helper tokens */
 :root {
   --motion-fast: 150ms;
@@ -272,26 +313,13 @@ h6 {
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ─── Public site voice: wedding-invitation headings ──────────────────────── */
-/* Ruqaa needs size to stay legible: large headings only. An h1/h2 that asks for a small
-   size (text-base/lg/xl: cards, dialogs, legal clauses) keeps it and stays in El Messiri. */
-.bridal {
-  --font-display: var(--font-display-ar), serif;
-}
-
-.bridal :is(h1, h2):not(.text-base, .text-lg, .text-xl),
-.font-invite {
-  font-family: var(--font-invite), var(--font-display-ar), serif;
-  line-height: 1.45;
-  text-wrap: balance;
-}
-
+/* ─── Public site: larger titles ──────────────────────────────────────────── */
 .bridal h1:not([style], .text-base, .text-lg, .text-xl) {
   font-size: clamp(2.375rem, 3.4vw, 3.75rem);
 }
 
 .bridal h2:not([style], .text-base, .text-lg, .text-xl) {
-  font-size: clamp(1.875rem, 2.3vw, 2.625rem);
+  font-size: clamp(2.125rem, 2.6vw, 2.75rem);
 }
 
 /* Service photo panels: a row that opens on hover/focus, stacked bands on phones */
@@ -342,11 +370,12 @@ h6 {
   color: var(--cover-ink);
 }
 
-.cover-tone-0 { --cover-bg: var(--tint-blush); --cover-ink: #F6BFC4; }
-.cover-tone-1 { --cover-bg: var(--tint-butter); --cover-ink: #F8D27F; }
-.cover-tone-2 { --cover-bg: var(--tint-sky); --cover-ink: #A9D3D9; }
-.cover-tone-3 { --cover-bg: var(--tint-peach); --cover-ink: #FBBE9E; }
-.cover-tone-4 { --cover-bg: var(--tint-mint); --cover-ink: #AFD9BE; }
+/* Steps of the same rose, light to deep, so a grid without photos still has rhythm */
+.cover-tone-0 { --cover-bg: #FBE5E6; --cover-ink: #F1B7C0; --cover-lace: #FFFFFF; }
+.cover-tone-1 { --cover-bg: #B93555; --cover-ink: #D2667F; --cover-lace: #F7D5D9; }
+.cover-tone-2 { --cover-bg: #F4C6CD; --cover-ink: #FDF3F2; --cover-lace: #FFFFFF; }
+.cover-tone-3 { --cover-bg: #7A1F38; --cover-ink: #A24A62; --cover-lace: #F4C6CD; }
+.cover-tone-4 { --cover-bg: #FDF0EF; --cover-ink: #E794A3; --cover-lace: #F4C6CD; }
 
 /* Hero photo fades to paper under the headline; phones show the photo on its own */
 .hero-wash {
@@ -356,54 +385,54 @@ h6 {
 @media (min-width: 1024px) {
   .hero-wash {
     display: block;
-    background: linear-gradient(to left, rgb(255 252 249 / 0.95) 0%, rgb(255 252 249 / 0.86) 32%, rgb(255 252 249 / 0) 58%);
+    background: linear-gradient(to left, rgb(255 251 250 / 0.95) 0%, rgb(255 251 250 / 0.86) 32%, rgb(255 251 250 / 0) 58%);
   }
 }
 
 /* ─── Bride's Journey Section Tone Palette & Tokens ───────────────────────── */
 /* dawn */
 .journey-tone-0 {
-  --journey-bg: #FDE4DA;
-  --journey-text: #23352F;
+  --journey-bg: #FBE5E6;
+  --journey-text: #35141F;
   --journey-line: #B93555;
-  --journey-muted: #58503F;
-  --journey-orb: #F58E73;
+  --journey-muted: #6B4851;
+  --journey-orb: #EE9FAA;
 }
 
 /* daylight */
 .journey-tone-1 {
-  --journey-bg: #DDEFF1;
-  --journey-text: #23352F;
+  --journey-bg: #FFF6F4;
+  --journey-text: #35141F;
   --journey-line: #B93555;
-  --journey-muted: #4C605D;
-  --journey-orb: #FFC94F;
+  --journey-muted: #73525A;
+  --journey-orb: #F6CF8B;
 }
 
 /* golden hour */
 .journey-tone-2 {
-  --journey-bg: #FFF1D2;
-  --journey-text: #23352F;
-  --journey-line: #B04450;
-  --journey-muted: #5C5236;
-  --journey-orb: #F9B871;
+  --journey-bg: #FADCDC;
+  --journey-text: #35141F;
+  --journey-line: #A93450;
+  --journey-muted: #6B4851;
+  --journey-orb: #EC9A9C;
 }
 
 /* sunset */
 .journey-tone-3 {
-  --journey-bg: #FBD5C8;
-  --journey-text: #23352F;
-  --journey-line: #A63350;
-  --journey-muted: #55423B;
-  --journey-orb: #F2937F;
+  --journey-bg: #F2BEC6;
+  --journey-text: #35141F;
+  --journey-line: #8C2440;
+  --journey-muted: #5C3340;
+  --journey-orb: #CF5470;
 }
 
 /* night */
 .journey-tone-4 {
-  --journey-bg: #1D4654;
-  --journey-text: #FFFCF9;
-  --journey-line: #F5C76B;
-  --journey-muted: #D5E5E8;
-  --journey-orb: #FFF3D0;
+  --journey-bg: #4A1628;
+  --journey-text: #FFF8F6;
+  --journey-line: #F2C879;
+  --journey-muted: #F1D5D9;
+  --journey-orb: #FFF0D6;
 }
 
 .journey-section {
@@ -424,7 +453,6 @@ h6 {
   border: 1px solid var(--journey-line);
   color: var(--journey-text);
   background-color: color-mix(in srgb, var(--journey-text) 6%, transparent);
-  font-family: var(--font-body);
   font-size: 1.05rem;
   line-height: 1.5;
   text-decoration: none;

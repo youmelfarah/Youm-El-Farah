@@ -113,7 +113,7 @@ export function DashboardLeadsClient({ leads }: { leads: DashboardLeadItem[] }) 
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-display text-base font-semibold text-text">
+                    <h3 className="text-base font-semibold text-text">
                       {lead.name}
                     </h3>
                     <Badge
@@ -131,7 +131,7 @@ export function DashboardLeadsClient({ leads }: { leads: DashboardLeadItem[] }) 
                       {LEAD_STATUS_LABELS_AR[lead.status]}
                     </Badge>
                   </div>
-                  <p className="text-xs text-text-muted font-latin">
+                  <p className="text-xs text-text-muted tabular-nums">
                     تاريخ الطلب: {lead.createdAtLabel}
                   </p>
                 </div>
@@ -140,7 +140,7 @@ export function DashboardLeadsClient({ leads }: { leads: DashboardLeadItem[] }) 
                   <Button asChild variant="secondary" size="sm" className="gap-1.5">
                     <a href={`tel:${lead.phone}`} dir="ltr">
                       <PhoneCall className="h-4 w-4" weight="light" />
-                      <span className="font-latin">{lead.phone}</span>
+                      <span className="tabular-nums">{lead.phone}</span>
                     </a>
                   </Button>
                   {waHref && (

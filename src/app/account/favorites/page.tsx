@@ -122,7 +122,6 @@ export default async function AccountFavoritesPage() {
         <Container className="space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading
-              eyebrow="SAVED PROVIDERS"
               title="المفضلة"
               description="مقدمو الخدمات الذين قمتِ بحفظهم مرتبين حسب الفئة."
             />

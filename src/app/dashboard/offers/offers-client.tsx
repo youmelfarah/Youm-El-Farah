@@ -92,12 +92,12 @@ export function OffersClient({
         <CardContent className="p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h1 className="font-display text-2xl font-bold text-text sm:text-3xl">
+              <h1 className="text-2xl font-bold text-text sm:text-3xl">
                 العروض والباقات
               </h1>
               <p className="mt-1 text-xs text-text-muted">
-                استخدمت <span className="font-latin font-bold text-text">{offers.length}</span> من أصل{" "}
-                <span className="font-latin font-bold text-text">{limit}</span> عروض متاحة في باقتك.
+                استخدمت <span className="tabular-nums font-bold text-text">{offers.length}</span> من أصل{" "}
+                <span className="tabular-nums font-bold text-text">{limit}</span> عروض متاحة في باقتك.
               </p>
             </div>
 
@@ -118,7 +118,7 @@ export function OffersClient({
 
       {atLimit && (
         <div className="rounded-[4px] border border-warning/40 bg-warning-muted p-4 text-xs font-medium text-text">
-          لقد وصلتِ إلى الحد الأقصى للعروض المسموح بها (<span className="font-latin font-bold">{limit}</span>). يمكنكِ تعديل أو حذف عرض حالي لإضافة عرض جديد.
+          لقد وصلتِ إلى الحد الأقصى للعروض المسموح بها (<span className="tabular-nums font-bold">{limit}</span>). يمكنكِ تعديل أو حذف عرض حالي لإضافة عرض جديد.
         </div>
       )}
 
@@ -181,14 +181,14 @@ export function OffersClient({
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <h2 className="font-display text-base font-semibold text-text">
+                      <h2 className="text-base font-semibold text-text">
                         {offer.title}
                       </h2>
                       <Badge variant={offer.isActive ? "success" : "neutral"} size="sm">
                         {offer.isActive ? "نشط" : "غير نشط"}
                       </Badge>
                     </div>
-                    <p className="mt-1 font-latin text-sm font-semibold text-accent-text">
+                    <p className="mt-1 tabular-nums text-sm font-semibold text-accent-text">
                       {offer.price === null
                         ? "تواصل لمعرفة السعر"
                         : formatMoney(offer.price)}

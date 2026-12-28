@@ -55,7 +55,7 @@ export function ProviderShareActions({
         className="text-xs gap-1.5 min-h-10"
       >
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-          <WhatsappLogo className="h-4 w-4 text-success" weight="fill" />
+          <WhatsappLogo className="h-4 w-4 text-accent-text" weight="fill" />
           <span>مشاركة واتساب</span>
         </a>
       </Button>

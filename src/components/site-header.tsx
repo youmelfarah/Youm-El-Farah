@@ -106,7 +106,7 @@ export function SiteHeader() {
                     {user.email && (
                       <p className="text-xs text-text-muted mt-0.5">{user.email}</p>
                     )}
-                    <span className="inline-block mt-2 font-latin text-[10px] tracking-wider uppercase text-accent-text">
+                    <span className="inline-block mt-2 tabular-nums text-xs uppercase text-accent-text">
                       {user.role === "ADMIN" ? "مدير النظام (Admin)" : "شريك معتمد (Provider)"}
                     </span>
                   </div>

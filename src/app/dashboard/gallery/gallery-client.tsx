@@ -289,8 +289,8 @@ export function GalleryClient({
             <div>
               <CardTitle>معرض الصور</CardTitle>
               <CardDescription>
-                استخدمت <span className="font-latin font-bold text-text">{images.length}</span> من أصل{" "}
-                <span className="font-latin font-bold text-text">{imageLimit}</span> صورة مسموحة (JPG، PNG، WebP حتى 5MB).
+                استخدمت <span className="tabular-nums font-bold text-text">{images.length}</span> من أصل{" "}
+                <span className="tabular-nums font-bold text-text">{imageLimit}</span> صورة مسموحة (JPG، PNG، WebP حتى 5MB).
               </CardDescription>
             </div>
 
@@ -317,7 +317,7 @@ export function GalleryClient({
         <CardContent className="space-y-4">
           {imageAtLimit && (
             <div className="rounded-[4px] border border-warning/40 bg-warning-muted p-3 text-xs text-text">
-              لقد وصلتِ إلى الحد الأقصى للصور المسموح بها (<span className="font-latin font-bold">{imageLimit}</span>). احذفي صورة حالية لإضافة صور جديدة.
+              لقد وصلتِ إلى الحد الأقصى للصور المسموح بها (<span className="tabular-nums font-bold">{imageLimit}</span>). احذفي صورة حالية لإضافة صور جديدة.
             </div>
           )}
 
@@ -353,7 +353,7 @@ export function GalleryClient({
                             style={{ width: `${item.progress}%` }}
                           />
                         </div>
-                        <p className="mt-0.5 text-[10px] text-text-muted font-latin">
+                        <p className="mt-0.5 text-xs text-text-muted tabular-nums">
                           {item.status === "saving" ? "Saving..." : `${item.progress}%`}
                         </p>
                       </>
@@ -505,14 +505,14 @@ export function GalleryClient({
         <CardHeader>
           <CardTitle>روابط الفيديو</CardTitle>
           <CardDescription>
-            استخدمت <span className="font-latin font-bold text-text">{videos.length}</span> من أصل{" "}
-            <span className="font-latin font-bold text-text">{videoLimit}</span> مقاطع فيديو (YouTube أو Facebook أو Instagram).
+            استخدمت <span className="tabular-nums font-bold text-text">{videos.length}</span> من أصل{" "}
+            <span className="tabular-nums font-bold text-text">{videoLimit}</span> مقاطع فيديو (YouTube أو Facebook أو Instagram).
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {videoAtLimit && (
             <div className="rounded-[4px] border border-warning/40 bg-warning-muted p-3 text-xs text-text">
-              لقد وصلتِ إلى الحد الأقصى للفيديوهات المسموح بها (<span className="font-latin font-bold">{videoLimit}</span>). احذفي فيديو حالياً لإضافة رابط جديد.
+              لقد وصلتِ إلى الحد الأقصى للفيديوهات المسموح بها (<span className="tabular-nums font-bold">{videoLimit}</span>). احذفي فيديو حالياً لإضافة رابط جديد.
             </div>
           )}
 
@@ -579,7 +579,7 @@ export function GalleryClient({
                         target="_blank"
                         rel="noopener noreferrer"
                         dir="ltr"
-                        className="block truncate font-mono text-accent-text hover:underline"
+                        className="block truncate tabular-nums text-accent-text hover:underline"
                       >
                         {vid.url}
                       </a>

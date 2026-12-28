@@ -329,46 +329,48 @@ export function ProviderReviewsSection({
           </div>
         </div>
 
-        {/* Summary & Distribution */}
+        {/* Summary, plus the star breakdown once there are published reviews to count */}
+        {reviewCount > 0 && (
         <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 rounded-[4px] border border-border bg-surface-raised p-6">
-          <div className="lg:col-span-4 flex flex-col justify-center items-start border-b lg:border-b-0 lg:border-e border-border pb-6 lg:pb-0 lg:pe-6">
-            <div className="font-latin text-4xl font-bold text-text">
-              {reviewCount > 0 ? averageRating.toFixed(1) : "0.0"}
+          <div className="lg:col-span-4 flex flex-col justify-center items-start ">
+            <div className="tabular-nums text-4xl font-bold text-text">
+              {averageRating.toFixed(1)}
             </div>
             <div className="mt-2">
               <Rating value={averageRating} showScore={false} size="md" />
             </div>
             <p className="mt-2 text-xs text-text-muted">
-              {reviewCount > 0
-                ? `بناءً على ${reviewCount} تقييم معتمد`
-                : "لا توجد تقييمات معتمدة بعد"}
+              {`بناءً على ${reviewCount} تقييم معتمد`}
             </p>
           </div>
 
-          <div className="lg:col-span-8 flex flex-col justify-center gap-2.5">
+          {totalReviews > 0 && (
+          <div className="flex flex-col justify-center gap-2.5 border-t border-border pt-6 lg:col-span-8 lg:border-s lg:border-t-0 lg:ps-6 lg:pt-0">
             {([5, 4, 3, 2, 1] as const).map((star) => {
               const count = ratingCounts[star] ?? 0;
               const pct = reviewCount > 0 ? Math.round((count / reviewCount) * 100) : 0;
               return (
                 <div key={star} className="flex items-center gap-3 text-xs">
-                  <span className="w-12 shrink-0 font-latin font-medium text-text flex items-center gap-1">
+                  <span className="w-12 shrink-0 tabular-nums font-medium text-text flex items-center gap-1">
                     <span>{star}</span>
-                    <Star className="h-3.5 w-3.5 text-accent-text" weight="fill" />
+                    <Star className="h-3.5 w-3.5 text-star" weight="fill" />
                   </span>
                   <div className="flex-1 h-2.5 rounded-[2px] bg-surface-muted overflow-hidden border border-border/50">
                     <div
-                      className="h-full bg-accent transition-all duration-300"
+                      className="h-full bg-star transition-all duration-300"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
-                  <span className="w-10 shrink-0 text-end font-latin text-text-muted">
+                  <span className="w-10 shrink-0 text-end tabular-nums text-text-muted">
                     {count}
                   </span>
                 </div>
               );
             })}
           </div>
+          )}
         </div>
+        )}
 
         {/* Sort Bar */}
         {totalReviews > 0 && (
@@ -408,13 +410,12 @@ export function ProviderReviewsSection({
           {reviews.length === 0 ? (
             <EmptyState
               icon={<Star className="h-6 w-6" weight="light" />}
-              title="لسه مفيش تقييمات. كوني أول من تقيّم."
-              description="شاركي تجربتك لمساعدة العرائس في بني سويف على الاختيار."
-              action={
-                <Button type="button" variant="secondary" onClick={handleOpenReview}>
-                  قيّمي تجربتك
-                </Button>
+              title={
+                reviewCount > 0
+                  ? "لسه مفيش تقييمات مكتوبة."
+                  : "لسه مفيش تقييمات. كوني أول من تقيّم."
               }
+              description="شاركي تجربتك لمساعدة العرائس في بني سويف على الاختيار."
             />
           ) : (
             reviews.map((rev) => (
@@ -425,7 +426,7 @@ export function ProviderReviewsSection({
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-display text-sm font-semibold text-text">
+                      <span className="text-sm font-semibold text-text">
                         {rev.authorDisplayName}
                       </span>
                       {rev.isOwnReview && (
@@ -434,7 +435,7 @@ export function ProviderReviewsSection({
                         </Badge>
                       )}
                     </div>
-                    <p className="mt-0.5 text-xs text-text-muted font-latin">
+                    <p className="mt-0.5 text-xs text-text-muted tabular-nums">
                       {rev.createdAtLabel}
                     </p>
                   </div>
@@ -464,14 +465,14 @@ export function ProviderReviewsSection({
                 )}
 
                 {rev.providerReply && (
-                  <div className="mt-3 rounded-[4px] border-s-2 border-accent bg-surface-muted p-4 space-y-1">
+                  <div className="mt-3 rounded-[4px] bg-surface-muted p-4 space-y-1">
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <span className="inline-flex items-center gap-1.5 font-semibold text-text">
                         <ChatText className="h-3.5 w-3.5 text-accent-text" weight="light" />
                         <span>رد {providerName}</span>
                       </span>
                       {rev.providerRepliedAtLabel && (
-                        <span className="text-text-muted font-latin">
+                        <span className="text-text-muted tabular-nums">
                           {rev.providerRepliedAtLabel}
                         </span>
                       )}
@@ -602,7 +603,7 @@ export function ProviderReviewsSection({
                       </button>
                     );
                   })}
-                  <span className="ms-2 font-latin text-xs text-text-muted" dir="rtl">
+                  <span className="ms-2 tabular-nums text-xs text-text-muted" dir="rtl">
                     {rating > 0 ? `${rating} / 5` : "اختاري النجوم"}
                   </span>
                 </div>

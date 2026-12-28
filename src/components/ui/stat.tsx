@@ -29,13 +29,13 @@ export function Stat({
     >
       <span className="text-xs font-medium text-text-muted">{label}</span>
       <div className="flex items-baseline gap-2">
-        <span className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-text">
+        <span className="text-3xl sm:text-4xl font-semibold text-text">
           {value}
         </span>
         {trend && (
           <span
             className={cn(
-              "text-xs font-medium font-latin",
+              "text-xs font-medium tabular-nums",
               trend.isPositive ? "text-success" : "text-danger"
             )}
           >

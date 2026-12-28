@@ -35,6 +35,8 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
+import { ProviderCover } from "@/components/marketplace/provider-cover";
+import { ScallopEdge } from "@/components/ui/scallop-edge";
 import { PublicHeader } from "@/components/layout/PublicHeader";
 import { CloudinaryImage } from "@/components/ui/cloudinary-image";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -550,7 +552,7 @@ export default async function ProviderProfilePage({
 
   let bodySectionIdx = 0;
   const nextSectionBg = () =>
-    bodySectionIdx++ % 2 === 0 ? "bg-surface" : "bg-tint-blush";
+    bodySectionIdx++ % 2 === 0 ? "bg-surface" : "bg-tint-petal";
 
   return (
     <>
@@ -604,9 +606,14 @@ export default async function ProviderProfilePage({
         </Container>
       </nav>
 
-      {/* (1) COVER BAND: own cover, else first gallery photo, else a flat tint */}
-      <div className="relative h-48 w-full overflow-hidden bg-tint-blush lg:h-72">
-        {coverImage && (
+      {/* (1) COVER BAND: own cover, else first gallery photo, else a drawing of the trade */}
+      <div
+        className={cn(
+          "relative w-full overflow-hidden bg-tint-blush",
+          coverImage ? "h-52 lg:h-80" : "h-40 lg:h-56"
+        )}
+      >
+        {coverImage ? (
           <CloudinaryImage
             publicId={coverImage.publicId}
             src={coverImage.url}
@@ -616,24 +623,27 @@ export default async function ProviderProfilePage({
             priority
             containerClassName="rounded-none"
           />
+        ) : (
+          <ProviderCover slug={provider.slug} categorySlug={primaryCategory?.slug} />
         )}
+        <ScallopEdge className="absolute inset-x-0 -bottom-px text-surface" />
       </div>
 
-      <section className="border-b border-border bg-surface py-8 text-text lg:py-10">
+      <section className="bg-surface pb-8 text-text lg:pb-10">
         <Container>
-        <div className="flex flex-col md:flex-row items-start md:items-end gap-6 sm:gap-8">
+        <div className="flex flex-col items-start gap-4 md:flex-row md:gap-8">
           {/* Logo Avatar */}
-          <Avatar className="h-24 w-24 sm:h-28 sm:w-28 rounded-[8px] border border-border-strong bg-surface-raised shrink-0">
+          <Avatar className="relative z-10 -mt-12 h-24 w-24 shrink-0 rounded-[8px] border-4 border-surface bg-tint-rose sm:h-32 sm:w-32">
             {provider.logoUrl ? (
               <AvatarImage src={provider.logoUrl} alt={provider.name} />
             ) : null}
-            <AvatarFallback className="text-2xl font-display font-bold text-text">
-              {provider.name.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 2)}
+            <AvatarFallback className="bg-tint-rose text-4xl font-bold text-primary-hover">
+              {provider.name.replace(/\[[^\]]*\]|[^\p{L}\p{N}]/gu, "").slice(0, 1)}
             </AvatarFallback>
           </Avatar>
 
           {/* Title & Metadata */}
-          <div className="flex-1 min-w-0">
+          <div className="min-w-0 flex-1 md:pt-5">
             {/* Category Chips */}
             <div className="flex flex-wrap items-center gap-2 mb-3">
               {provider.categories.map((c) => (
@@ -645,7 +655,7 @@ export default async function ProviderProfilePage({
                   {c.category.nameAr}
                 </Badge>
               ))}
-              <span className="flex items-center gap-1 text-xs text-text-muted ms-2">
+              <span className="flex items-center gap-1 text-sm text-text-muted ms-1">
                 <MapPin className="h-3.5 w-3.5 text-accent-text" weight="fill" />
                 <span>{districtName}</span>
                 {provider.address && (
@@ -656,11 +666,11 @@ export default async function ProviderProfilePage({
 
             {/* Name & Verified Badge */}
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="font-display text-display font-bold text-text tracking-tight leading-tight">
+              <h1 className="font-bold text-text">
                 {provider.name}
               </h1>
               {visibility.isVisible && (
-                <Badge variant="success" size="md" className="shrink-0">
+                <Badge variant="accent" size="md" className="shrink-0">
                   <SealCheck className="h-4 w-4" weight="fill" />
                   <span>ملف موثّق</span>
                 </Badge>
@@ -699,7 +709,7 @@ export default async function ProviderProfilePage({
       <section className="border-b border-border bg-surface-raised py-6">
         <Container className="flex flex-wrap items-center justify-between gap-4">
           <div className="contents md:flex md:items-center md:gap-3">
-            <span className="hidden text-xs text-text-muted md:inline">
+            <span className="hidden text-sm text-text-muted lg:inline">
               للاستفسار والحجز المباشر:
             </span>
             <Suspense fallback={null}>
@@ -731,7 +741,7 @@ export default async function ProviderProfilePage({
           </Suspense>
 
           {/* (8) Social Links, Maps & Share */}
-          <div className="flex flex-wrap items-center gap-3 text-xs">
+          <div className="flex flex-wrap items-center gap-3 text-sm">
             {provider.mapsUrl && (
               <Button
                 asChild
@@ -828,21 +838,21 @@ export default async function ProviderProfilePage({
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <h4 className="font-display font-semibold text-base text-text">
+                        <h3 className="text-lg font-semibold text-text">
                           {offer.title}
-                        </h4>
+                        </h3>
                         <Tag className="h-4 w-4 text-accent-text shrink-0" weight="light" />
                       </div>
 
                       {offer.description && (
-                        <p className="mt-2 text-sm text-text-muted leading-relaxed whitespace-pre-line">
+                        <p className="mt-2 text-base text-text-muted leading-relaxed whitespace-pre-line">
                           {offer.description}
                         </p>
                       )}
                     </div>
 
                     <div className="mt-6 pt-4 border-t border-border flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-latin font-bold text-base text-text">
+                      <span className="text-lg font-bold tabular-nums text-text">
                         {offer.price !== null
                           ? formatMoney(offer.price)
                           : "تواصلي لمعرفة السعر"}
@@ -942,7 +952,7 @@ export default async function ProviderProfilePage({
                           <span>{WEEKDAY_LABELS_AR[day]}</span>
                         </span>
                         {slot.isOpen && slot.open && slot.close ? (
-                          <span className="font-latin text-xs text-text">
+                          <span className="text-sm tabular-nums text-text">
                             {formatTime24ToArabic12(slot.open)} –{" "}
                             {formatTime24ToArabic12(slot.close)}
                           </span>

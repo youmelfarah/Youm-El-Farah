@@ -44,7 +44,7 @@ export default async function AboutPage() {
     <>
       <PublicHeader variant="solid" initialWeddingDate={weddingDate} />
 
-      <ListingHero title={hero.title} intro={hero.intro} scallop={false} />
+      <ListingHero title={hero.title} intro={hero.intro} />
 
       {/* Why the site exists */}
       <section className="py-14 lg:py-16">
@@ -59,7 +59,7 @@ export default async function AboutPage() {
       </section>
 
       {/* What a provider page holds */}
-      <section className="bg-tint-peach lg:grid lg:grid-cols-[42vw_1fr]">
+      <section className="bg-tint-blush lg:grid lg:grid-cols-[42vw_1fr]">
         <div className="relative h-72 sm:h-96 lg:h-auto">
           <Image
             src={profile.image}
@@ -74,7 +74,7 @@ export default async function AboutPage() {
           <dl className="mt-7 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:mt-10 lg:gap-y-10">
             {profile.items.map((item) => (
               <div key={item.title}>
-                <dt className="font-display text-2xl font-semibold text-primary">{item.title}</dt>
+                <dt className="text-xl font-semibold text-primary">{item.title}</dt>
                 <dd className="mt-1 text-lg">{item.body}</dd>
               </div>
             ))}
@@ -92,7 +92,7 @@ export default async function AboutPage() {
           <div className="mt-8 grid gap-10 md:grid-cols-2 md:gap-16 lg:mt-10">
             {[roles.ours, roles.yours].map((side) => (
               <div key={side.title}>
-                <h3 className="font-display text-2xl font-semibold text-primary">{side.title}</h3>
+                <h3 className="text-xl font-semibold text-primary">{side.title}</h3>
                 <ul className="mt-3 list-none p-0">
                   {side.items.map((item) => (
                     <li key={item} className="border-b border-border py-4 text-lg last:border-b-0">
@@ -103,7 +103,7 @@ export default async function AboutPage() {
               </div>
             ))}
           </div>
-          <div className="mt-10 grid gap-2 bg-tint-butter px-6 py-8 sm:px-10 lg:mt-14 lg:grid-cols-[1fr_1.35fr] lg:items-center lg:gap-12 lg:py-10">
+          <div data-theme="dark" className="mt-10 grid gap-2 px-6 py-8 sm:px-10 lg:mt-14 lg:grid-cols-[1fr_1.35fr] lg:items-center lg:gap-12 lg:py-10">
             <h2 className="font-bold">{money.title}</h2>
             <p className="max-w-[36em] text-lg">{money.body}</p>
           </div>
@@ -111,7 +111,7 @@ export default async function AboutPage() {
       </section>
 
       {/* Coverage */}
-      <section className="bg-tint-sky py-14 lg:py-16">
+      <section className="bg-tint-petal py-14 lg:py-16">
         <Container>
           <h2 className="font-bold">{districts.title}</h2>
           <p className="mt-2 max-w-[36em] text-lg">{districts.body}</p>
@@ -120,7 +120,7 @@ export default async function AboutPage() {
               <li key={district.value}>
                 <Link
                   href={`/services?district=${district.value}`}
-                  className="inline-flex min-h-11 items-center font-display text-2xl font-semibold underline decoration-border-strong decoration-1 underline-offset-8 transition-colors hover:text-primary hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                  className="inline-flex min-h-11 items-center text-xl font-semibold underline decoration-border-strong decoration-1 underline-offset-8 transition-colors hover:text-primary hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                 >
                   {district.label}
                 </Link>
@@ -148,14 +148,14 @@ export default async function AboutPage() {
                       />
                     ) : (
                       <Avatar className="h-full w-full">
-                        <AvatarFallback className="font-display text-lg">
+                        <AvatarFallback className="text-lg">
                           {member.name.slice(0, 2)}
                         </AvatarFallback>
                       </Avatar>
                     )}
                   </div>
                   <div>
-                    <h3 className="font-display text-xl font-semibold">{member.name}</h3>
+                    <h3 className="text-xl font-semibold">{member.name}</h3>
                     <p className="text-text-muted">{member.role}</p>
                   </div>
                 </li>

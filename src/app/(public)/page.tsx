@@ -237,7 +237,7 @@ export default async function HomePage(props: HomePageProps = {}) {
                 <Link
                   key={c.id}
                   href={`/services/${c.slug}`}
-                  className="inline-flex min-h-11 items-center font-display text-xl font-semibold text-text underline decoration-border-strong decoration-1 underline-offset-8 transition-colors hover:text-primary hover:decoration-primary"
+                  className="inline-flex min-h-11 items-center text-xl font-semibold text-text underline decoration-border-strong decoration-1 underline-offset-8 transition-colors hover:text-primary hover:decoration-primary"
                 >
                   {c.nameAr}
                 </Link>
@@ -248,7 +248,7 @@ export default async function HomePage(props: HomePageProps = {}) {
       </section>
 
       {/* How it works */}
-      <section className="bg-tint-blush lg:grid lg:grid-cols-[42vw_1fr]">
+      <section className="bg-tint-petal lg:grid lg:grid-cols-[42vw_1fr]">
         <div className="relative h-[52svh] lg:h-auto">
           <Image
             src="/images/home/dancing-couple.webp"
@@ -265,7 +265,7 @@ export default async function HomePage(props: HomePageProps = {}) {
           <ol className="mt-8 flex list-none flex-col gap-8 p-0 lg:mt-12 lg:gap-11">
             {homeContent.howItWorks.steps.map((step) => (
               <li key={step.number}>
-                <h3 className="font-display text-2xl font-semibold text-primary lg:text-3xl">{step.title}</h3>
+                <h3 className="text-2xl font-semibold text-primary">{step.title}</h3>
                 <p className="mt-1 max-w-[32em] text-lg text-text-muted">{step.description}</p>
               </li>
             ))}
@@ -337,7 +337,7 @@ export default async function HomePage(props: HomePageProps = {}) {
           sizes="100vw"
           className="object-cover object-[50%_45%]"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-[#33211C]/65" />
+        <div aria-hidden="true" className="absolute inset-0 bg-scrim/70" />
         <Container className="relative py-20 lg:py-36">
           <h2 className="max-w-[14em] font-bold" style={H2_STYLE}>
             {homeContent.forProviders.title}

@@ -383,9 +383,9 @@ export function AvailabilityClient({
                     isToday && "ring-2 ring-ring ring-offset-2 ring-offset-surface"
                   )}
                 >
-                  <span className="font-latin text-xs leading-none">{cell.day}</span>
+                  <span className="tabular-nums text-xs leading-none">{cell.day}</span>
                   {isBooked && !isOutOfRange && (
-                    <span className="text-[9px] leading-none mt-1 opacity-90">
+                    <span className="text-xs leading-none mt-1 opacity-90">
                       محجوز
                     </span>
                   )}
@@ -492,13 +492,13 @@ export function AvailabilityClient({
                 <Badge
                   key={d}
                   variant="neutral"
-                  className="font-latin text-xs"
+                  className="tabular-nums text-xs"
                 >
                   {formatArabicDateString(d)}
                 </Badge>
               ))}
               {upcomingBlockedList.length > 30 && (
-                <span className="px-2 py-1 text-xs text-text-muted font-latin">
+                <span className="px-2 py-1 text-xs text-text-muted tabular-nums">
                   و {upcomingBlockedList.length - 30} يوماً آخر...
                 </span>
               )}
