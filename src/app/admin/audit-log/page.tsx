@@ -129,7 +129,7 @@ export default async function AdminAuditLogPage(props: {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold text-text sm:text-3xl">سجل النشاط الإداري</h1>
+          <h1 className="text-2xl font-bold text-text sm:text-3xl">سجل النشاط الإداري</h1>
           <p className="mt-1 text-xs text-text-muted">
             سجل غير قابل للتعديل لجميع العمليات الإدارية الحساسة على المنصة.
           </p>
@@ -208,7 +208,7 @@ export default async function AdminAuditLogPage(props: {
             <MobileCardItem key={log.id}>
               <div className="flex items-start justify-between gap-2">
                 <span className="font-semibold text-text">{formatActionLabel(log.action)}</span>
-                <span className="text-[11px] text-text-muted font-latin">
+                <span className="text-xs text-text-muted tabular-nums">
                   {formatDateWithTime(log.createdAt)}
                 </span>
               </div>
@@ -229,14 +229,14 @@ export default async function AdminAuditLogPage(props: {
                   </div>
                 )}
                 <div>
-                  الكيان: <span className="font-mono">{log.entityType}</span> ({log.entityId})
+                  الكيان: <span className="tabular-nums">{log.entityType}</span> ({log.entityId})
                 </div>
               </div>
 
               {log.details && (
                 <pre
                   dir="ltr"
-                  className="rounded-[2px] bg-surface-muted p-2 font-mono text-[10px] text-text overflow-x-auto whitespace-pre-wrap break-all"
+                  className="rounded-[2px] bg-surface-muted p-2 tabular-nums text-xs text-text overflow-x-auto whitespace-pre-wrap break-all"
                 >
                   {typeof log.details === "string"
                     ? log.details
@@ -271,26 +271,26 @@ export default async function AdminAuditLogPage(props: {
             ) : (
               logs.map((log) => (
                 <TableRow key={log.id} className="align-top">
-                  <TableCell className="text-xs whitespace-nowrap text-text-muted font-latin">
+                  <TableCell className="text-xs whitespace-nowrap text-text-muted tabular-nums">
                     {formatDateWithTime(log.createdAt)}
                   </TableCell>
                   <TableCell className="text-xs whitespace-nowrap">
                     <p className="font-semibold text-text">{log.admin.name}</p>
-                    <p className="text-[10px] text-text-muted font-latin" dir="ltr">
+                    <p className="text-xs text-text-muted tabular-nums" dir="ltr">
                       {log.admin.email}
                     </p>
                   </TableCell>
                   <TableCell className="whitespace-nowrap">
-                    <span className="font-mono text-xs font-semibold text-text">
+                    <span className="tabular-nums text-xs font-semibold text-text">
                       {log.action}
                     </span>
-                    <p className="text-[10px] text-text-muted">
+                    <p className="text-xs text-text-muted">
                       {formatActionLabel(log.action)}
                     </p>
                   </TableCell>
                   <TableCell className="text-xs text-text-muted whitespace-nowrap">
-                    <span className="font-mono">{log.entityType}</span>
-                    <p className="text-[10px] font-mono truncate max-w-[120px]" dir="ltr">
+                    <span className="tabular-nums">{log.entityType}</span>
+                    <p className="text-xs tabular-nums truncate max-w-[120px]" dir="ltr">
                       {log.entityId}
                     </p>
                   </TableCell>
@@ -310,7 +310,7 @@ export default async function AdminAuditLogPage(props: {
                     {log.details ? (
                       <pre
                         dir="ltr"
-                        className="max-h-24 overflow-auto rounded-[2px] bg-surface-muted p-2 font-mono text-[10px] text-text leading-tight"
+                        className="max-h-24 overflow-auto rounded-[2px] bg-surface-muted p-2 tabular-nums text-xs text-text leading-tight"
                       >
                         {typeof log.details === "string"
                           ? log.details

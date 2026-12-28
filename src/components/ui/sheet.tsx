@@ -111,7 +111,7 @@ export const SheetTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn("font-display text-lg font-semibold text-text", className)}
+    className={cn(" text-lg font-semibold text-text", className)}
     {...props}
   />
 ));

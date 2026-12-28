@@ -68,19 +68,19 @@ function LacePhoto({ image, size, className }: { image: JourneyImageConfig; size
 function WeddingCar() {
   return (
     <g>
-      <rect x="-17" y="-31" width="34" height="62" rx="13" fill="#1F4A42" fillOpacity="0.18" transform="translate(3 4)" />
+      <rect x="-17" y="-31" width="34" height="62" rx="13" fill="#35141F" fillOpacity="0.18" transform="translate(3 4)" />
       {[[-18, -20], [14, -20], [-18, 11], [14, 11]].map(([x, y]) => (
-        <rect key={`${x}${y}`} x={x} y={y} width="4" height="11" rx="2" fill="#23352F" />
+        <rect key={`${x}${y}`} x={x} y={y} width="4" height="11" rx="2" fill="#35141F" />
       ))}
-      <rect x="-16" y="-31" width="32" height="62" rx="12" fill="#FFFFFF" stroke="#D9CFC6" />
-      <path d="M-11 7Q0 13 11 7L9 -1H-9Z" fill="#8FB4B0" />
-      <path d="M-10 -20Q0 -25 10 -20L8 -14H-8Z" fill="#8FB4B0" />
-      <rect x="-9" y="-13" width="18" height="11" rx="3" fill="#F6F0EA" />
-      <path d="M0 14L-13 30M0 14L13 30" stroke="#E9A9A4" strokeWidth="2" />
-      <circle cx="-4" cy="17" r="4.2" fill="#D9536F" />
-      <circle cx="4" cy="17" r="4.2" fill="#F08C7D" />
+      <rect x="-16" y="-31" width="32" height="62" rx="12" fill="#FFFFFF" stroke="#E6CDD0" />
+      <path d="M-11 7Q0 13 11 7L9 -1H-9Z" fill="#C79AA5" />
+      <path d="M-10 -20Q0 -25 10 -20L8 -14H-8Z" fill="#C79AA5" />
+      <rect x="-9" y="-13" width="18" height="11" rx="3" fill="#FBEFEF" />
+      <path d="M0 14L-13 30M0 14L13 30" stroke="#EFA9B4" strokeWidth="2" />
+      <circle cx="-4" cy="17" r="4.2" fill="#D2667F" />
+      <circle cx="4" cy="17" r="4.2" fill="#EE9FAA" />
       <circle cx="0" cy="22" r="4.2" fill="#B93555" />
-      <circle cx="0" cy="17.5" r="2" fill="#F5C76B" />
+      <circle cx="0" cy="17.5" r="2" fill="#F2C879" />
     </g>
   );
 }
@@ -277,7 +277,7 @@ export function BrideJourney({ content, counts, weddingDate }: BrideJourneyProps
                 </div>
 
                 <div className={cn(photoFirst ? "" : "md:order-1")}>
-                  <h3 className="font-invite font-bold" style={{ fontSize: "clamp(2rem, 2.9vw, 3.25rem)" }}>
+                  <h3 className="font-heading font-bold" style={{ fontSize: "clamp(2rem, 2.9vw, 3.25rem)" }}>
                     {stop.title}
                   </h3>
                   <p className="mt-1 max-w-[26em] text-lg">{stop.text}</p>

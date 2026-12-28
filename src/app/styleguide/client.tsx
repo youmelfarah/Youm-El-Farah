@@ -112,28 +112,27 @@ const lightColorTokens = [
   { name: "surface-muted", value: "var(--surface-muted)", desc: "خلفية الحاويات الوردية الناعمة (Blush)" },
   { name: "border", value: "var(--border)", desc: "حدود العناصر القياسية" },
   { name: "border-strong", value: "var(--border-strong)", desc: "حدود الحقول والحالات النشطة" },
-  { name: "text", value: "var(--text)", desc: "النصوص الأساسية والعناوين (Deep Plum)" },
+  { name: "text", value: "var(--text)", desc: "النصوص الأساسية والعناوين (Deep Wine)" },
   { name: "text-muted", value: "var(--text-muted)", desc: "النصوص التوضيحية والثانوية" },
   { name: "text-inverse", value: "var(--text-inverse)", desc: "النصوص الفاتحة على الخلفيات الداكنة" },
   { name: "primary", value: "var(--primary)", desc: "اللون الأساسي للأزرار والروابط النشطة (Rose)" },
   { name: "primary-hover", value: "var(--primary-hover)", desc: "حالة التحويم للون الأساسي" },
   { name: "on-primary", value: "var(--on-primary)", desc: "لون النص فوق الأزرار الأساسية" },
-  { name: "accent", value: "var(--accent)", desc: "اللون التزييني الذهبي (Gold)" },
-  { name: "accent-text", value: "var(--accent-text)", desc: "نصوص التأكيد الذهبية المقروءة" },
-  { name: "accent-contrast", value: "var(--accent-contrast)", desc: "نص التباين فوق الزر الذهبي" },
+  { name: "accent", value: "var(--accent)", desc: "لون التمييز: نفس الوردي الأساسي" },
+  { name: "accent-text", value: "var(--accent-text)", desc: "نصوص وأيقونات التمييز الوردية" },
+  { name: "accent-contrast", value: "var(--accent-contrast)", desc: "نص التباين فوق زر التمييز" },
   { name: "ring", value: "var(--ring)", desc: "حلقة التركيز المتاحة 2px" },
   { name: "success", value: "var(--success)", desc: "حالة النجاح والتأكيد" },
   { name: "warning", value: "var(--warning)", desc: "حالة التنبيه والانتظار" },
   { name: "danger", value: "var(--danger)", desc: "حالة الحذف والخطأ" },
   { name: "tint-blush", value: "var(--tint-blush)", desc: "تظليل وردي ناعم للأقسام" },
-  { name: "tint-peach", value: "var(--tint-peach)", desc: "تظليل خوخي دافئ للأقسام" },
-  { name: "tint-mint", value: "var(--tint-mint)", desc: "تظليل نعناعي لشارات التوفر" },
-  { name: "tint-sky", value: "var(--tint-sky)", desc: "تظليل سماوي هادي للشارات" },
-  { name: "tint-butter", value: "var(--tint-butter)", desc: "تظليل زبدي دافئ" },
+  { name: "tint-petal", value: "var(--tint-petal)", desc: "أفتح درجة وردي للأقسام المتبادلة" },
+  { name: "tint-rose", value: "var(--tint-rose)", desc: "أغمق درجة وردي فاتح: الفوتر" },
+  { name: "star", value: "var(--star)", desc: "دهبي نجوم التقييم بس" },
 ];
 
 const darkColorTokens = [
-  { name: "surface", value: "var(--surface)", desc: "خلفية الشريط الليلي السفلي (Deep Plum)" },
+  { name: "surface", value: "var(--surface)", desc: "خلفية الشريط الليلي السفلي (Deep Wine)" },
   { name: "surface-raised", value: "var(--surface-raised)", desc: "خلفية البطاقات الليلية" },
   { name: "surface-muted", value: "var(--surface-muted)", desc: "خلفية الحاويات الليلية المظللة" },
   { name: "border", value: "var(--border)", desc: "الحدود القياسية الليلية" },
@@ -144,9 +143,9 @@ const darkColorTokens = [
   { name: "primary", value: "var(--primary)", desc: "اللون الأساسي الليلي" },
   { name: "primary-hover", value: "var(--primary-hover)", desc: "حالة التحويم للون الأساسي الليلي" },
   { name: "on-primary", value: "var(--on-primary)", desc: "لون النص فوق الزر الأساسي الليلي" },
-  { name: "accent", value: "var(--accent)", desc: "اللون التزييني الذهبي الليلي" },
-  { name: "accent-text", value: "var(--accent-text)", desc: "نصوص التأكيد الذهبية الليلية" },
-  { name: "accent-contrast", value: "var(--accent-contrast)", desc: "نص التباين فوق الزر الذهبي" },
+  { name: "accent", value: "var(--accent)", desc: "لون التمييز الوردي الليلي" },
+  { name: "accent-text", value: "var(--accent-text)", desc: "نصوص التمييز الوردية الليلية" },
+  { name: "accent-contrast", value: "var(--accent-contrast)", desc: "نص التباين فوق زر التمييز" },
   { name: "ring", value: "var(--ring)", desc: "حلقة التركيز المتاحة الليلية" },
   { name: "success", value: "var(--success)", desc: "حالة النجاح الليلية" },
   { name: "warning", value: "var(--warning)", desc: "حالة التنبيه الليلية" },
@@ -186,14 +185,14 @@ export function StyleGuideClient() {
           <Container className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-latin text-xs uppercase tracking-widest text-accent-text">
+                <span className="tabular-nums text-xs uppercase tracking-widest text-accent-text">
                   DESIGN SYSTEM SPECIFICATION
                 </span>
                 <Badge variant="accent" size="sm">
                   DEV ONLY
                 </Badge>
               </div>
-              <h1 className="font-display text-xl sm:text-2xl font-bold text-text mt-1">
+              <h1 className="text-xl sm:text-2xl font-bold text-text mt-1">
                 نظام تصميم يوم الفرح <Bidi dir="ltr">(Youm El-Farah Design System)</Bidi>
               </h1>
               <p className="text-xs text-text-muted mt-0.5">
@@ -247,7 +246,7 @@ export function StyleGuideClient() {
           {/* Banner indicator */}
           <div className="border-b border-border/60 bg-surface-muted/60 px-5 py-2.5">
             <Container className="flex items-center justify-between">
-              <span className="font-latin text-xs uppercase tracking-wider text-accent-text">
+              <span className="tabular-nums text-xs uppercase text-accent-text">
                 01. EDITORIAL HYBRID PROOF (DARK HERO BAND FOLLOWED BY LIGHT SECTION)
               </span>
               <Badge variant="accent" size="sm">
@@ -283,7 +282,7 @@ export function StyleGuideClient() {
               <Container>
                 <div className="max-w-2xl flex flex-col gap-5">
                   <div className="flex items-center gap-2">
-                    <span className="eyebrow text-accent-text">
+                    <span className="text-xs text-accent-text">
                       EXCLUSIVE EDITORIAL HERO
                     </span>
                     <Badge variant="accent" size="sm">
@@ -291,7 +290,7 @@ export function StyleGuideClient() {
                     </Badge>
                   </div>
 
-                  <h2 className="font-display text-display font-bold text-text leading-tight">
+                  <h2 className="text-display font-bold text-text leading-tight">
                     نصنع من تفاصيل زفافكِ لوحة خالدة
                   </h2>
 
@@ -320,7 +319,7 @@ export function StyleGuideClient() {
           >
             <Container>
               <div className="border-b border-border/60 pb-3 mb-8 flex items-center justify-between">
-                <span className="font-latin text-xs uppercase tracking-wider text-accent-text">
+                <span className="tabular-nums text-xs uppercase text-accent-text">
                   HYBRID PROOF: LIGHT CONTENT SECTION (IVORY SURFACE)
                 </span>
                 <Badge variant="neutral" size="sm">
@@ -331,7 +330,6 @@ export function StyleGuideClient() {
               <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
                 <div className="flex flex-col gap-5 lg:col-span-5">
                   <SectionHeading
-                    eyebrow="BENI SUEF WEDDING CURATION"
                     title="أرقى قاعات الأفراح واستوديوهات التصوير"
                     description="دليلكِ الحصري لأرقى قاعات الأفراح واستوديوهات التصوير ومصممي الديكور في بني سويف. مقارنات دقيقة، أسعار معلنة، وتأكيد فوري للحجوزات."
                   />
@@ -364,7 +362,7 @@ export function StyleGuideClient() {
                         <p className="text-xs font-medium text-text">
                           «قاعة اللؤلؤة الملكية - بني سويف الجديدة»
                         </p>
-                        <p className="text-[11px] text-text-muted mt-0.5">
+                        <p className="text-xs text-text-muted mt-0.5">
                           سعة 450 فرد • إطلالة بانورامية • إضاءة سينمائية
                         </p>
                       </div>
@@ -372,17 +370,17 @@ export function StyleGuideClient() {
 
                     <div className="flex flex-col gap-4 sm:pt-10">
                       <div className="rounded-[4px] border border-border bg-surface-raised p-5">
-                        <span className="font-latin text-xs uppercase tracking-wider text-accent-text">
+                        <span className="tabular-nums text-xs uppercase text-accent-text">
                           EXCLUSIVE OFFER <Bidi dir="ltr">(Sample)</Bidi>
                         </span>
-                        <h4 className="font-display text-base font-semibold text-text mt-1">
+                        <h4 className="text-base font-semibold text-text mt-1">
                           عرض باقة تصوير الموسم 2026
                         </h4>
                         <p className="text-xs text-text-muted mt-1 leading-relaxed">
                           جلسة تصوير خارجية كاملة بالإضافة إلى ألبوم مخملي فاخر وتصوير سينمائي 4K.
                         </p>
                         <div className="mt-4 flex items-center justify-between">
-                          <span className="font-latin text-lg font-bold text-text">
+                          <span className="tabular-nums text-lg font-bold text-text">
                             {formatMoney(6500)}
                           </span>
                           <Button variant="accent" size="sm">
@@ -419,7 +417,7 @@ export function StyleGuideClient() {
                     <Badge variant="neutral" size="sm" className="mb-2">
                       السمة الأساسية [DATA-THEME=&quot;LIGHT&quot;]
                     </Badge>
-                    <h2 className="font-display text-2xl font-bold text-text">
+                    <h2 className="text-2xl font-bold text-text">
                       السمة النهارية <Bidi dir="ltr">(Light Theme)</Bidi>
                     </h2>
                     <p className="text-xs text-text-muted mt-1">
@@ -429,7 +427,7 @@ export function StyleGuideClient() {
 
                   {/* 1. Color Palette */}
                   <div className="flex flex-col gap-3">
-                    <h3 className="font-display text-base font-semibold text-text">
+                    <h3 className="text-base font-semibold text-text">
                       رموز الألوان <Bidi dir="ltr">(Color Tokens)</Bidi>
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -443,10 +441,10 @@ export function StyleGuideClient() {
                             style={{ backgroundColor: t.value }}
                           />
                           <div className="flex flex-col min-w-0">
-                            <span className="font-mono text-[11px] font-semibold text-text">
+                            <span className="tabular-nums text-xs font-semibold text-text">
                               --{t.name}
                             </span>
-                            <span className="text-[10px] text-text-muted truncate">
+                            <span className="text-xs text-text-muted truncate">
                               {t.desc}
                             </span>
                           </div>
@@ -457,12 +455,12 @@ export function StyleGuideClient() {
 
                   {/* 2. Typographic Scale */}
                   <div className="flex flex-col gap-4 border-t border-border pt-6">
-                    <h3 className="font-display text-base font-semibold text-text">
+                    <h3 className="text-base font-semibold text-text">
                       السلم الطباعي <Bidi dir="ltr">(Type Scale)</Bidi>
                     </h3>
                     <div className="flex flex-col gap-4">
                       <div>
-                        <span className="text-[10px] text-text-muted font-mono">
+                        <span className="text-xs text-text-muted tabular-nums">
                           display (2.75rem - 5.5rem):
                         </span>
                         <div className="text-display font-semibold text-text">
@@ -470,7 +468,7 @@ export function StyleGuideClient() {
                         </div>
                       </div>
                       <div>
-                        <span className="text-[10px] text-text-muted font-mono">
+                        <span className="text-xs text-text-muted tabular-nums">
                           h1 (2.25rem - 3.75rem):
                         </span>
                         <div className="text-h1 font-semibold text-text">
@@ -478,7 +476,7 @@ export function StyleGuideClient() {
                         </div>
                       </div>
                       <div>
-                        <span className="text-[10px] text-text-muted font-mono">
+                        <span className="text-xs text-text-muted tabular-nums">
                           h2 (1.75rem - 2.75rem):
                         </span>
                         <div className="text-h2 font-semibold text-text">
@@ -486,7 +484,7 @@ export function StyleGuideClient() {
                         </div>
                       </div>
                       <div>
-                        <span className="text-[10px] text-text-muted font-mono">
+                        <span className="text-xs text-text-muted tabular-nums">
                           h3 (1.375rem - 1.75rem):
                         </span>
                         <div className="text-h3 font-semibold text-text">
@@ -494,7 +492,7 @@ export function StyleGuideClient() {
                         </div>
                       </div>
                       <div>
-                        <span className="text-[10px] text-text-muted font-mono">
+                        <span className="text-xs text-text-muted tabular-nums">
                           body-lg (1.125rem) line-height 1.85:
                         </span>
                         <p className="text-body-lg text-text">
@@ -502,7 +500,7 @@ export function StyleGuideClient() {
                         </p>
                       </div>
                       <div>
-                        <span className="text-[10px] text-text-muted font-mono">
+                        <span className="text-xs text-text-muted tabular-nums">
                           body (1rem) line-height 1.85:
                         </span>
                         <p className="text-body text-text">
@@ -510,7 +508,7 @@ export function StyleGuideClient() {
                         </p>
                       </div>
                       <div>
-                        <span className="text-[10px] text-text-muted font-mono">
+                        <span className="text-xs text-text-muted tabular-nums">
                           small (0.875rem) & caption (0.75rem):
                         </span>
                         <p className="text-small text-text-muted">
@@ -521,10 +519,10 @@ export function StyleGuideClient() {
                         </p>
                       </div>
                       <div>
-                        <span className="text-[10px] text-text-muted font-mono">
+                        <span className="text-xs text-text-muted tabular-nums">
                           Latin Eyebrow (tracking 0.18em):
                         </span>
-                        <p className="eyebrow text-accent-text">
+                        <p className="text-xs text-accent-text">
                           CURATED WEDDING DIRECTORY • BENI SUEF
                         </p>
                       </div>
@@ -533,7 +531,7 @@ export function StyleGuideClient() {
 
                   {/* 3. Button States */}
                   <div className="flex flex-col gap-4 border-t border-border pt-6">
-                    <h3 className="font-display text-base font-semibold text-text">
+                    <h3 className="text-base font-semibold text-text">
                       أزرار النظام بجميع حالاتها <Bidi dir="ltr">(Button States)</Bidi>
                     </h3>
                     <div className="flex flex-wrap items-center gap-2.5">
@@ -563,7 +561,7 @@ export function StyleGuideClient() {
 
                   {/* 4. Form Controls */}
                   <div className="flex flex-col gap-4 border-t border-border pt-6">
-                    <h3 className="font-display text-base font-semibold text-text">
+                    <h3 className="text-base font-semibold text-text">
                       حقول الإدخال والتحكم <Bidi dir="ltr">(Form Controls)</Bidi>
                     </h3>
                     <div className="grid grid-cols-1 gap-4">
@@ -629,7 +627,7 @@ export function StyleGuideClient() {
 
                   {/* 5. Feedback, Modals & Menus */}
                   <div className="flex flex-col gap-4 border-t border-border pt-6">
-                    <h3 className="font-display text-base font-semibold text-text">
+                    <h3 className="text-base font-semibold text-text">
                       النوافذ والقوائم والتنبيهات <Bidi dir="ltr">(Feedback & Overlays)</Bidi>
                     </h3>
                     <div className="flex flex-wrap items-center gap-3">
@@ -738,7 +736,7 @@ export function StyleGuideClient() {
 
                   {/* 6. Cards, Badges, Table & Stats */}
                   <div className="flex flex-col gap-4 border-t border-border pt-6">
-                    <h3 className="font-display text-base font-semibold text-text">
+                    <h3 className="text-base font-semibold text-text">
                       البطاقات والشارات والجداول <Bidi dir="ltr">(Cards & Data Display)</Bidi>
                     </h3>
                     <div className="flex flex-wrap items-center gap-2">
@@ -775,7 +773,7 @@ export function StyleGuideClient() {
                         </p>
                         <div className="mt-3 flex items-center justify-between">
                           <Rating value={4.8} count={38} />
-                          <span className="font-latin text-sm font-bold text-text">
+                          <span className="tabular-nums text-sm font-bold text-text">
                             {formatMoney(25000)}
                           </span>
                         </div>
@@ -806,7 +804,7 @@ export function StyleGuideClient() {
                             <TableCell>
                               <Badge variant="success" size="sm">متاح</Badge>
                             </TableCell>
-                            <TableCell className="text-end font-latin">{formatMoney(4500)}</TableCell>
+                            <TableCell className="text-end tabular-nums">{formatMoney(4500)}</TableCell>
                           </TableRow>
                           <TableRow>
                             <TableCell className="font-medium">قاعة فينيسيا</TableCell>
@@ -814,7 +812,7 @@ export function StyleGuideClient() {
                             <TableCell>
                               <Badge variant="warning" size="sm">قيد الحجز</Badge>
                             </TableCell>
-                            <TableCell className="text-end font-latin">{formatMoney(18000)}</TableCell>
+                            <TableCell className="text-end tabular-nums">{formatMoney(18000)}</TableCell>
                           </TableRow>
                         </TableBody>
                       </Table>
@@ -857,7 +855,7 @@ export function StyleGuideClient() {
                     <Badge variant="accent" size="sm" className="mb-2">
                       السمة الليلية [DATA-THEME=&quot;DARK&quot;]
                     </Badge>
-                    <h2 className="font-display text-2xl font-bold text-text">
+                    <h2 className="text-2xl font-bold text-text">
                       السمة الليلية الفاخرة <Bidi dir="ltr">(Dark Luxury)</Bidi>
                     </h2>
                     <p className="text-xs text-text-muted mt-1">
@@ -867,7 +865,7 @@ export function StyleGuideClient() {
 
                   {/* 1. Color Palette */}
                   <div className="flex flex-col gap-3">
-                    <h3 className="font-display text-base font-semibold text-text">
+                    <h3 className="text-base font-semibold text-text">
                       رموز الألوان الليلية <Bidi dir="ltr">(Dark Tokens)</Bidi>
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -881,10 +879,10 @@ export function StyleGuideClient() {
                             style={{ backgroundColor: t.value }}
                           />
                           <div className="flex flex-col min-w-0">
-                            <span className="font-mono text-[11px] font-semibold text-text">
+                            <span className="tabular-nums text-xs font-semibold text-text">
                               --{t.name}
                             </span>
-                            <span className="text-[10px] text-text-muted truncate">
+                            <span className="text-xs text-text-muted truncate">
                               {t.desc}
                             </span>
                           </div>
@@ -895,12 +893,12 @@ export function StyleGuideClient() {
 
                   {/* 2. Typographic Scale on Dark */}
                   <div className="flex flex-col gap-4 border-t border-border pt-6">
-                    <h3 className="font-display text-base font-semibold text-text">
+                    <h3 className="text-base font-semibold text-text">
                       السلم الطباعي على الخلفية الداكنة
                     </h3>
                     <div className="flex flex-col gap-4">
                       <div>
-                        <span className="text-[10px] text-text-muted font-mono">
+                        <span className="text-xs text-text-muted tabular-nums">
                           display (2.75rem - 5.5rem):
                         </span>
                         <div className="text-display font-semibold text-text">
@@ -908,7 +906,7 @@ export function StyleGuideClient() {
                         </div>
                       </div>
                       <div>
-                        <span className="text-[10px] text-text-muted font-mono">
+                        <span className="text-xs text-text-muted tabular-nums">
                           h1 (2.25rem - 3.75rem):
                         </span>
                         <div className="text-h1 font-semibold text-text">
@@ -916,7 +914,7 @@ export function StyleGuideClient() {
                         </div>
                       </div>
                       <div>
-                        <span className="text-[10px] text-text-muted font-mono">
+                        <span className="text-xs text-text-muted tabular-nums">
                           h2 (1.75rem - 2.75rem):
                         </span>
                         <div className="text-h2 font-semibold text-text">
@@ -924,7 +922,7 @@ export function StyleGuideClient() {
                         </div>
                       </div>
                       <div>
-                        <span className="text-[10px] text-text-muted font-mono">
+                        <span className="text-xs text-text-muted tabular-nums">
                           body-lg (1.125rem):
                         </span>
                         <p className="text-body-lg text-text">
@@ -932,10 +930,10 @@ export function StyleGuideClient() {
                         </p>
                       </div>
                       <div>
-                        <span className="text-[10px] text-text-muted font-mono">
+                        <span className="text-xs text-text-muted tabular-nums">
                           Latin Eyebrow (tracking 0.18em):
                         </span>
-                        <p className="eyebrow text-accent-text">
+                        <p className="text-xs text-accent-text">
                           CURATED WEDDING DIRECTORY • BENI SUEF
                         </p>
                       </div>
@@ -944,7 +942,7 @@ export function StyleGuideClient() {
 
                   {/* 3. Button States on Dark */}
                   <div className="flex flex-col gap-4 border-t border-border pt-6">
-                    <h3 className="font-display text-base font-semibold text-text">
+                    <h3 className="text-base font-semibold text-text">
                       أزرار السمة الليلية (أزرار معكوسة)
                     </h3>
                     <div className="flex flex-wrap items-center gap-2.5">
@@ -965,7 +963,7 @@ export function StyleGuideClient() {
 
                   {/* 4. Form Controls on Dark */}
                   <div className="flex flex-col gap-4 border-t border-border pt-6">
-                    <h3 className="font-display text-base font-semibold text-text">
+                    <h3 className="text-base font-semibold text-text">
                       حقول الإدخال على الخلفية الداكنة <Bidi dir="ltr">(Form Controls)</Bidi>
                     </h3>
                     <div className="grid grid-cols-1 gap-4">
@@ -1007,7 +1005,7 @@ export function StyleGuideClient() {
 
                   {/* 5. Dark Dialogs & Feedback */}
                   <div className="flex flex-col gap-4 border-t border-border pt-6">
-                    <h3 className="font-display text-base font-semibold text-text">
+                    <h3 className="text-base font-semibold text-text">
                       النوافذ الليلية <Bidi dir="ltr">(Dark Dialogs & Feedback)</Bidi>
                     </h3>
                     <div className="flex flex-wrap items-center gap-3">
@@ -1038,7 +1036,7 @@ export function StyleGuideClient() {
 
                   {/* 6. Tabs on Dark */}
                   <div className="flex flex-col gap-3 border-t border-border pt-6">
-                    <h3 className="font-display text-base font-semibold text-text">
+                    <h3 className="text-base font-semibold text-text">
                       ألسنة التبويب الليلية <Bidi dir="ltr">(Dark Tabs)</Bidi>
                     </h3>
                     <Tabs defaultValue="overview" className="w-full">
@@ -1061,7 +1059,7 @@ export function StyleGuideClient() {
 
                   {/* 7. Cards, Badges, Table & Stats on Dark */}
                   <div className="flex flex-col gap-4 border-t border-border pt-6">
-                    <h3 className="font-display text-base font-semibold text-text">
+                    <h3 className="text-base font-semibold text-text">
                       البطاقات والشارات والجداول الليلية <Bidi dir="ltr">(Dark Cards & Data)</Bidi>
                     </h3>
                     <div className="flex flex-wrap items-center gap-2">
@@ -1097,7 +1095,7 @@ export function StyleGuideClient() {
                         </p>
                         <div className="mt-3 flex items-center justify-between">
                           <Rating value={4.9} count={52} />
-                          <span className="font-latin text-sm font-bold text-accent-text">
+                          <span className="tabular-nums text-sm font-bold text-accent-text">
                             {formatMoney(32000)}
                           </span>
                         </div>
@@ -1128,7 +1126,7 @@ export function StyleGuideClient() {
                             <TableCell>
                               <Badge variant="success" size="sm">متاح</Badge>
                             </TableCell>
-                            <TableCell className="text-end font-latin">{formatMoney(8500)}</TableCell>
+                            <TableCell className="text-end tabular-nums">{formatMoney(8500)}</TableCell>
                           </TableRow>
                           <TableRow>
                             <TableCell className="font-medium">قصر الفيروز</TableCell>
@@ -1136,7 +1134,7 @@ export function StyleGuideClient() {
                             <TableCell>
                               <Badge variant="accent" size="sm">مميز</Badge>
                             </TableCell>
-                            <TableCell className="text-end font-latin">{formatMoney(32000)}</TableCell>
+                            <TableCell className="text-end tabular-nums">{formatMoney(32000)}</TableCell>
                           </TableRow>
                         </TableBody>
                       </Table>
@@ -1149,10 +1147,10 @@ export function StyleGuideClient() {
             {/* CONTRAST VERIFICATION TABLE */}
             <div className="mt-16 rounded-[8px] border border-border bg-surface-raised p-6 sm:p-8">
               <div className="border-b border-border pb-4 mb-6">
-                <span className="font-latin text-xs uppercase tracking-wider text-accent-text">
+                <span className="tabular-nums text-xs uppercase text-accent-text">
                   WCAG 2.1 AA COMPLIANCE REPORT
                 </span>
-                <h3 className="font-display text-xl font-bold text-text mt-1">
+                <h3 className="text-xl font-bold text-text mt-1">
                   تقرير التحقق من تباين الألوان <Bidi dir="ltr">(WCAG AA Contrast Results)</Bidi>
                 </h3>
                 <p className="text-xs text-text-muted mt-1">
@@ -1177,11 +1175,11 @@ export function StyleGuideClient() {
                     {contrastReportData.map((row, idx) => (
                       <TableRow key={idx}>
                         <TableCell className="font-medium">{row.theme}</TableCell>
-                        <TableCell className="font-mono text-xs">{row.token}</TableCell>
-                        <TableCell className="font-mono text-xs">{row.fg}</TableCell>
+                        <TableCell className="tabular-nums text-xs">{row.token}</TableCell>
+                        <TableCell className="tabular-nums text-xs">{row.fg}</TableCell>
                         <TableCell className="text-xs text-text-muted">{row.bg}</TableCell>
-                        <TableCell className="font-latin font-bold text-text">{row.ratio}</TableCell>
-                        <TableCell className="font-latin text-xs text-text-muted">{row.req}</TableCell>
+                        <TableCell className="tabular-nums font-bold text-text">{row.ratio}</TableCell>
+                        <TableCell className="tabular-nums text-xs text-text-muted">{row.req}</TableCell>
                         <TableCell className="text-end">
                           <Badge variant="success" size="sm">
                             {row.status}
@@ -1197,10 +1195,10 @@ export function StyleGuideClient() {
             {/* LOGO VARIANTS */}
             <div className="mt-12 rounded-[8px] border border-border bg-surface-raised p-6 sm:p-8">
               <div className="border-b border-border pb-4 mb-6">
-                <span className="font-latin text-xs uppercase tracking-wider text-accent-text">
+                <span className="tabular-nums text-xs uppercase text-accent-text">
                   BRAND IDENTITY WORDMARK
                 </span>
-                <h3 className="font-display text-xl font-bold text-text mt-1">
+                <h3 className="text-xl font-bold text-text mt-1">
                   شعار العلامة التجارية <Bidi dir="ltr">(Logo Variants)</Bidi>
                 </h3>
                 <p className="text-xs text-text-muted mt-1">
@@ -1210,15 +1208,15 @@ export function StyleGuideClient() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 items-center justify-items-center p-6 border border-border rounded-[4px] bg-surface">
                 <div className="flex flex-col items-center gap-2">
-                  <span className="text-[10px] text-text-muted font-mono">stacked (md):</span>
+                  <span className="text-xs text-text-muted tabular-nums">stacked (md):</span>
                   <Logo variant="stacked" size="md" />
                 </div>
                 <div className="flex flex-col items-center gap-2">
-                  <span className="text-[10px] text-text-muted font-mono">horizontal (md):</span>
+                  <span className="text-xs text-text-muted tabular-nums">horizontal (md):</span>
                   <Logo variant="horizontal" size="md" />
                 </div>
                 <div className="flex flex-col items-center gap-2">
-                  <span className="text-[10px] text-text-muted font-mono">mark-less (lg):</span>
+                  <span className="text-xs text-text-muted tabular-nums">mark-less (lg):</span>
                   <Logo variant="mark-less" size="lg" />
                 </div>
               </div>
@@ -1227,10 +1225,10 @@ export function StyleGuideClient() {
             {/* PLACEHOLDER AND RATIOS */}
             <div className="mt-12 rounded-[8px] border border-border bg-surface-raised p-6 sm:p-8">
               <div className="border-b border-border pb-4 mb-6">
-                <span className="font-latin text-xs uppercase tracking-wider text-accent-text">
+                <span className="tabular-nums text-xs uppercase text-accent-text">
                   MEDIA SYSTEM
                 </span>
-                <h3 className="font-display text-xl font-bold text-text mt-1">
+                <h3 className="text-xl font-bold text-text mt-1">
                   نسب الصور والعناصر النائبة <Bidi dir="ltr">(Aspect Ratio Presets)</Bidi>
                 </h3>
               </div>
@@ -1249,7 +1247,7 @@ export function StyleGuideClient() {
         <section className="mt-16">
           <div className="border-y border-border/60 bg-surface-muted/60 px-5 py-2.5">
             <Container>
-              <span className="font-latin text-xs uppercase tracking-wider text-accent-text">
+              <span className="tabular-nums text-xs uppercase text-accent-text">
                 04. PUBLIC FOOTER COMPONENT <Bidi dir="ltr">(SHELL - DARK LUXURY)</Bidi>
               </span>
             </Container>

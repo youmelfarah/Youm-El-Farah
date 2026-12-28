@@ -105,7 +105,7 @@ export function WeddingDateCalendar({
           <CaretRight className="h-4 w-4" weight="bold" />
         </Button>
 
-        <span className="font-display font-bold text-sm text-text">
+        <span className="font-bold text-sm text-text">
           {ARABIC_MONTHS[currentMonth - 1]} {currentYear}
         </span>
 
@@ -128,7 +128,7 @@ export function WeddingDateCalendar({
         {ARABIC_WEEKDAYS_SHORT.map((wd) => (
           <div
             key={wd}
-            className="text-[11px] font-semibold text-text-muted py-1 flex items-center justify-center"
+            className="text-xs font-semibold text-text-muted py-1 flex items-center justify-center"
           >
             {wd}
           </div>
@@ -150,13 +150,13 @@ export function WeddingDateCalendar({
             aria-label={`${cell.day} ${ARABIC_MONTHS[currentMonth - 1]} ${currentYear}`}
             aria-selected={cell.isSelected}
             className={cn(
-              "min-h-11 min-w-11 flex flex-col items-center justify-center rounded-[4px] font-latin text-sm transition-colors relative",
+              "min-h-11 min-w-11 flex flex-col items-center justify-center rounded-[4px] tabular-nums text-sm transition-colors relative",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               cell.disabled
                 ? "text-text-muted/40 opacity-40 cursor-not-allowed"
                 : "cursor-pointer hover:bg-surface-muted text-text",
               cell.isSelected &&
-                "bg-text text-text-inverse font-bold hover:bg-text hover:text-text-inverse",
+                "bg-primary text-on-primary font-bold hover:bg-primary-hover hover:text-on-primary",
               cell.isToday && !cell.isSelected && "border border-accent-text font-bold"
             )}
           >

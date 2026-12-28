@@ -460,19 +460,19 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="rounded-lg border border-border bg-surface-muted/30 p-3">
                     <span className="text-xs text-text-muted">زيارات الملف</span>
-                    <p className="font-latin text-xl font-bold text-text mt-1">
+                    <p className="tabular-nums text-xl font-bold text-text mt-1">
                       {provider.stats.last30Days.views}
                     </p>
                   </div>
                   <div className="rounded-lg border border-border bg-surface-muted/30 p-3">
                     <span className="text-xs text-text-muted">نقرات واتساب</span>
-                    <p className="font-latin text-xl font-bold text-success mt-1">
+                    <p className="tabular-nums text-xl font-bold text-success mt-1">
                       {provider.stats.last30Days.whatsappClicks}
                     </p>
                   </div>
                   <div className="rounded-lg border border-border bg-surface-muted/30 p-3">
                     <span className="text-xs text-text-muted">نقرات الاتصال</span>
-                    <p className="font-latin text-xl font-bold text-accent-text mt-1">
+                    <p className="tabular-nums text-xl font-bold text-accent-text mt-1">
                       {provider.stats.last30Days.callClicks}
                     </p>
                   </div>
@@ -482,15 +482,15 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
                 <div className="rounded-lg border border-border bg-surface-muted/50 p-3 text-xs space-y-3">
                   <div className="flex items-center justify-between font-semibold border-b border-border/60 pb-1.5">
                     <span>مقارنة هذا الشهر بالشهر السابق</span>
-                    <span className="text-[11px] text-text-muted">
+                    <span className="text-xs text-text-muted">
                       هذا الشهر (غامق) / الشهر السابق (فاتح)
                     </span>
                   </div>
                   <div className="space-y-2">
                     <div>
-                      <div className="flex justify-between text-[11px] mb-0.5">
+                      <div className="flex justify-between text-xs mb-0.5">
                         <span>الزيارات</span>
-                        <span className="font-latin">
+                        <span className="tabular-nums">
                           {provider.stats.thisMonth.views} / {provider.stats.lastMonth.views}
                         </span>
                       </div>
@@ -519,9 +519,9 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
                     </div>
 
                     <div>
-                      <div className="flex justify-between text-[11px] mb-0.5">
+                      <div className="flex justify-between text-xs mb-0.5">
                         <span>نقرات واتساب</span>
-                        <span className="font-latin">
+                        <span className="tabular-nums">
                           {provider.stats.thisMonth.whatsappClicks} / {provider.stats.lastMonth.whatsappClicks}
                         </span>
                       </div>
@@ -558,9 +558,9 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
                     </div>
 
                     <div>
-                      <div className="flex justify-between text-[11px] mb-0.5">
+                      <div className="flex justify-between text-xs mb-0.5">
                         <span>نقرات الاتصال</span>
-                        <span className="font-latin">
+                        <span className="tabular-nums">
                           {provider.stats.thisMonth.callClicks} / {provider.stats.lastMonth.callClicks}
                         </span>
                       </div>
@@ -612,7 +612,7 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
                 </div>
                 <div>
                   <span className="text-text-muted">المعرف (slug): </span>
-                  <span dir="ltr" className="font-mono font-medium text-text">
+                  <span dir="ltr" className="tabular-nums font-medium text-text">
                     {provider.slug}
                   </span>
                 </div>
@@ -626,13 +626,13 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
                 </div>
                 <div>
                   <span className="text-text-muted">رقم الهاتف: </span>
-                  <span dir="ltr" className="font-mono text-text">
+                  <span dir="ltr" className="tabular-nums text-text">
                     {provider.phone || "غير مسجل"}
                   </span>
                 </div>
                 <div>
                   <span className="text-text-muted">واتساب: </span>
-                  <span dir="ltr" className="font-mono text-text">
+                  <span dir="ltr" className="tabular-nums text-text">
                     {provider.whatsapp || "غير مسجل"}
                   </span>
                 </div>
@@ -702,25 +702,25 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
               {/* Stats & Counts */}
               <div className="grid grid-cols-2 gap-3 border-t border-border pt-3 sm:grid-cols-4">
                 <div className="rounded-lg border border-border bg-surface-muted p-2.5 text-center">
-                  <p className="text-[11px] text-text-muted">العروض</p>
+                  <p className="text-xs text-text-muted">العروض</p>
                   <p className="text-base font-bold text-text mt-0.5">
                     {provider.counts.offers}
                   </p>
                 </div>
                 <div className="rounded-lg border border-border bg-surface-muted p-2.5 text-center">
-                  <p className="text-[11px] text-text-muted">الصور</p>
+                  <p className="text-xs text-text-muted">الصور</p>
                   <p className="text-base font-bold text-text mt-0.5">
                     {provider.counts.images}
                   </p>
                 </div>
                 <div className="rounded-lg border border-border bg-surface-muted p-2.5 text-center">
-                  <p className="text-[11px] text-text-muted">الفيديوهات</p>
+                  <p className="text-xs text-text-muted">الفيديوهات</p>
                   <p className="text-base font-bold text-text mt-0.5">
                     {provider.counts.videos}
                   </p>
                 </div>
                 <div className="rounded-lg border border-border bg-surface-muted p-2.5 text-center">
-                  <p className="text-[11px] text-text-muted">الأيام المحجوزة</p>
+                  <p className="text-xs text-text-muted">الأيام المحجوزة</p>
                   <p className="text-base font-bold text-text mt-0.5">
                     {provider.counts.blockedDates}
                   </p>
@@ -730,20 +730,20 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
               {/* Leads Counts */}
               <div className="grid grid-cols-3 gap-3 border-t border-border pt-3">
                 <div className="rounded-lg border border-border bg-surface-muted p-2.5 text-center">
-                  <p className="text-[11px] text-text-muted">إجمالي الطلبات</p>
-                  <p className="text-base font-bold font-latin text-text mt-0.5">
+                  <p className="text-xs text-text-muted">إجمالي الطلبات</p>
+                  <p className="text-base font-bold tabular-nums text-text mt-0.5">
                     {provider.counts.leadsTotal}
                   </p>
                 </div>
                 <div className="rounded-lg border border-border bg-surface-muted p-2.5 text-center">
-                  <p className="text-[11px] text-text-muted">طلبات جديدة</p>
-                  <p className="text-base font-bold font-latin text-accent-text mt-0.5">
+                  <p className="text-xs text-text-muted">طلبات جديدة</p>
+                  <p className="text-base font-bold tabular-nums text-accent-text mt-0.5">
                     {provider.counts.leadsNew}
                   </p>
                 </div>
                 <div className="rounded-lg border border-border bg-surface-muted p-2.5 text-center">
-                  <p className="text-[11px] text-text-muted">تم الحجز</p>
-                  <p className="text-base font-bold font-latin text-success mt-0.5">
+                  <p className="text-xs text-text-muted">تم الحجز</p>
+                  <p className="text-base font-bold tabular-nums text-success mt-0.5">
                     {provider.counts.leadsBooked}
                   </p>
                 </div>
@@ -788,7 +788,7 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
                     )}
                   </div>
                   {provider.subscriptionSummary.daysRemaining !== null && (
-                    <p className="text-[11px] text-text-muted mt-0.5">
+                    <p className="text-xs text-text-muted mt-0.5">
                       {provider.subscriptionSummary.daysRemaining > 0
                         ? `متبقي ${provider.subscriptionSummary.daysRemaining} يوماً`
                         : "منتهي"}
@@ -957,7 +957,7 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
                         <tr key={s.id}>
                           <AdminTd className="text-xs">{s.startsAtFormatted}</AdminTd>
                           <AdminTd className="text-xs font-semibold">{s.lastCoveredDayFormatted}</AdminTd>
-                          <AdminTd className="text-xs font-bold font-latin">
+                          <AdminTd className="text-xs font-bold tabular-nums">
                             {formatMoney(s.amountPaid)}
                           </AdminTd>
                           <AdminTd className="text-xs">{formatPaymentMethod(s.paymentMethod)}</AdminTd>
@@ -1112,10 +1112,10 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
               {tempPassword && (
                 <div className="rounded-lg border border-accent bg-accent/10 p-3 text-text">
                   <p className="font-bold text-accent">كلمة المرور المؤقتة الجديدة:</p>
-                  <p dir="ltr" className="font-mono text-sm font-bold select-all my-1">
+                  <p dir="ltr" className="tabular-nums text-sm font-bold select-all my-1">
                     {tempPassword}
                   </p>
-                  <p className="text-[11px] text-text-muted">
+                  <p className="text-xs text-text-muted">
                     تم نسخها تلقائياً. سيلزم المقدم تغييرها عند أول تسجيل دخول.
                   </p>
                 </div>
@@ -1167,15 +1167,15 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
                     <li key={log.id} className="py-2 space-y-1">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-text">{formatActionLabel(log.action)}</span>
-                        <span className="text-[10px] text-text-muted">
+                        <span className="text-xs text-text-muted">
                           {log.createdAtFormatted}
                         </span>
                       </div>
-                      <p className="text-[11px] text-text-muted">
+                      <p className="text-xs text-text-muted">
                         بواسطة: {log.adminName}
                       </p>
                       {log.details && (
-                        <p className="text-[10px] font-mono bg-surface-muted p-1 rounded text-text truncate" dir="ltr">
+                        <p className="text-xs tabular-nums bg-surface-muted p-1 rounded text-text truncate" dir="ltr">
                           {typeof log.details === "string"
                             ? log.details
                             : JSON.stringify(log.details)}

@@ -13,14 +13,14 @@ export function PublicFooter() {
     : null;
 
   return (
-    <footer data-theme="light" className="relative z-10 bg-[#FDE4DA] text-text">
-      <ScallopEdge className="absolute inset-x-0 bottom-full -mb-px text-[#FDE4DA]" />
+    <footer data-theme="light" className="relative z-10 bg-tint-rose text-text">
+      <ScallopEdge className="absolute inset-x-0 bottom-full -mb-px text-tint-rose" />
 
       <Container className="pb-6 pt-8 lg:pt-12">
         <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
           <div>
             <p
-              className="font-invite font-bold text-primary"
+              className="font-heading font-bold text-primary"
               style={{ fontSize: "clamp(3.5rem, 5.8vw, 7rem)", lineHeight: 1.6 }}
             >
               {brand.name.ar}
@@ -49,7 +49,7 @@ export function PublicFooter() {
           <div className="grid grid-cols-2 gap-x-8 sm:gap-x-14 lg:pt-8">
             {footer.groups.map((group) => (
               <nav key={group.title} aria-label={group.title}>
-                <p className="mb-2 font-semibold text-primary">{group.title}</p>
+                <p className="mb-2 font-bold text-text">{group.title}</p>
                 <ul className="flex list-none flex-col p-0">
                   {group.links.map((link) => (
                     <li key={link.href}>

@@ -20,7 +20,7 @@ export function ProviderFaqsAccordion({ faqs }: { faqs: FaqItem[] }) {
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpenIdx(isOpen ? null : idx)}
-              className="flex w-full min-h-13 items-center justify-between gap-4 px-5 py-4 text-start font-display text-sm font-semibold text-text transition-colors hover:bg-surface-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+              className="flex w-full min-h-13 items-center justify-between gap-4 px-5 py-4 text-start text-sm font-semibold text-text transition-colors hover:bg-surface-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
             >
               <span>{faq.question}</span>
               <CaretDown

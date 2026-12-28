@@ -125,19 +125,19 @@ export function VisitorReviewsClient({
                 {rev.providerVisible ? (
                   <Link
                     href={`/providers/${rev.providerSlug}#reviews`}
-                    className="font-display text-base font-semibold text-text hover:text-accent-text transition-colors"
+                    className="text-base font-semibold text-text hover:text-accent-text transition-colors"
                   >
                     {rev.providerName}
                   </Link>
                 ) : (
-                  <span className="font-display text-base font-semibold text-text">
+                  <span className="text-base font-semibold text-text">
                     {rev.providerName}{" "}
                     <span className="text-xs font-normal text-text-muted">
                       (غير متاح حالياً)
                     </span>
                   </span>
                 )}
-                <p className="text-xs text-text-muted font-latin mt-0.5">
+                <p className="text-xs text-text-muted tabular-nums mt-0.5">
                   {rev.createdAtLabel}
                 </p>
               </div>
@@ -172,7 +172,7 @@ export function VisitorReviewsClient({
             )}
 
             {rev.providerReply && (
-              <div className="rounded-[4px] border-s-2 border-accent bg-surface-muted p-3.5 space-y-1">
+              <div className="rounded-[4px] bg-surface-muted p-3.5 space-y-1">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-text">
                   <ChatText className="h-3.5 w-3.5 text-accent-text" weight="light" />
                   <span>رد {rev.providerName}</span>

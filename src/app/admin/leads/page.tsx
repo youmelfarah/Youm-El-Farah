@@ -96,7 +96,7 @@ export default async function AdminLeadsPage(props: {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-bold text-text">
+        <h1 className="text-2xl font-bold text-text">
           إحصائيات الطلبات (Leads)
         </h1>
         <p className="mt-1 text-xs text-text-muted">
@@ -109,7 +109,7 @@ export default async function AdminLeadsPage(props: {
         <Card>
           <CardContent className="p-4">
             <span className="text-xs text-text-muted">الإجمالي</span>
-            <p className="mt-1 font-latin text-2xl font-bold text-text">{totalAll}</p>
+            <p className="mt-1 tabular-nums text-2xl font-bold text-text">{totalAll}</p>
           </CardContent>
         </Card>
         {LEAD_STATUS_VALUES.map((st) => (
@@ -118,7 +118,7 @@ export default async function AdminLeadsPage(props: {
               <span className="text-xs text-text-muted">
                 {LEAD_STATUS_LABELS_AR[st]}
               </span>
-              <p className="mt-1 font-latin text-2xl font-bold text-text">
+              <p className="mt-1 tabular-nums text-2xl font-bold text-text">
                 {countsMap[st]}
               </p>
             </CardContent>
@@ -197,7 +197,7 @@ export default async function AdminLeadsPage(props: {
                     <TableCell className="text-text-muted">
                       {l.offer?.title ?? "استفسار عام"}
                     </TableCell>
-                    <TableCell className="font-latin text-xs">
+                    <TableCell className="tabular-nums text-xs">
                       {l.weddingDate
                         ? formatArabicDateString(prismaDateToDateString(l.weddingDate))
                         : "—"}
@@ -218,7 +218,7 @@ export default async function AdminLeadsPage(props: {
                         {LEAD_STATUS_LABELS_AR[l.status]}
                       </Badge>
                     </TableCell>
-                    <TableCell className="font-latin text-xs text-text-muted">
+                    <TableCell className="tabular-nums text-xs text-text-muted">
                       {formatArabicDateString(toCairoDateString(l.createdAt))}
                     </TableCell>
                   </TableRow>

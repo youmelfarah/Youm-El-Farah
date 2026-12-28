@@ -22,7 +22,7 @@ const TOPIC_ROW =
 function TopicText({ title, body, action }: { title: string; body: string; action: string }) {
   return (
     <>
-      <h3 className="font-display text-2xl font-semibold transition-colors group-hover:text-primary">
+      <h3 className="text-xl font-semibold transition-colors group-hover:text-primary">
         {title}
       </h3>
       <p className="text-lg text-text-muted">{body}</p>
@@ -74,7 +74,7 @@ export default async function ContactPage() {
     <>
       <PublicHeader variant="solid" initialWeddingDate={weddingDate} />
 
-      <ListingHero variant="plain" title={hero.title} intro={hero.intro}>
+      <ListingHero title={hero.title} intro={hero.intro}>
         {waDigits ? (
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Button asChild size="lg">
@@ -143,13 +143,13 @@ export default async function ContactPage() {
       </section>
 
       {/* Questions that need no message */}
-      <section className="bg-tint-butter pb-20 pt-14 lg:pb-32 lg:pt-24">
+      <section className="bg-tint-petal pb-20 pt-14 lg:pb-32 lg:pt-24">
         <Container>
           <h2 className="font-bold">{answers.title}</h2>
           <dl className="mt-8 grid gap-x-16 gap-y-9 md:grid-cols-2 lg:mt-10 lg:gap-y-12">
             {answers.items.map((item) => (
               <div key={item.question}>
-                <dt className="font-display text-xl font-semibold lg:text-2xl">{item.question}</dt>
+                <dt className="text-xl font-semibold ">{item.question}</dt>
                 <dd className="mt-2 max-w-[34em] text-lg">
                   {item.answer}
                   {"link" in item && (

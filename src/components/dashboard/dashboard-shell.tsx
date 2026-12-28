@@ -58,10 +58,10 @@ export function DashboardShell({
           <div className="flex items-center gap-3 min-w-0">
             <Logo href="/dashboard" variant="mark-less" size="sm" />
             <div className="min-w-0 border-s border-border ps-3">
-              <span className="block truncate font-display text-sm font-semibold text-text">
+              <span className="block truncate text-sm font-semibold text-text">
                 {providerName || "لوحة شريك يوم الفرح"}
               </span>
-              <p className="truncate text-[11px] text-text-muted">{userName}</p>
+              <p className="truncate text-xs text-text-muted">{userName}</p>
             </div>
           </div>
           <LogoutButton className="shrink-0" />
@@ -91,7 +91,7 @@ export function DashboardShell({
                     <Icon className="h-4 w-4" weight={active ? "bold" : "light"} />
                     <span>{item.label}</span>
                     {"hasLeadsBadge" in item && item.hasLeadsBadge && newLeadsCount > 0 && (
-                      <span className="rounded-[2px] bg-accent px-1.5 py-0.5 font-latin text-[10px] font-bold text-accent-contrast">
+                      <span className="rounded-[2px] bg-accent px-1.5 py-0.5 tabular-nums text-xs font-bold text-accent-contrast">
                         {newLeadsCount}
                       </span>
                     )}
@@ -153,7 +153,7 @@ export function DashboardShell({
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "relative flex min-h-13 flex-col items-center justify-center gap-1 py-1 text-[10px] font-medium transition-colors",
+                    "relative flex min-h-13 flex-col items-center justify-center gap-1 py-1 text-xs font-medium transition-colors",
                     active
                       ? "text-text font-semibold bg-surface-muted"
                       : "text-text-muted hover:text-text"
@@ -162,7 +162,7 @@ export function DashboardShell({
                   <Icon className="h-5 w-5" weight={active ? "bold" : "light"} />
                   <span>{item.shortLabel}</span>
                   {"hasLeadsBadge" in item && item.hasLeadsBadge && newLeadsCount > 0 && (
-                    <span className="absolute top-1 end-2 rounded-[2px] bg-accent px-1 font-latin text-[9px] font-bold text-accent-contrast">
+                    <span className="absolute top-1 end-2 rounded-[2px] bg-accent px-1 tabular-nums text-xs font-bold text-accent-contrast">
                       {newLeadsCount}
                     </span>
                   )}

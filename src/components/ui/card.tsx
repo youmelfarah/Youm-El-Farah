@@ -42,7 +42,7 @@ export function CardTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn("font-display text-base sm:text-lg font-semibold text-text leading-snug", className)}
+      className={cn(" text-base sm:text-lg font-semibold text-text leading-snug", className)}
       {...props}
     />
   );
@@ -98,7 +98,7 @@ export function CardHeaderWithAction({
       )}
     >
       <div>
-        <h3 className="font-display text-base font-semibold text-text">{title}</h3>
+        <h3 className="text-base font-semibold text-text">{title}</h3>
         {subtitle && <p className="mt-0.5 text-xs text-text-muted">{subtitle}</p>}
       </div>
       {action && <div>{action}</div>}

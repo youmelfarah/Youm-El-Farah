@@ -1,142 +1,54 @@
-function getLuminance(hex) {
-  const cleanHex = hex.replace('#', '');
-  const r = parseInt(cleanHex.substring(0, 2), 16) / 255;
-  const g = parseInt(cleanHex.substring(2, 4), 16) / 255;
-  const b = parseInt(cleanHex.substring(4, 6), 16) / 255;
+// Checks text/background pairs against the live tokens in src/app/globals.css.
+import { readFileSync } from "node:fs";
 
-  const a = [r, g, b].map(v => {
-    return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-  });
+const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
 
-  return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
+function tokens(selector) {
+  const start = css.indexOf(selector);
+  if (start < 0) throw new Error(`Missing block: ${selector}`);
+  const block = css.slice(start, css.indexOf("\n}", start));
+  return Object.fromEntries([...block.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]));
 }
 
-function getContrast(hex1, hex2) {
-  const lum1 = getLuminance(hex1);
-  const lum2 = getLuminance(hex2);
-  const brightest = Math.max(lum1, lum2);
-  const darkest = Math.min(lum1, lum2);
-  return (brightest + 0.05) / (darkest + 0.05);
+function luminance(hex) {
+  const [r, g, b] = [1, 3, 5]
+    .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return r * 0.2126 + g * 0.7152 + b * 0.0722;
 }
 
-export const themes = {
-  light: {
-    name: "Light Theme",
-    backgrounds: {
-      surface: "#F5EFE6",        // ivory 100 (page)
-      "surface-raised": "#FBF8F3", // ivory 50 (cards/modals)
-      "surface-muted": "#EFE8DD",  // stone 100 (muted containers)
-    },
-    textTokens: {
-      text: { hex: "#17120F", label: "Body Text", minRatio: 4.5 },
-      "text-muted": { hex: "#6B625A", label: "Muted Text", minRatio: 4.5 },
-      "accent-text": { hex: "#7A5F34", label: "Accent Text", minRatio: 4.5 },
-      danger: { hex: "#9E3228", label: "Danger Text", minRatio: 4.5 },
-      success: { hex: "#2E5E3E", label: "Success Text", minRatio: 4.5 },
-      warning: { hex: "#8F5F14", label: "Warning Text", minRatio: 4.5 },
-    },
-    accentSurfacePairs: [
-      {
-        bgName: "accent (solid button)",
-        bgHex: "#B79A6B",
-        fgName: "accent-contrast",
-        fgHex: "#17120F",
-        minRatio: 4.5,
-      },
-      {
-        bgName: "primary button (solid ink)",
-        bgHex: "#17120F",
-        fgName: "text-inverse",
-        fgHex: "#FBF8F3",
-        minRatio: 4.5,
-      }
-    ]
-  },
-  dark: {
-    name: "Dark Theme",
-    backgrounds: {
-      surface: "#17120F",        // ink 950 (page)
-      "surface-raised": "#221B17", // ink 900 (cards/modals)
-      "surface-muted": "#3A322C",  // ink 700 (muted containers)
-    },
-    textTokens: {
-      text: { hex: "#FBF8F3", label: "Body Text", minRatio: 4.5 },
-      "text-muted": { hex: "#CFC5B8", label: "Muted Text", minRatio: 4.5 },
-      "accent-text": { hex: "#D4BC92", label: "Accent Text", minRatio: 4.5 },
-      danger: { hex: "#F0897E", label: "Danger Text", minRatio: 4.5 },
-      success: { hex: "#7EC494", label: "Success Text", minRatio: 4.5 },
-      warning: { hex: "#E9B764", label: "Warning Text", minRatio: 4.5 },
-    },
-    accentSurfacePairs: [
-      {
-        bgName: "accent (solid button)",
-        bgHex: "#B79A6B",
-        fgName: "accent-contrast",
-        fgHex: "#17120F",
-        minRatio: 4.5,
-      },
-      {
-        bgName: "primary button (solid ivory)",
-        bgHex: "#FBF8F3",
-        fgName: "text-inverse",
-        fgHex: "#17120F",
-        minRatio: 4.5,
-      }
-    ]
+function contrast(a, b) {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+const SURFACES = ["surface", "surface-raised", "surface-muted", "tint-petal", "tint-blush", "tint-rose"];
+const pairs = [];
+for (const [theme, selector] of [["light", '[data-theme="light"] {'], ["dark", '\n[data-theme="dark"] {']]) {
+  const t = tokens(selector);
+  const add = (fg, bg, min = 4.5) => pairs.push([theme, fg, bg, contrast(t[fg], t[bg]), min]);
+  for (const bg of SURFACES) for (const fg of ["text", "text-muted"]) add(fg, bg);
+  for (const bg of SURFACES.slice(0, 5)) for (const fg of ["primary", "accent-text"]) add(fg, bg);
+  for (const bg of ["surface", "surface-raised"]) {
+    for (const fg of ["danger", "success", "warning"]) add(fg, bg);
+    add("border-strong", bg, 3);
   }
-};
-
-export function runContrastCheck() {
-  const results = [];
-
-  for (const [themeKey, theme] of Object.entries(themes)) {
-    for (const [bgName, bgHex] of Object.entries(theme.backgrounds)) {
-      for (const [tokenName, tokenData] of Object.entries(theme.textTokens)) {
-        const ratio = getContrast(tokenData.hex, bgHex);
-        const pass = ratio >= tokenData.minRatio;
-        results.push({
-          theme: themeKey,
-          background: bgName,
-          bgHex,
-          token: tokenName,
-          label: tokenData.label,
-          hex: tokenData.hex,
-          ratio: Number(ratio.toFixed(2)),
-          minRatio: tokenData.minRatio,
-          pass,
-        });
-      }
-    }
-
-    for (const pair of theme.accentSurfacePairs) {
-      const ratio = getContrast(pair.fgHex, pair.bgHex);
-      const pass = ratio >= pair.minRatio;
-      results.push({
-        theme: themeKey,
-        background: pair.bgName,
-        bgHex: pair.bgHex,
-        token: pair.fgName,
-        label: `${pair.fgName} on ${pair.bgName}`,
-        hex: pair.fgHex,
-        ratio: Number(ratio.toFixed(2)),
-        minRatio: pair.minRatio,
-        pass,
-      });
-    }
+  for (const s of ["danger", "success", "warning"]) add(s, `${s}-muted`);
+  add("on-primary", "primary");
+  add("on-primary", "primary-hover");
+  add("accent-contrast", "accent");
+  add("text-inverse", "text");
+}
+for (let i = 0; i < 5; i++) {
+  const t = tokens(`.journey-tone-${i} {`);
+  for (const fg of ["journey-text", "journey-muted"]) {
+    pairs.push([`journey ${i}`, fg, "journey-bg", contrast(t[fg], t["journey-bg"]), 4.5]);
   }
-
-  return results;
 }
 
-if (process.argv[1] && process.argv[1].endsWith('verify-contrast.mjs')) {
-  const results = runContrastCheck();
-  console.log('| Theme | Token | Foreground | Background | Ratio | Min Req | Status |');
-  console.log('|:------|:------|:-----------|:-----------|:------|:--------|:-------|');
-  let failures = 0;
-  for (const r of results) {
-    const status = r.pass ? 'PASS' : 'FAIL';
-    if (!r.pass) failures++;
-    console.log(`| ${r.theme.padEnd(5)} | ${r.token.padEnd(14)} | ${r.hex} | ${r.background} (${r.bgHex}) | ${r.ratio.toFixed(2)}:1 | ${r.minRatio}:1 | ${status} |`);
-  }
-  console.log(`\nTotal pairs tested: ${results.length}. Failures: ${failures}`);
+const failed = pairs.filter(([, , , ratio, min]) => ratio < min);
+for (const [theme, fg, bg, ratio, min] of failed) {
+  console.log(`FAIL ${theme}: ${fg} on ${bg} is ${ratio.toFixed(2)}, needs ${min}`);
 }
+console.log(`${pairs.length} pairs checked, ${failed.length} failed`);
+process.exitCode = failed.length ? 1 : 0;

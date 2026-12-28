@@ -18,17 +18,17 @@ export function Logo({
   const sizeClasses = {
     sm: {
       ar: "text-base sm:text-lg",
-      en: "text-[8px] sm:text-[9px] tracking-[0.18em]",
+      en: "text-xs sm:text-xs tracking-[0.18em]",
       gap: "gap-0.5",
     },
     md: {
       ar: "text-[1.75rem] sm:text-3xl",
-      en: "text-[10px] sm:text-[11px] tracking-[0.18em]",
+      en: "text-xs sm:text-xs tracking-[0.18em]",
       gap: "gap-0.5 sm:gap-1",
     },
     lg: {
       ar: "text-2xl sm:text-3xl lg:text-4xl",
-      en: "text-[11px] sm:text-xs lg:text-sm tracking-[0.18em]",
+      en: "text-xs sm:text-xs lg:text-sm tracking-[0.18em]",
       gap: "gap-1 sm:gap-1.5",
     },
   }[size];
@@ -48,7 +48,8 @@ export function Logo({
       <span
         style={{ whiteSpace: "nowrap" }}
         className={cn(
-          "font-invite font-bold text-text transition-colors whitespace-nowrap",
+          "font-heading font-bold text-text transition-colors whitespace-nowrap",
+          variant !== "mark-less" && "leading-[1.6]",
           sizeClasses.ar
         )}
       >
@@ -58,7 +59,7 @@ export function Logo({
       {variant !== "mark-less" && (
         <span
           className={cn(
-            "font-latin uppercase text-accent-text transition-colors whitespace-nowrap",
+            "tabular-nums uppercase text-accent-text transition-colors whitespace-nowrap",
             sizeClasses.en
           )}
           style={{ letterSpacing: "0.18em", whiteSpace: "nowrap" }}

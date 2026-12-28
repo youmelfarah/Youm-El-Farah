@@ -221,7 +221,7 @@ export function ProfileClient({
               </span>
               <div
                 dir="ltr"
-                className="rounded-[4px] border border-border bg-surface-muted px-3.5 py-2.5 font-mono text-xs text-text-muted"
+                className="rounded-[4px] border border-border bg-surface-muted px-3.5 py-2.5 tabular-nums text-xs text-text-muted"
               >
                 /providers/{provider.slug}
               </div>
@@ -364,7 +364,7 @@ export function ProfileClient({
                 <span className="text-xs font-semibold text-text">
                   المميزات السريعة (حتى {HIGHLIGHTS_MAX_ITEMS} نقاط)
                 </span>
-                <span className="font-latin text-xs text-text-muted">
+                <span className="tabular-nums text-xs text-text-muted">
                   {highlights.length} / {HIGHLIGHTS_MAX_ITEMS}
                 </span>
               </div>
@@ -435,7 +435,7 @@ export function ProfileClient({
                   <span className="block text-xs font-semibold text-text">
                     مواعيد العمل الأسبوعية (اختياري)
                   </span>
-                  <span className="text-[11px] text-text-muted">
+                  <span className="text-xs text-text-muted">
                     فعّلي الجدول لعرض أوقات الاستقبال والعمل على صفحتك.
                   </span>
                 </div>
@@ -498,7 +498,7 @@ export function ProfileClient({
                                   },
                                 }))
                               }
-                              className="h-9 rounded-[4px] border border-border bg-surface-raised px-2 font-latin text-xs text-text"
+                              className="h-9 rounded-[4px] border border-border bg-surface-raised px-2 tabular-nums text-xs text-text"
                             />
                             <span className="text-text-muted">→</span>
                             <input
@@ -515,7 +515,7 @@ export function ProfileClient({
                                   },
                                 }))
                               }
-                              className="h-9 rounded-[4px] border border-border bg-surface-raised px-2 font-latin text-xs text-text"
+                              className="h-9 rounded-[4px] border border-border bg-surface-raised px-2 tabular-nums text-xs text-text"
                             />
                           </div>
                         ) : (
@@ -535,7 +535,7 @@ export function ProfileClient({
                   <span className="block text-xs font-semibold text-text">
                     الأسئلة الشائعة (حتى {FAQ_MAX_ITEMS} أسئلة)
                   </span>
-                  <span className="text-[11px] text-text-muted">
+                  <span className="text-xs text-text-muted">
                     أجيبي عن أكثر استفسارات العرائس شيوعاً لتسريع قرار الحجز.
                   </span>
                 </div>
@@ -560,7 +560,7 @@ export function ProfileClient({
                   className="space-y-2 rounded-[4px] border border-border bg-surface-muted/40 p-3.5"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-latin text-xs font-semibold text-text-muted">
+                    <span className="tabular-nums text-xs font-semibold text-text-muted">
                       #{idx + 1}
                     </span>
                     <Button
@@ -821,7 +821,7 @@ function SingleImageUploader({
             />
           )
         ) : (
-          <div className="flex h-36 items-center justify-center font-latin text-xs text-text-muted/60 uppercase">
+          <div className="flex h-36 items-center justify-center tabular-nums text-xs text-text-muted/60 uppercase">
             NO IMAGE UPLOADED
           </div>
         )}
@@ -829,7 +829,7 @@ function SingleImageUploader({
 
       {uploading && (
         <div className="mt-3 space-y-1">
-          <div className="flex justify-between text-xs text-text-muted font-latin">
+          <div className="flex justify-between text-xs text-text-muted tabular-nums">
             <span>Uploading...</span>
             <span>{progress}%</span>
           </div>

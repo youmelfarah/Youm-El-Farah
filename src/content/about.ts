@@ -19,7 +19,6 @@ export const aboutContent = {
       image: "/images/home/session-golden-hour.webp",
       imageAlt: "عروسة رافعة بوكيه الورد وعريسها جنبها وقت الغروب",
       focus: "58% 45%",
-      tint: "blush",
     } satisfies ListingIntro as ListingIntro,
   },
   idea: {

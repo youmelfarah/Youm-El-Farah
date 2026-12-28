@@ -41,10 +41,10 @@ export function ProviderStatsCard({
               <span className="text-xs text-text-muted">زيارات الملف</span>
               <Eye className="h-4 w-4 text-accent-text" weight="light" />
             </div>
-            <p className="mt-2 font-latin text-2xl font-bold text-text">
+            <p className="mt-2 tabular-nums text-2xl font-bold text-text">
               {last30Days.views}
             </p>
-            <span className="text-[11px] text-text-muted">خلال آخر 30 يوماً</span>
+            <span className="text-xs text-text-muted">خلال آخر 30 يوماً</span>
           </div>
 
           {/* WhatsApp */}
@@ -53,10 +53,10 @@ export function ProviderStatsCard({
               <span className="text-xs text-text-muted">نقرات واتساب</span>
               <WhatsappLogo className="h-4 w-4 text-success" weight="fill" />
             </div>
-            <p className="mt-2 font-latin text-2xl font-bold text-text">
+            <p className="mt-2 tabular-nums text-2xl font-bold text-text">
               {last30Days.whatsappClicks}
             </p>
-            <span className="text-[11px] text-text-muted">طلب تواصل عبر واتساب</span>
+            <span className="text-xs text-text-muted">طلب تواصل عبر واتساب</span>
           </div>
 
           {/* Calls */}
@@ -65,21 +65,21 @@ export function ProviderStatsCard({
               <span className="text-xs text-text-muted">نقرات الاتصال</span>
               <PhoneCall className="h-4 w-4 text-accent-text" weight="regular" />
             </div>
-            <p className="mt-2 font-latin text-2xl font-bold text-text">
+            <p className="mt-2 tabular-nums text-2xl font-bold text-text">
               {last30Days.callClicks}
             </p>
-            <span className="text-[11px] text-text-muted">مكالمات هاتفية مباشرة</span>
+            <span className="text-xs text-text-muted">مكالمات هاتفية مباشرة</span>
           </div>
         </div>
 
         {/* CSS Bars Comparison: This Month vs Last Month */}
         <div className="rounded-[4px] border border-border bg-surface-muted/50 p-4 space-y-4">
           <div className="flex items-center justify-between pb-2 border-b border-border/60">
-            <h4 className="font-display font-semibold text-xs text-text flex items-center gap-1.5">
+            <h4 className="font-semibold text-xs text-text flex items-center gap-1.5">
               <TrendUp className="h-4 w-4 text-accent-text" />
               <span>مقارنة الأداء: هذا الشهر مقابل الشهر السابق</span>
             </h4>
-            <div className="flex items-center gap-3 text-[11px]">
+            <div className="flex items-center gap-3 text-xs">
               <span className="flex items-center gap-1 text-text">
                 <span className="h-2 w-2 rounded-full bg-text" />
                 هذا الشهر
@@ -94,9 +94,9 @@ export function ProviderStatsCard({
           <div className="space-y-4 text-xs">
             {/* Views bar */}
             <div>
-              <div className="flex justify-between mb-1 text-[11px]">
+              <div className="flex justify-between mb-1 text-xs">
                 <span className="text-text font-medium">زيارات الملف</span>
-                <span className="font-latin text-text">
+                <span className="tabular-nums text-text">
                   {thisMonth.views} (هذا الشهر) / {lastMonth.views} (السابق)
                 </span>
               </div>
@@ -114,9 +114,9 @@ export function ProviderStatsCard({
 
             {/* WhatsApp bar */}
             <div>
-              <div className="flex justify-between mb-1 text-[11px]">
+              <div className="flex justify-between mb-1 text-xs">
                 <span className="text-text font-medium">نقرات واتساب</span>
-                <span className="font-latin text-text">
+                <span className="tabular-nums text-text">
                   {thisMonth.whatsappClicks} (هذا الشهر) / {lastMonth.whatsappClicks} (السابق)
                 </span>
               </div>
@@ -134,9 +134,9 @@ export function ProviderStatsCard({
 
             {/* Calls bar */}
             <div>
-              <div className="flex justify-between mb-1 text-[11px]">
+              <div className="flex justify-between mb-1 text-xs">
                 <span className="text-text font-medium">نقرات الاتصال</span>
-                <span className="font-latin text-text">
+                <span className="tabular-nums text-text">
                   {thisMonth.callClicks} (هذا الشهر) / {lastMonth.callClicks} (السابق)
                 </span>
               </div>

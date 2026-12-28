@@ -45,7 +45,7 @@ export function BidiPhone({
   return (
     <bdi
       dir="ltr"
-      className={cn("inline-block font-latin", className)}
+      className={cn("inline-block tabular-nums", className)}
       style={{ unicodeBidi: "isolate" }}
     >
       {phone}
@@ -66,7 +66,7 @@ export function BidiDate({
   return (
     <bdi
       dir="ltr"
-      className={cn("inline-block font-latin", className)}
+      className={cn("inline-block tabular-nums", className)}
       style={{ unicodeBidi: "isolate" }}
     >
       {date}

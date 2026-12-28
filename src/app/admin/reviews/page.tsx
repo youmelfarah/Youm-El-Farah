@@ -234,7 +234,7 @@ export default async function AdminReviewsPage(props: {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-bold text-text">
+        <h1 className="text-2xl font-bold text-text">
           مراجعة التقييمات والبلاغات
         </h1>
         <p className="mt-1 text-xs text-text-muted">
@@ -261,7 +261,7 @@ export default async function AdminReviewsPage(props: {
               <Badge
                 variant={active ? "accent" : "neutral"}
                 size="sm"
-                className="font-latin"
+                className="tabular-nums"
               >
                 {t.count}
               </Badge>

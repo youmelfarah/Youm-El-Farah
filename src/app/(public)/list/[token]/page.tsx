@@ -161,10 +161,10 @@ export default async function SharedFavoritesListPage(props: {
               {groups.map((group) => (
                 <section key={group.categoryId} className="space-y-4">
                   <div className="flex items-center justify-between border-b border-border pb-2">
-                    <h2 className="font-display text-lg font-semibold text-text">
+                    <h2 className="text-lg font-semibold text-text">
                       {group.categoryName}
                     </h2>
-                    <span className="font-latin text-xs text-text-muted">
+                    <span className="tabular-nums text-xs text-text-muted">
                       {group.providers.length}
                     </span>
                   </div>

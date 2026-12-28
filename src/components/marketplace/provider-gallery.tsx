@@ -218,7 +218,7 @@ export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
       {/* 2. VIDEOS SECTION */}
       {videos.length > 0 && (
         <div className="flex flex-col gap-4 pt-4 border-t border-border">
-          <h4 className="font-display font-semibold text-base text-text">
+          <h4 className="font-semibold text-base text-text">
             فيديوهات ومقاطع العمل
           </h4>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -365,7 +365,7 @@ export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
                 <span className="truncate max-w-[70%]">
                   {currentImage.caption || providerName}
                 </span>
-                <span className="font-latin font-medium">
+                <span className="tabular-nums font-medium">
                   {activeImageIndex! + 1} / {images.length}
                 </span>
               </div>

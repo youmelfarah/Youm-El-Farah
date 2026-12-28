@@ -2,6 +2,8 @@
  * Join Page Content (For Providers)
  */
 
+import type { ListingIntro } from "@/content/services";
+
 export const joinContent = {
   seo: {
     title: "انضم كمقدم خدمة",
@@ -9,12 +11,15 @@ export const joinContent = {
       "انضم ليوم الفرح وخلّي العرايس يوصلولك مباشرة في بني سويف، بأعمالك وأسعارك وأيامك المتاحة بدون وسيط وبدون عمولات على الحجوزات.",
   },
   hero: {
-    eyebrow: "FOR WEDDING VENDORS",
     title: "انضم كمقدم خدمة",
-    lead: "يوم الفرح بيوصّلك بالعرايس اللي بيدوّرن على خدمتك في بني سويف.",
+    intro: {
+      description: "يوم الفرح بيوصّلك بالعرايس اللي بيدوّرن على خدمتك في بني سويف.",
+      image: "/images/home/florist-hands.webp",
+      imageAlt: "إيدين بتنسق بوكيه ورد أبيض وأحمر",
+      focus: "50% 40%",
+    } satisfies ListingIntro as ListingIntro,
   },
   benefits: {
-    eyebrow: "BENEFITS",
     title: "إيه اللي هتاخده",
     items: [
       "ملف احترافي بأعمالك وعروضك وأسعارك",
@@ -24,7 +29,6 @@ export const joinContent = {
     ],
   },
   steps: {
-    eyebrow: "HOW TO START",
     title: "إزاي تبدأ",
     list: [
       {
@@ -45,7 +49,6 @@ export const joinContent = {
     ],
   },
   pricing: {
-    eyebrow: "MEMBERSHIP",
     title: "الاشتراك",
     text: "الاشتراك سنوي، كلمنا وهنشرحلك التفاصيل.",
   },

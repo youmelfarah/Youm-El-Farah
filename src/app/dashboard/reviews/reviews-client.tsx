@@ -106,10 +106,10 @@ export function DashboardReviewsClient({
             <CardContent className="p-5 space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="font-display text-sm font-semibold text-text">
+                  <p className="text-sm font-semibold text-text">
                     {rev.authorDisplayName}
                   </p>
-                  <p className="text-xs text-text-muted font-latin mt-0.5">
+                  <p className="text-xs text-text-muted tabular-nums mt-0.5">
                     {rev.createdAtLabel}
                   </p>
                 </div>
@@ -137,7 +137,7 @@ export function DashboardReviewsClient({
                         </Badge>
                       )}
                       {rev.providerRepliedAtLabel && (
-                        <span className="text-[11px] text-text-muted font-latin">
+                        <span className="text-xs text-text-muted tabular-nums">
                           {rev.providerRepliedAtLabel}
                         </span>
                       )}

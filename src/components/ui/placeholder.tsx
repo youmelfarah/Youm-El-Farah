@@ -38,7 +38,7 @@ export function Placeholder({
       {children ? (
         children
       ) : (
-        <span className="font-latin text-xs uppercase tracking-wider text-text-muted/70">
+        <span className="tabular-nums text-xs uppercase text-text-muted/70">
           {label || (aspectRatio !== "auto" ? `PHOTO ${aspectRatio}` : "PLACEHOLDER")}
         </span>
       )}

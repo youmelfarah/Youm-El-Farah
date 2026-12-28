@@ -15,10 +15,9 @@ export const contactContent = {
     title: "إزاي نقدر نساعدك؟",
     intro: {
       description: "ابعتيلنا على واتساب، وفريق يوم الفرح هيرد عليكي في أقرب وقت.",
-      image: "/images/hero-wheel/decorations.webp",
-      imageAlt: "ترابيزة فرح عليها ورد في فازات صغيرة",
-      focus: "50% 55%",
-      tint: "mint",
+      image: "/demo-images/journey/02-getting-ready.webp",
+      imageAlt: "عروسة بتجهز لفرحها وحد بيساعدها",
+      focus: "50% 24%",
     } satisfies ListingIntro as ListingIntro,
     button: "ابعتي على واتساب",
     prefilledText: "أهلاً، عندي استفسار بخصوص موقع يوم الفرح",

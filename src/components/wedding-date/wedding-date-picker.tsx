@@ -130,7 +130,7 @@ export function WeddingDatePicker({
                 <button
                   type="button"
                   onClick={handleClear}
-                  className="text-[11px] text-text-muted hover:text-danger transition-colors"
+                  className="text-xs text-text-muted hover:text-danger transition-colors"
                 >
                   مسح التاريخ
                 </button>
@@ -158,7 +158,7 @@ export function WeddingDatePicker({
           </SheetTrigger>
           <SheetContent side="bottom" className="rounded-t-[12px] p-5 max-h-[90vh] overflow-y-auto">
             <SheetHeader className="pb-3 border-b border-border">
-              <SheetTitle className="text-base font-bold font-display text-text">
+              <SheetTitle className="text-base font-bold text-text">
                 اختاري يوم فرحكِ
               </SheetTitle>
             </SheetHeader>

@@ -41,7 +41,7 @@ export default async function PrivacyPage() {
         <Container size="narrow">
           <Reveal>
             <div className="border-b border-border pb-8 mb-8">
-              <h1 className="mt-4 font-display text-3xl sm:text-4xl font-bold text-text leading-tight">
+              <h1 className="mt-4 text-3xl sm:text-4xl font-bold text-text leading-tight">
                 {privacyContent.hero.title}
               </h1>
               <p className="mt-3 text-xs text-text-muted">
@@ -59,7 +59,7 @@ export default async function PrivacyPage() {
             {privacyContent.sections.map((sec, idx) => (
               <Reveal key={idx} delay={idx * 0.03}>
                 <article className="border-b border-border/50 pb-8 last:border-b-0">
-                  <h2 className="font-display text-lg sm:text-xl font-bold text-text mb-3">
+                  <h2 className="text-lg sm:text-xl font-bold text-text mb-3">
                     {sec.title}
                   </h2>
                   <div className="flex flex-col gap-3">

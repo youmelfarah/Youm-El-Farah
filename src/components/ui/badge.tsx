@@ -10,7 +10,7 @@ export const badgeVariants = cva(
         neutral:
           "border-border bg-surface-muted text-text-muted",
         accent:
-          "border-accent/30 bg-accent/15 text-accent-text",
+          "border-accent/25 bg-tint-blush text-accent-text",
         success:
           "border-success/30 bg-success-muted text-success",
         warning:
@@ -21,7 +21,7 @@ export const badgeVariants = cva(
           "border-border-strong bg-transparent text-text",
       },
       size: {
-        sm: "px-2 py-0.5 text-[11px]",
+        sm: "px-2 py-0.5 text-xs",
         md: "px-2.5 py-1 text-xs",
       },
     },

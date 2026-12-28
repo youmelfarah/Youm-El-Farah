@@ -25,13 +25,13 @@ export function EmptyState({
       {...props}
     >
       {icon && (
-        <div className="mb-3.5 flex h-12 w-12 items-center justify-center rounded-[2px] bg-surface-muted text-text-muted">
+        <div className="mb-3.5 flex h-12 w-12 items-center justify-center rounded-[2px] bg-tint-blush text-primary">
           {icon}
         </div>
       )}
-      <h3 className="font-display text-base font-semibold text-text">{title}</h3>
+      <h3 className="text-lg font-semibold text-text">{title}</h3>
       {description && (
-        <p className="mt-1 max-w-sm text-xs text-text-muted leading-relaxed">
+        <p className="mt-1 max-w-sm text-sm text-text-muted leading-relaxed">
           {description}
         </p>
       )}

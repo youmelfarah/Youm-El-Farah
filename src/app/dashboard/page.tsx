@@ -160,12 +160,12 @@ export default async function DashboardPage() {
         <CardContent className="p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h1 className="font-display text-2xl font-bold text-text sm:text-3xl">
+              <h1 className="text-2xl font-bold text-text sm:text-3xl">
                 {provider.name}
               </h1>
               <p className="mt-1 text-xs text-text-muted">
                 {DISTRICT_LABELS[provider.district]} •{" "}
-                <span dir="ltr" className="font-mono font-latin">
+                <span dir="ltr" className="tabular-nums">
                   {provider.slug}
                 </span>
               </p>
@@ -212,19 +212,19 @@ export default async function DashboardPage() {
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="rounded-[4px] border border-border bg-surface-raised p-4">
               <span className="text-xs text-text-muted">إجمالي الطلبات</span>
-              <p className="mt-1 font-latin text-2xl font-bold text-text">
+              <p className="mt-1 tabular-nums text-2xl font-bold text-text">
                 {leadsTotalCount}
               </p>
             </div>
             <div className="rounded-[4px] border border-border bg-surface-raised p-4">
               <span className="text-xs text-text-muted">طلبات جديدة (NEW)</span>
-              <p className="mt-1 font-latin text-2xl font-bold text-accent-text">
+              <p className="mt-1 tabular-nums text-2xl font-bold text-accent-text">
                 {leadsNewCount}
               </p>
             </div>
             <div className="rounded-[4px] border border-border bg-surface-raised p-4">
               <span className="text-xs text-text-muted">تم الحجز (BOOKED)</span>
-              <p className="mt-1 font-latin text-2xl font-bold text-success">
+              <p className="mt-1 tabular-nums text-2xl font-bold text-success">
                 {leadsBookedCount}
               </p>
             </div>
@@ -243,7 +243,7 @@ export default async function DashboardPage() {
             <div className="space-y-1.5 text-xs text-text">
               <p>
                 الاشتراك فعّال حتى:{" "}
-                <strong className="font-latin text-sm text-text">
+                <strong className="tabular-nums text-sm text-text">
                   {activeSubscription.endsAt.toLocaleDateString("en-US", {
                     timeZone: "Africa/Cairo",
                     year: "numeric",
@@ -284,7 +284,7 @@ export default async function DashboardPage() {
               className="rounded-[4px] border border-border bg-surface-raised p-4 transition-colors hover:border-border-strong hover:bg-surface-muted"
             >
               <span className="text-xs text-text-muted">العروض والباقات</span>
-              <p className="mt-1 font-latin text-lg font-semibold text-text">
+              <p className="mt-1 tabular-nums text-lg font-semibold text-text">
                 {offerCount} / {limits.offers}
               </p>
             </Link>
@@ -293,7 +293,7 @@ export default async function DashboardPage() {
               className="rounded-[4px] border border-border bg-surface-raised p-4 transition-colors hover:border-border-strong hover:bg-surface-muted"
             >
               <span className="text-xs text-text-muted">معرض الصور</span>
-              <p className="mt-1 font-latin text-lg font-semibold text-text">
+              <p className="mt-1 tabular-nums text-lg font-semibold text-text">
                 {imageCount} / {limits.images}
               </p>
             </Link>
@@ -302,7 +302,7 @@ export default async function DashboardPage() {
               className="rounded-[4px] border border-border bg-surface-raised p-4 transition-colors hover:border-border-strong hover:bg-surface-muted"
             >
               <span className="text-xs text-text-muted">مقاطع الفيديو</span>
-              <p className="mt-1 font-latin text-lg font-semibold text-text">
+              <p className="mt-1 tabular-nums text-lg font-semibold text-text">
                 {videoCount} / {limits.videos}
               </p>
             </Link>
@@ -315,7 +315,7 @@ export default async function DashboardPage() {
         <CardHeader>
           <div className="flex items-center justify-between">
             <CardTitle>اكتمال الملف التعريفي</CardTitle>
-            <span className="font-latin text-xs font-semibold text-text">
+            <span className="tabular-nums text-xs font-semibold text-text">
               {completedCount} / {checklistItems.length}
             </span>
           </div>

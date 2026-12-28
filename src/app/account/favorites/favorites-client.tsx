@@ -162,7 +162,7 @@ export function FavoritesClient({
                   value={shareUrl}
                   dir="ltr"
                   aria-label="رابط مشاركة المفضلة"
-                  className="font-latin text-xs"
+                  className="tabular-nums text-xs"
                 />
                 <Button
                   type="button"
@@ -228,10 +228,10 @@ export function FavoritesClient({
       {groups.map((group) => (
         <section key={group.categoryId} className="space-y-4">
           <div className="flex items-center justify-between border-b border-border pb-2">
-            <h2 className="font-display text-lg font-semibold text-text">
+            <h2 className="text-lg font-semibold text-text">
               {group.categoryName}
             </h2>
-            <span className="font-latin text-xs text-text-muted">
+            <span className="tabular-nums text-xs text-text-muted">
               {group.providers.length}
             </span>
           </div>
@@ -260,7 +260,7 @@ export function FavoritesClient({
       {/* Unavailable Favorites */}
       {unavailable.length > 0 && (
         <section className="space-y-3 border-t border-border pt-8">
-          <h2 className="font-display text-base font-semibold text-text">
+          <h2 className="text-base font-semibold text-text">
             خدمات غير متاحة حالياً
           </h2>
           <div className="space-y-2">
@@ -270,7 +270,7 @@ export function FavoritesClient({
                 className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-border bg-surface-raised p-4"
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="font-display text-sm font-semibold text-text">
+                  <span className="text-sm font-semibold text-text">
                     {item.name}
                   </span>
                   <Badge variant="neutral" size="sm">

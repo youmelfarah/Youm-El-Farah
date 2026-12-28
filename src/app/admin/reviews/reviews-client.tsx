@@ -197,7 +197,7 @@ export function AdminReviewsClient({
                     <span className="text-xs text-text-muted">
                       بواسطة: <strong className="text-text">{rep.reporterDisplayName}</strong>
                     </span>
-                    <span className="text-xs text-text-muted font-latin">
+                    <span className="text-xs text-text-muted tabular-nums">
                       {rep.createdAtLabel}
                     </span>
                   </div>
@@ -311,7 +311,7 @@ export function AdminReviewsClient({
                 <div className="flex flex-wrap items-center gap-2">
                   <Link
                     href={`/admin/providers/${rev.providerId}`}
-                    className="font-display text-sm font-semibold text-text hover:underline"
+                    className="text-sm font-semibold text-text hover:underline"
                   >
                     {rev.providerName}
                   </Link>
@@ -338,7 +338,7 @@ export function AdminReviewsClient({
                     </Badge>
                   )}
                 </div>
-                <p className="text-xs text-text-muted font-latin">
+                <p className="text-xs text-text-muted tabular-nums">
                   {rev.createdAtLabel}
                 </p>
               </div>

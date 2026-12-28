@@ -102,7 +102,7 @@ export default async function DashboardLeadsPage(props: {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-bold text-text">
+        <h1 className="text-2xl font-bold text-text">
           الطلبات الواردة (عروض الأسعار)
         </h1>
         <p className="mt-1 text-xs text-text-muted">
@@ -122,7 +122,7 @@ export default async function DashboardLeadsPage(props: {
           )}
         >
           <span>الكل</span>
-          <Badge variant={!statusFilter ? "accent" : "neutral"} size="sm" className="font-latin">
+          <Badge variant={!statusFilter ? "accent" : "neutral"} size="sm" className="tabular-nums">
             {totalCount}
           </Badge>
         </Link>
@@ -141,7 +141,7 @@ export default async function DashboardLeadsPage(props: {
               )}
             >
               <span>{LEAD_STATUS_LABELS_AR[st]}</span>
-              <Badge variant={active ? "accent" : "neutral"} size="sm" className="font-latin">
+              <Badge variant={active ? "accent" : "neutral"} size="sm" className="tabular-nums">
                 {countsMap[st]}
               </Badge>
             </Link>

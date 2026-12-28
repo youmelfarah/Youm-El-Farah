@@ -258,7 +258,7 @@ export default async function AdminProvidersListPage(props: {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold text-text sm:text-3xl">إدارة مقدمي الخدمة</h1>
+          <h1 className="text-2xl font-bold text-text sm:text-3xl">إدارة مقدمي الخدمة</h1>
           <p className="mt-1 text-xs text-text-muted">
             متابعة حسابات الشركاء، مراجعة الملفات واعتمادها، وحالة اشتراكاتهم.
           </p>
@@ -424,7 +424,7 @@ export default async function AdminProvidersListPage(props: {
                   ) : (
                     <span className="text-sm font-semibold text-text">{item.name}</span>
                   )}
-                  <p className="text-xs text-text-muted font-latin" dir="ltr">
+                  <p className="text-xs text-text-muted tabular-nums" dir="ltr">
                     {item.email}
                   </p>
                 </div>
@@ -446,14 +446,14 @@ export default async function AdminProvidersListPage(props: {
                 </div>
                 <div>
                   التسجيل:{" "}
-                  <span className="font-latin">
+                  <span className="tabular-nums">
                     {formatArabicDateString(toCairoDateString(item.createdAt))}
                   </span>
                 </div>
               </div>
 
               <div className="flex items-center justify-between pt-1">
-                <span dir="ltr" className="font-mono text-xs text-text">
+                <span dir="ltr" className="tabular-nums text-xs text-text">
                   {item.whatsapp || item.phone || "-"}
                 </span>
 
@@ -513,7 +513,7 @@ export default async function AdminProvidersListPage(props: {
                       ) : (
                         <span className="font-semibold text-text">{item.name}</span>
                       )}
-                      <p className="text-xs text-text-muted truncate font-latin" dir="ltr">
+                      <p className="text-xs text-text-muted truncate tabular-nums" dir="ltr">
                         {item.email}
                       </p>
                     </div>
@@ -525,11 +525,11 @@ export default async function AdminProvidersListPage(props: {
                   <TableCell>{renderStatusBadge(item.status)}</TableCell>
                   <TableCell>{renderSubStateBadge(item.subState, item.lastCoveredDay)}</TableCell>
                   <TableCell>
-                    <span dir="ltr" className="font-mono text-xs text-text">
+                    <span dir="ltr" className="tabular-nums text-xs text-text">
                       {item.whatsapp || item.phone}
                     </span>
                   </TableCell>
-                  <TableCell className="text-xs text-text-muted font-latin">
+                  <TableCell className="text-xs text-text-muted tabular-nums">
                     {formatArabicDateString(toCairoDateString(item.createdAt))}
                   </TableCell>
                   <TableCell className="text-end">
@@ -584,7 +584,7 @@ function renderSubStateBadge(state: SubscriptionState, lastCoveredDay: string | 
       <div className="space-y-0.5">
         <Badge variant="success" size="sm">نشط</Badge>
         {lastCoveredDay && (
-          <p className="text-[10px] text-text-muted font-latin">ينتهي: {lastCoveredDay}</p>
+          <p className="text-xs text-text-muted tabular-nums">ينتهي: {lastCoveredDay}</p>
         )}
       </div>
     );
@@ -594,7 +594,7 @@ function renderSubStateBadge(state: SubscriptionState, lastCoveredDay: string | 
       <div className="space-y-0.5">
         <Badge variant="warning" size="sm">أوشك على الانتهاء</Badge>
         {lastCoveredDay && (
-          <p className="text-[10px] text-warning font-semibold font-latin">ينتهي: {lastCoveredDay}</p>
+          <p className="text-xs text-warning font-semibold tabular-nums">ينتهي: {lastCoveredDay}</p>
         )}
       </div>
     );
@@ -604,7 +604,7 @@ function renderSubStateBadge(state: SubscriptionState, lastCoveredDay: string | 
       <div className="space-y-0.5">
         <Badge variant="danger" size="sm">منتهي</Badge>
         {lastCoveredDay && (
-          <p className="text-[10px] text-text-muted font-latin">انتهى: {lastCoveredDay}</p>
+          <p className="text-xs text-text-muted tabular-nums">انتهى: {lastCoveredDay}</p>
         )}
       </div>
     );

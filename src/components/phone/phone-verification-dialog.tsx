@@ -104,7 +104,7 @@ export function PhoneVerificationStep({
       <div className="flex flex-col items-center gap-3 rounded-[4px] border border-success/30 bg-success-muted p-4 text-center">
         <CheckCircle className="h-8 w-8 text-success" weight="fill" />
         <p className="text-sm font-semibold text-text">تم تأكيد رقم هاتفك بنجاح</p>
-        <p className="font-latin text-xs text-text-muted" dir="ltr">
+        <p className="tabular-nums text-xs text-text-muted" dir="ltr">
           {normalizedPhone}
         </p>
       </div>
@@ -116,7 +116,7 @@ export function PhoneVerificationStep({
       <form onSubmit={handleVerifyOtp} className="space-y-4">
         <div className="rounded-[4px] border border-border bg-surface-muted p-3 text-xs text-text-muted">
           تم إرسال رمز تحقق مكوّن من 6 أرقام إلى{" "}
-          <span className="font-latin font-semibold text-text" dir="ltr">
+          <span className="tabular-nums font-semibold text-text" dir="ltr">
             {normalizedPhone}
           </span>
         </div>

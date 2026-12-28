@@ -79,7 +79,7 @@ export function CategoryNav({ categories, activeCategorySlug, searchParams = {} 
             >
               <span
                 className={cn(
-                  "font-display text-xl font-semibold underline-offset-8",
+                  "text-xl font-semibold underline-offset-8",
                   item.active && "underline decoration-primary decoration-2"
                 )}
               >{item.label}</span>
@@ -90,7 +90,7 @@ export function CategoryNav({ categories, activeCategorySlug, searchParams = {} 
       </ul>
       {more.length > 0 && (
         <DropdownMenu dir="rtl" modal={false}>
-          <DropdownMenuTrigger className="group inline-flex min-h-12 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap font-display text-xl font-semibold text-text-muted transition-colors hover:text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-[state=open]:text-primary">
+          <DropdownMenuTrigger className="group inline-flex min-h-12 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap text-xl font-semibold text-text-muted transition-colors hover:text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-[state=open]:text-primary">
             المزيد
             <CaretDown
               className="h-4 w-4 transition-transform group-data-[state=open]:rotate-180"
