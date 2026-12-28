@@ -242,6 +242,8 @@ export function BrideJourney({ content, counts, weddingDate }: BrideJourneyProps
 
           {content.stops.map((stop, idx) => {
             const photoFirst = idx % 2 === 0;
+            const available = stop.chips.filter((chip) => (counts[chip.slug] ?? 0) > 0);
+            const soon = stop.chips.filter((chip) => (counts[chip.slug] ?? 0) === 0);
             return (
               <li
                 key={stop.id}
@@ -279,27 +281,22 @@ export function BrideJourney({ content, counts, weddingDate }: BrideJourneyProps
                     {stop.title}
                   </h3>
                   <p className="mt-1 max-w-[26em] text-lg">{stop.text}</p>
-                  {stop.chips.length > 0 && (
+                  {available.length > 0 && (
                     <ul className="mt-5 flex list-none flex-wrap gap-2.5 p-0">
-                      {stop.chips.map((chip) => {
-                        const count = counts[chip.slug] ?? 0;
-                        return (
-                          <li key={chip.slug}>
-                            {count > 0 ? (
-                              <Link href={`/services/${chip.slug}${query}`} className="journey-chip">
-                                <span>{chip.label}</span>
-                                <span className="font-semibold">{count}</span>
-                              </Link>
-                            ) : (
-                              <span className="journey-chip-muted">
-                                <span>{chip.label}</span>
-                                <span className="text-sm">قريباً</span>
-                              </span>
-                            )}
-                          </li>
-                        );
-                      })}
+                      {available.map((chip) => (
+                        <li key={chip.slug}>
+                          <Link href={`/services/${chip.slug}${query}`} className="journey-chip">
+                            <span>{chip.label}</span>
+                            <span className="font-semibold">{counts[chip.slug]}</span>
+                          </Link>
+                        </li>
+                      ))}
                     </ul>
+                  )}
+                  {soon.length > 0 && (
+                    <p className="mt-4 max-w-[30em] text-base" style={{ color: "var(--journey-muted)" }}>
+                      قريباً: {soon.map((chip) => chip.label).join("، ")}
+                    </p>
                   )}
                 </div>
               </li>
