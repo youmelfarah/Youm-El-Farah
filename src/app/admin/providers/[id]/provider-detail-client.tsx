@@ -837,7 +837,7 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
                       onClick={() => setDurationPreset("6")}
                       className={`flex-1 rounded-lg border py-2 text-xs font-semibold transition cursor-pointer ${
                         durationPreset === "6"
-                          ? "border-accent bg-accent text-white"
+                          ? "border-primary bg-primary text-on-primary"
                           : "border-border bg-surface-muted text-text hover:bg-surface"
                       }`}
                     >
@@ -848,7 +848,7 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
                       onClick={() => setDurationPreset("12")}
                       className={`flex-1 rounded-lg border py-2 text-xs font-semibold transition cursor-pointer ${
                         durationPreset === "12"
-                          ? "border-accent bg-accent text-white"
+                          ? "border-primary bg-primary text-on-primary"
                           : "border-border bg-surface-muted text-text hover:bg-surface"
                       }`}
                     >
@@ -859,7 +859,7 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
                       onClick={() => setDurationPreset("custom")}
                       className={`flex-1 rounded-lg border py-2 text-xs font-semibold transition cursor-pointer ${
                         durationPreset === "custom"
-                          ? "border-accent bg-accent text-white"
+                          ? "border-primary bg-primary text-on-primary"
                           : "border-border bg-surface-muted text-text hover:bg-surface"
                       }`}
                     >
@@ -1192,7 +1192,7 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
 
       {/* Suspend Reason Modal */}
       {showSuspendModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-text/40 p-4">
           <div className="w-full max-w-md rounded-xl bg-surface border border-border p-6 shadow-xl space-y-4">
             <h3 className="text-base font-bold text-text">إيقاف حساب مقدم الخدمة</h3>
             <p className="text-xs text-text-muted">
@@ -1228,7 +1228,7 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
 
       {/* Cancel Subscription Modal */}
       {showCancelModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-text/40 p-4">
           <div className="w-full max-w-md rounded-xl bg-surface border border-border p-6 shadow-xl space-y-4">
             <h3 className="text-base font-bold text-text">إلغاء الاشتراك الحالي</h3>
             <p className="text-xs text-text-muted">

@@ -67,21 +67,10 @@ export function ProviderContactActions({
     <>
       {/* Desktop/In-Page Buttons */}
       <div className="flex flex-wrap items-center gap-3">
-        <Button
-          type="button"
-          variant="primary"
-          size="lg"
-          onClick={handleOpenLead}
-          className="min-h-[44px] gap-2"
-        >
-          <PaperPlaneTilt className="h-5 w-5" weight="light" />
-          <span>اطلبي عرض سعر</span>
-        </Button>
-
         {whatsappUrl && (
           <Button
             asChild
-            variant="secondary"
+            variant="primary"
             size="lg"
             onClick={handleWhatsApp}
             className="min-h-[44px] gap-2"
@@ -92,6 +81,17 @@ export function ProviderContactActions({
             </a>
           </Button>
         )}
+
+        <Button
+          type="button"
+          variant="secondary"
+          size="lg"
+          onClick={handleOpenLead}
+          className="min-h-[44px] gap-2"
+        >
+          <PaperPlaneTilt className="h-5 w-5" weight="light" />
+          <span>اطلبي عرض سعر</span>
+        </Button>
 
         {phoneDigits && (
           <Button
@@ -112,20 +112,10 @@ export function ProviderContactActions({
       {/* Mobile Sticky Bottom Bar (hidden on md+) */}
       <div className="fixed bottom-0 inset-x-0 z-40 border-t border-border bg-surface-raised/95 p-3 backdrop-blur-xs md:hidden shadow-lg">
         <div className="flex items-center gap-2 max-w-md mx-auto">
-          <Button
-            type="button"
-            variant="primary"
-            onClick={handleOpenLead}
-            className="flex-1 min-h-[44px] gap-1.5 text-xs"
-          >
-            <PaperPlaneTilt className="h-4 w-4" weight="light" />
-            <span>اطلبي عرض سعر</span>
-          </Button>
-
           {whatsappUrl && (
             <Button
               asChild
-              variant="secondary"
+              variant="primary"
               onClick={handleWhatsApp}
               className="flex-1 min-h-[44px] gap-1.5 text-xs"
             >
@@ -135,6 +125,16 @@ export function ProviderContactActions({
               </a>
             </Button>
           )}
+
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={handleOpenLead}
+            className="flex-1 min-h-[44px] gap-1.5 text-xs"
+          >
+            <PaperPlaneTilt className="h-4 w-4" weight="light" />
+            <span>اطلبي عرض سعر</span>
+          </Button>
 
           {phoneDigits && (
             <Button

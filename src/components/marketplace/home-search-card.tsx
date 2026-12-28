@@ -45,19 +45,20 @@ export function HomeSearchCard({
   return (
     <form
       onSubmit={handleSubmit}
-      className="w-full rounded-[4px] border border-border bg-surface-raised p-4 sm:p-5 shadow-xl transition-colors"
+      data-theme="light"
+      className="w-full rounded-[4px] bg-surface-raised p-4 text-text sm:p-5"
       aria-label="البحث عن خدمات ومقدمي الأفراح"
     >
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-end">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-12 sm:items-end">
         {/* Category Select */}
         <div className="flex flex-col gap-1.5 sm:col-span-5">
-          <label htmlFor="hero-category-select" className="text-xs font-semibold text-text">
+          <label htmlFor="hero-category-select" className="text-sm font-medium text-text">
             نوع الخدمة
           </label>
           <Select value={category} onValueChange={setCategory}>
             <SelectTrigger
               id="hero-category-select"
-              className="h-11 w-full text-xs font-medium bg-surface text-text min-h-[44px]"
+              className="h-12 w-full text-base bg-surface-raised text-text min-h-[44px]"
             >
               <SelectValue placeholder={cardContent.categoryPlaceholder} />
             </SelectTrigger>
@@ -74,7 +75,7 @@ export function HomeSearchCard({
 
         {/* Wedding Date Picker */}
         <div className="flex flex-col gap-1.5 sm:col-span-4">
-          <label className="text-xs font-semibold text-text">
+          <label className="text-sm font-medium text-text">
             يوم الفرح
           </label>
           <WeddingDatePicker
@@ -82,17 +83,18 @@ export function HomeSearchCard({
             onSelectDate={(newDate) => setDate(newDate)}
             onClearDate={() => setDate(null)}
             variant="solid"
-            className="w-full justify-between h-11 text-xs min-h-[44px]"
+            dateOnly
+            className="w-full justify-between h-12 px-2.5 text-sm sm:text-base [&_svg]:shrink-0 min-h-[44px]"
           />
         </div>
 
         {/* Action Button */}
-        <div className="sm:col-span-3">
+        <div className="col-span-2 sm:col-span-3">
           <Button
             type="submit"
             variant="primary"
             size="lg"
-            className="w-full h-11 min-h-[44px] text-xs font-semibold gap-2"
+            className="w-full h-12 min-h-[44px] text-base font-semibold gap-2"
           >
             <MagnifyingGlass className="h-4 w-4 shrink-0" weight="bold" />
             <span>{cardContent.submitButton}</span>

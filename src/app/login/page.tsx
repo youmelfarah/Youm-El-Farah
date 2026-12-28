@@ -16,11 +16,8 @@ export default function LoginPage() {
   return (
     <main className="min-h-screen w-full bg-surface text-text">
       <div className="grid min-h-screen grid-cols-1 lg:grid-cols-12">
-        {/* Editorial Split Panel (Desktop Only, Dark Luxury Theme) */}
-        <div
-          data-theme="dark"
-          className="relative hidden lg:col-span-5 lg:flex flex-col justify-between border-e border-border bg-surface p-12 text-text"
-        >
+        {/* Editorial Split Panel (Desktop Only, Light Blush Theme) */}
+        <div className="relative hidden lg:col-span-5 lg:flex flex-col justify-between border-e border-border bg-tint-blush p-12 text-text">
           <div className="flex flex-col gap-2">
             <Logo variant="stacked" size="md" />
             <span className="font-latin text-xs uppercase tracking-widest text-accent-text mt-1">

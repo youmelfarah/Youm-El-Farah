@@ -163,8 +163,8 @@ export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
                 />
 
                 {/* Subtle Hover Gradient & Caption */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100 flex items-end p-3">
-                  <span className="text-xs text-white truncate drop-shadow-xs">
+                <div className="absolute inset-0 bg-gradient-to-t from-text/75 via-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100 flex items-end p-3">
+                  <span className="text-xs text-text-inverse truncate drop-shadow-xs">
                     {item.caption || "تكبير الصورة"}
                   </span>
                 </div>
@@ -193,7 +193,7 @@ export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
                   return (
                     <div
                       key={vid.id}
-                      className="relative aspect-video w-full overflow-hidden rounded-[4px] border border-border bg-black"
+                      className="relative aspect-video w-full overflow-hidden rounded-[4px] border border-border bg-text"
                     >
                       <iframe
                         src={`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`}
@@ -212,7 +212,7 @@ export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
                     key={vid.id}
                     type="button"
                     onClick={() => setLoadedVideos((prev) => ({ ...prev, [vid.id]: true }))}
-                    className="group relative aspect-video w-full overflow-hidden rounded-[4px] border border-border bg-black text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                    className="group relative aspect-video w-full overflow-hidden rounded-[4px] border border-border bg-text text-text-inverse focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
                     aria-label={`تشغيل الفيديو: ${vid.caption || providerName}`}
                   >
                     <Image
@@ -222,13 +222,13 @@ export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
                       sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover opacity-80 transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
                     />
-                    <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                    <div className="absolute inset-0 bg-text/30 group-hover:bg-text/20 transition-colors flex items-center justify-center">
                       <div className="flex h-14 w-14 items-center justify-center rounded-full bg-surface-raised text-text shadow-lg group-hover:scale-110 transition-transform">
                         <Play className="h-6 w-6 text-text fill-current ms-0.5" weight="fill" />
                       </div>
                     </div>
                     {vid.caption && (
-                      <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-3 text-xs text-white truncate text-start">
+                      <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-text/80 to-transparent p-3 text-xs text-text-inverse truncate text-start">
                         {vid.caption}
                       </div>
                     )}
@@ -275,7 +275,8 @@ export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
       {/* 3. RADIX DIALOG LIGHTBOX */}
       <Dialog open={isLightboxOpen} onOpenChange={(open) => !open && handleCloseLightbox()}>
         <DialogContent
-          className="max-w-4xl p-0 overflow-hidden bg-black/95 border-neutral-800 text-white rounded-[4px]"
+          data-theme="dark"
+          className="max-w-4xl p-0 overflow-hidden bg-surface border-border text-text rounded-[4px]"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
@@ -302,7 +303,7 @@ export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
                     type="button"
                     onClick={handlePrev}
                     aria-label="الصورة السابقة"
-                    className="absolute start-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="absolute start-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-surface/80 text-text hover:bg-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <CaretRight className="h-6 w-6" weight="bold" />
                   </button>
@@ -311,7 +312,7 @@ export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
                     type="button"
                     onClick={handleNext}
                     aria-label="الصورة التالية"
-                    className="absolute end-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="absolute end-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-surface/80 text-text hover:bg-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <CaretLeft className="h-6 w-6" weight="bold" />
                   </button>
@@ -319,7 +320,7 @@ export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
               )}
 
               {/* Footer / Caption */}
-              <div className="w-full bg-black/80 px-4 py-3 flex items-center justify-between text-xs text-neutral-300 border-t border-neutral-800">
+              <div className="w-full bg-surface-raised px-4 py-3 flex items-center justify-between text-xs text-text-muted border-t border-border">
                 <span className="truncate max-w-[70%]">
                   {currentImage.caption || providerName}
                 </span>

@@ -7,3 +7,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Project skills
+
+Installed in `.claude/skills/`. Use them when working on this site:
+
+- UI and design work: `design-taste-frontend`, `impeccable`, `ui-ux-pro-max`. The site's existing design tokens and brand come first.
+- Planning, debugging, testing, verification: the Superpowers skills (start from `using-superpowers`).
+- Any user-facing or written copy: `humanizer`.

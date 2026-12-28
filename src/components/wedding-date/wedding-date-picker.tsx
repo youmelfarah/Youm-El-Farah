@@ -28,6 +28,8 @@ export interface WeddingDatePickerProps {
   trigger?: React.ReactNode;
   className?: string;
   variant?: "solid" | "transparent";
+  /** Show the date alone, for fields that already have a visible label */
+  dateOnly?: boolean;
 }
 
 export function WeddingDatePicker({
@@ -37,6 +39,7 @@ export function WeddingDatePicker({
   trigger,
   className,
   variant = "solid",
+  dateOnly = false,
 }: WeddingDatePickerProps) {
   const router = useRouter();
   const [openDesktop, setOpenDesktop] = React.useState(false);
@@ -75,14 +78,15 @@ export function WeddingDatePicker({
       className={cn(
         "inline-flex items-center gap-2 rounded-[4px] border px-3 py-1.5 text-xs transition-colors",
         variant === "transparent"
-          ? "border-white/20 bg-black/40 text-white hover:bg-black/60"
+          ? "border-border-strong bg-surface-raised/90 text-text hover:bg-surface-muted"
           : "border-border bg-surface-raised text-text hover:bg-surface-muted",
         className
       )}
     >
       <CalendarHeart className="h-4 w-4 text-accent-text" weight="fill" />
       <span className="font-medium">
-        يوم فرحك: {formatArabicDateString(currentDate)}
+        {!dateOnly && "يوم فرحك: "}
+        {formatArabicDateString(currentDate)}
       </span>
       <button
         type="button"

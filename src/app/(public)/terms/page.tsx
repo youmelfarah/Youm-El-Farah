@@ -41,9 +41,6 @@ export default async function TermsPage() {
         <Container size="narrow">
           <Reveal>
             <div className="border-b border-border pb-8 mb-8">
-              <span className="font-latin text-xs font-semibold tracking-[0.18em] text-accent-text uppercase">
-                {termsContent.hero.eyebrow}
-              </span>
               <h1 className="mt-4 font-display text-3xl sm:text-4xl font-bold text-text leading-tight">
                 {termsContent.hero.title}
               </h1>

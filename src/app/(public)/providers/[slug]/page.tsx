@@ -29,6 +29,7 @@ import { formatMoney } from "@/lib/format-money";
 import { buildWhatsAppUrl, normalizeWhatsAppDigits } from "@/lib/whatsapp";
 import { resolveCloudinaryDisplayUrl } from "@/lib/cloudinary-url";
 import { getBaseAppUrl, safeJsonLdString } from "@/lib/seo";
+import { cn } from "@/lib/cn";
 
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -36,7 +37,6 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
 import { PublicHeader } from "@/components/layout/PublicHeader";
 import { CloudinaryImage } from "@/components/ui/cloudinary-image";
-import { Placeholder } from "@/components/ui/placeholder";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Rating } from "@/components/ui/rating";
@@ -537,6 +537,10 @@ export default async function ProviderProfilePage({
     ],
   };
 
+  let bodySectionIdx = 0;
+  const nextSectionBg = () =>
+    bodySectionIdx++ % 2 === 0 ? "bg-surface" : "bg-tint-blush";
+
   return (
     <>
       <script
@@ -558,37 +562,26 @@ export default async function ProviderProfilePage({
         </aside>
       )}
 
-      {/* (1) DARK-THEME HERO BAND */}
-      <section
-        data-theme="dark"
-        style={{ backgroundColor: "var(--surface)", color: "var(--text)" }}
-        className="relative w-full overflow-hidden bg-surface text-text"
-      >
-        {/* Full-bleed cover with dark scrim */}
-        <div className="absolute inset-0 z-0">
-          {provider.coverUrl ? (
+      {/* (1) LIGHT-THEME HERO BAND */}
+      <section className="relative w-full overflow-hidden bg-tint-blush text-text border-b border-border">
+        {/* Optional Cover Image with Light Scrim behind text */}
+        {provider.coverUrl && (
+          <div className="absolute inset-0 z-0">
             <CloudinaryImage
               publicId={provider.coverPublicId}
               src={provider.coverUrl}
               alt={provider.name}
               aspectRatio="auto"
               priority
-              className="h-full w-full object-cover opacity-35"
+              className="h-full w-full object-cover opacity-20"
             />
-          ) : (
-            <Placeholder
-              aspectRatio="16:9"
-              label={provider.name}
-              className="h-full w-full rounded-none border-none opacity-25"
-            />
-          )}
-          {/* Dark Scrim */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-[#17120F]/90 to-[#17120F]" />
-        </div>
+            <div className="absolute inset-0 bg-gradient-to-b from-surface/85 via-surface/90 to-surface" />
+          </div>
+        )}
 
-        {/* Transparent PublicHeader */}
+        {/* Solid Light PublicHeader */}
         <div className="relative z-20">
-          <PublicHeader variant="transparent" initialWeddingDate={weddingDate} />
+          <PublicHeader variant="solid" initialWeddingDate={weddingDate} />
         </div>
 
         {/* Hero Content */}
@@ -596,7 +589,7 @@ export default async function ProviderProfilePage({
           <Container>
             <div className="flex flex-col md:flex-row items-start md:items-end gap-6 sm:gap-8">
               {/* Logo Avatar */}
-              <Avatar className="h-24 w-24 sm:h-28 sm:w-28 rounded-[8px] border-2 border-white/20 shadow-xl bg-surface-raised shrink-0">
+              <Avatar className="h-24 w-24 sm:h-28 sm:w-28 rounded-[8px] border-2 border-border-strong shadow-xl bg-surface-raised shrink-0">
                 {provider.logoUrl ? (
                   <AvatarImage src={provider.logoUrl} alt={provider.name} />
                 ) : null}
@@ -618,18 +611,18 @@ export default async function ProviderProfilePage({
                       {c.category.nameAr}
                     </Badge>
                   ))}
-                  <span className="flex items-center gap-1 text-xs text-white/80 ms-2">
+                  <span className="flex items-center gap-1 text-xs text-text-muted ms-2">
                     <MapPin className="h-3.5 w-3.5 text-accent-text" weight="fill" />
                     <span>{districtName}</span>
                     {provider.address && (
-                      <span className="text-white/60">• {provider.address}</span>
+                      <span className="text-text-muted">• {provider.address}</span>
                     )}
                   </span>
                 </div>
 
                 {/* Name & Verified Badge */}
                 <div className="flex flex-wrap items-center gap-3">
-                  <h1 className="font-display text-display font-bold text-white tracking-tight leading-tight">
+                  <h1 className="font-display text-display font-bold text-text tracking-tight leading-tight">
                     {provider.name}
                   </h1>
                   {visibility.isVisible && (
@@ -649,7 +642,7 @@ export default async function ProviderProfilePage({
                       size="md"
                     />
                   ) : (
-                    <div className="flex items-center gap-2 text-xs text-white/60">
+                    <div className="flex items-center gap-2 text-xs text-text-muted">
                       <Sparkle className="h-4 w-4 text-accent-text" weight="light" />
                       <span>مقدم خدمة معتمد في دليل يوم الفرح</span>
                     </div>
@@ -783,14 +776,13 @@ export default async function ProviderProfilePage({
       </section>
 
       {/* MAIN BODY SECTIONS */}
-      <div className="py-12 sm:py-16 flex flex-col gap-16">
+      <div className="flex flex-col">
         {/* (3) نبذة عن مقدم الخدمة والمميزات */}
         {(provider.bio || provider.highlights.length > 0) && (
-          <Section spacing="sm">
+          <Section spacing="sm" className={nextSectionBg()}>
             <Container>
               <div className="max-w-3xl space-y-6">
                 <SectionHeading
-                  eyebrow="ABOUT PROVIDER"
                   title="نبذة عن مقدم الخدمة"
                 />
                 {provider.highlights.length > 0 && (
@@ -810,10 +802,9 @@ export default async function ProviderProfilePage({
 
         {/* (4) العروض والباقات */}
         {provider.offers.length > 0 && (
-          <Section spacing="sm" className="border-t border-border pt-12">
+          <Section spacing="sm" className={cn("border-t border-border", nextSectionBg())}>
             <Container>
               <SectionHeading
-                eyebrow="AVAILABLE PACKAGES"
                 title="العروض والباقات المتاحة"
                 description="قائمة بالباقات والخدمات التي يقدمها مقدم الخدمة مع تفاصيل الأسعار المعلنة."
               />
@@ -883,10 +874,9 @@ export default async function ProviderProfilePage({
         )}
 
         {/* (5) المعرض والأعمال */}
-        <Section spacing="sm" className="border-t border-border pt-12">
+        <Section spacing="sm" className={cn("border-t border-border", nextSectionBg())}>
           <Container>
             <SectionHeading
-              eyebrow="PORTFOLIO & WORK"
               title="معرض الأعمال والمناسبات"
               description="أبرز الصور والفيديوهات من واقع حفلات ومناسبات سابقة نُفّذت للعرائس."
             />
@@ -898,11 +888,10 @@ export default async function ProviderProfilePage({
         </Section>
 
         {/* (6) التوافر والجدول */}
-        <Section spacing="sm" className="border-t border-border pt-12">
+        <Section spacing="sm" className={cn("border-t border-border", nextSectionBg())}>
           <Container>
             <div className="max-w-2xl">
               <SectionHeading
-                eyebrow="AVAILABILITY CALENDAR"
                 title="جدول التوافر والمواعيد"
                 description="استعرضي المواعيد المحجوزة والمتاحة خلال الأشهر الـ 12 القادمة. انقري على يوم فرحكِ للتأكد من التوافر وبدء التواصل."
               />
@@ -922,18 +911,21 @@ export default async function ProviderProfilePage({
 
         {/* (6.5) مواعيد العمل */}
         {openingHours && (
-          <Section spacing="sm" className="border-t border-border pt-12">
+          <Section spacing="sm" className={cn("border-t border-border", nextSectionBg())}>
             <Container>
               <div className="max-w-xl">
                 <SectionHeading
-                  eyebrow="OPENING HOURS"
                   title="مواعيد العمل"
                   description="أوقات الاستقبال والتواصل الأسبوعية لمقدم الخدمة."
                 />
                 <div className="mt-6 divide-y divide-border rounded-[4px] border border-border bg-surface-raised">
                   {WEEKDAY_KEYS.map((day) => {
                     const slot = openingHours[day];
-                    return (
+                    let bodySectionIdx = 0;
+  const nextSectionBg = () =>
+    bodySectionIdx++ % 2 === 0 ? "bg-surface" : "bg-tint-blush";
+
+  return (
                       <div
                         key={day}
                         className="flex items-center justify-between gap-4 px-5 py-3 text-sm"
@@ -963,11 +955,10 @@ export default async function ProviderProfilePage({
 
         {/* (6.7) الأسئلة الشائعة */}
         {faqs.length > 0 && (
-          <Section spacing="sm" className="border-t border-border pt-12">
+          <Section spacing="sm" className={cn("border-t border-border", nextSectionBg())}>
             <Container>
               <div className="max-w-3xl space-y-6">
                 <SectionHeading
-                  eyebrow="FREQUENTLY ASKED QUESTIONS"
                   title="الأسئلة الشائعة"
                   description="أبرز الإجابات حول تفاصيل الخدمة والحجز."
                 />
@@ -980,6 +971,7 @@ export default async function ProviderProfilePage({
         {/* (7) التقييمات */}
         <Suspense fallback={null}>
           <ProviderReviewsSection
+            className={nextSectionBg()}
             providerId={provider.id}
             providerSlug={provider.slug}
             providerName={provider.name}
@@ -1005,10 +997,9 @@ export default async function ProviderProfilePage({
 
         {/* (8) مقدمو خدمة مشابهون */}
         {similarProvidersCards.length > 0 && (
-          <Section spacing="sm" className="border-t border-border pt-12">
+          <Section spacing="sm" className={cn("border-t border-border", nextSectionBg())}>
             <Container>
               <SectionHeading
-                eyebrow="RECOMMENDED PROVIDERS"
                 title="مقدمو خدمة مشابهون"
                 description={`مقدمو خدمات آخرون في تصنيف ${primaryCategory ? primaryCategory.nameAr : "نفس المجال"} في محافظة بني سويف.`}
               />

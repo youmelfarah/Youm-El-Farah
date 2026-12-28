@@ -141,7 +141,6 @@ export default async function SharedFavoritesListPage(props: {
         <Container className="space-y-8">
           <SectionHeading
             as="h1"
-            eyebrow="SHARED WISHLIST"
             title={`اختيارات ${firstName}`}
             description="قائمة خاصة بمقدمي خدمات الزفاف المختارين على منصة يوم الفرح (للعرض فقط)."
           />

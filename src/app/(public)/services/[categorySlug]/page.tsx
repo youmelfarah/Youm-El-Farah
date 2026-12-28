@@ -196,7 +196,6 @@ export default async function CategoryPage({
         <Container>
           <SectionHeading
             as="h1"
-            eyebrow="CATEGORY DIRECTORY"
             title={`${category.nameAr} في بني سويف`}
             description={`أفضل وأرقى ${category.nameAr} في مختلف مراكز محافظة بني سويف، مع أسعار الباقات وخيارات الحجز المباشر.`}
           />

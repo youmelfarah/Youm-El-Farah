@@ -15,7 +15,7 @@ export function Toaster({ ...props }: ToasterProps) {
             "group toast group-[.toaster]:bg-surface-raised group-[.toaster]:text-text group-[.toaster]:border-border group-[.toaster]:shadow-popover group-[.toaster]:rounded-[4px] group-[.toaster]:font-body group-[.toaster]:p-4",
           description: "group-[.toast]:text-text-muted text-xs",
           actionButton:
-            "group-[.toast]:bg-text group-[.toast]:text-text-inverse group-[.toast]:text-xs group-[.toast]:rounded-[2px]",
+            "group-[.toast]:bg-primary group-[.toast]:text-on-primary group-[.toast]:text-xs group-[.toast]:rounded-[2px]",
           cancelButton:
             "group-[.toast]:bg-surface-muted group-[.toast]:text-text group-[.toast]:text-xs group-[.toast]:rounded-[2px]",
           error: "group-[.toast]:border-danger/30 group-[.toast]:text-danger",

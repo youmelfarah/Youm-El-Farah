@@ -29,8 +29,7 @@ export interface JourneyContent {
 }
 
 export const journeyContent: JourneyContent = {
-  eyebrow: "THE WEDDING DAY",
-  title: "رحلة العروسة في يوم الفرح",
+    title: "رحلة العروسة في يوم الفرح",
   paragraph:
     "من أول ما تطلع من بيتها لحد ما تدخل القاعة، كل محطة فيها ناس بتجهّزلها اللي تحتاجه. اضغطي على أي خدمة وشوفي المتاح في يوم فرحك.",
   stops: [

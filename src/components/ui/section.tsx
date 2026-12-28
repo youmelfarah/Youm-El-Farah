@@ -28,11 +28,7 @@ export function Section({
   return (
     <Component
       data-theme={resolvedTheme}
-      style={{
-        backgroundColor: "var(--surface)",
-        color: "var(--text)",
-        ...style,
-      }}
+      style={style}
       className={cn(
         "relative w-full bg-surface text-text transition-colors",
         spacingClasses,

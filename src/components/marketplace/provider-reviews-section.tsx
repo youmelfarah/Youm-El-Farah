@@ -64,6 +64,7 @@ export interface PublicReviewItem {
 }
 
 export interface ProviderReviewsSectionProps {
+  className?: string;
   providerId: string;
   providerSlug: string;
   providerName: string;
@@ -101,6 +102,7 @@ const SORT_OPTIONS: Array<{
 ];
 
 export function ProviderReviewsSection({
+  className,
   providerId,
   providerSlug,
   providerName,
@@ -283,7 +285,7 @@ export function ProviderReviewsSection({
   };
 
   return (
-    <Section id="reviews" spacing="sm" className="border-t border-border pt-12">
+    <Section id="reviews" spacing="sm" className={cn("border-t border-border", className)}>
       <Container>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <SectionHeading
