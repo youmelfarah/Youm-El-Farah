@@ -1,5 +1,5 @@
 import { headers } from "next/headers";
-import { redirect } from "next/navigation";
+import { localizedRedirect as redirect } from "@/i18n/request";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
@@ -96,7 +96,7 @@ export async function requireUser(options?: { isServerAction?: boolean }) {
     if (options?.isServerAction) {
       throw new AuthError("UNAUTHENTICATED", "يجب تسجيل الدخول");
     }
-    redirect("/login");
+    return await redirect("/login");
   }
 
   return session;

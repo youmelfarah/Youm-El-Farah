@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/i18n/client";
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "@phosphor-icons/react";
@@ -55,7 +56,7 @@ export const DialogContent = React.forwardRef<
         {children}
         <DialogPrimitive.Close className="absolute end-4 top-4 flex h-8 w-8 items-center justify-center rounded-[4px] text-text-muted transition-colors hover:text-text hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
           <X className="h-4 w-4" weight="bold" />
-          <span className="sr-only">إغلاق</span>
+          <CloseLabel />
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>
     </DialogPortal>
@@ -114,3 +115,8 @@ export const DialogDescription = React.forwardRef<
   />
 ));
 DialogDescription.displayName = DialogPrimitive.Description.displayName;
+
+function CloseLabel() {
+  const t = useT();
+  return <span className="sr-only">{t("إغلاق")}</span>;
+}

@@ -1,3 +1,4 @@
+import type { TFunction } from "@/i18n/translate";
 export const CAIRO_TIMEZONE = "Africa/Cairo";
 export const MAX_CALENDAR_MONTHS = 18;
 export const MAX_DATES_PER_CALL = 366;
@@ -176,9 +177,10 @@ export function getFirstWeekdayOffsetSaturdayStart(
 /**
  * Formats "YYYY-MM-DD" in Arabic without timezone shift.
  */
-export function formatArabicDateString(dateStr: string): string {
+export function formatArabicDateString(dateStr: string, t?: TFunction): string {
   const parsed = parseDateString(dateStr);
   if (!parsed) return dateStr;
-  return `${parsed.day} ${ARABIC_MONTHS[parsed.month - 1]} ${parsed.year}`;
+  const month = ARABIC_MONTHS[parsed.month - 1];
+  return `${parsed.day} ${t ? t(month) : month} ${parsed.year}`;
 }
 

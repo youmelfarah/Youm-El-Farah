@@ -1,11 +1,13 @@
 "use client";
 
+import { useT } from "@/i18n/client";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useLocalizedRouter as useRouter } from "@/i18n/client";
 import { signOut } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 
 export function LogoutButton({ className }: { className?: string }) {
+  const t = useT();
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
@@ -28,8 +30,6 @@ export function LogoutButton({ className }: { className?: string }) {
       onClick={handleLogout}
       loading={loading}
       className={className}
-    >
-      تسجيل الخروج
-    </Button>
+    >{t("تسجيل الخروج")}</Button>
   );
 }

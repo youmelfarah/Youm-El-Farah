@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/i18n/client";
 import * as React from "react";
 import { Copy, ShareNetwork, WhatsappLogo } from "@phosphor-icons/react";
 import { toast } from "sonner";
@@ -12,6 +13,7 @@ export function ProviderShareActions({
   providerName: string;
   profileUrl: string;
 }) {
+  const t = useT();
   const [canNativeShare, setCanNativeShare] = React.useState(false);
 
   React.useEffect(() => {
@@ -23,9 +25,9 @@ export function ProviderShareActions({
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(profileUrl);
-      toast.success("تم نسخ رابط الصفحة");
+      toast.success(t("تم نسخ رابط الصفحة"));
     } catch {
-      toast.error("تعذر نسخ الرابط تلقائياً");
+      toast.error(t("تعذر نسخ الرابط تلقائياً"));
     }
   };
 
@@ -33,8 +35,8 @@ export function ProviderShareActions({
     if (!canNativeShare) return;
     try {
       await navigator.share({
-        title: `${providerName} | يوم الفرح`,
-        text: `شاهدي خدمات ${providerName} على منصة يوم الفرح`,
+        title: t("{0} | يوم الفرح", providerName),
+        text: t("شاهدي خدمات {0} على منصة يوم الفرح", providerName),
         url: profileUrl,
       });
     } catch {
@@ -43,7 +45,7 @@ export function ProviderShareActions({
   };
 
   const whatsappHref = `https://wa.me/?text=${encodeURIComponent(
-    `${providerName} على يوم الفرح:\n${profileUrl}`
+    t("{0} على يوم الفرح:\n{1}", providerName, profileUrl)
   )}`;
 
   return (
@@ -56,7 +58,7 @@ export function ProviderShareActions({
       >
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
           <WhatsappLogo className="h-4 w-4 text-accent-text" weight="fill" />
-          <span>مشاركة واتساب</span>
+          <span>{t("مشاركة واتساب")}</span>
         </a>
       </Button>
 
@@ -68,7 +70,7 @@ export function ProviderShareActions({
         className="text-xs gap-1.5 min-h-10"
       >
         <Copy className="h-4 w-4 text-text-muted" weight="light" />
-        <span>نسخ الرابط</span>
+        <span>{t("نسخ الرابط")}</span>
       </Button>
 
       {canNativeShare && (
@@ -80,7 +82,7 @@ export function ProviderShareActions({
           className="text-xs gap-1.5 min-h-10"
         >
           <ShareNetwork className="h-4 w-4 text-accent-text" weight="light" />
-          <span>مشاركة</span>
+          <span>{t("مشاركة")}</span>
         </Button>
       )}
     </div>

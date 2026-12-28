@@ -1,7 +1,9 @@
+import { getT } from "@/i18n/server";
+import { translateDeep } from "@/i18n/translate";
 import { prisma } from "@/lib/prisma";
 import { buildProviderWhere } from "@/lib/provider-filters";
 import { getWeddingDateFromCookie, validateWeddingDate } from "@/lib/wedding-date";
-import { journeyContent } from "@/content/journey";
+import { journeyContent as journeyContent_SRC } from "@/content/journey";
 import { BrideJourney } from "./BrideJourney";
 
 export interface JourneySectionProps {
@@ -9,6 +11,8 @@ export interface JourneySectionProps {
 }
 
 export async function JourneySection({ weddingDate: propWeddingDate }: JourneySectionProps = {}) {
+  const t = await getT();
+  const journeyContent = translateDeep(journeyContent_SRC, t);
   // 1. Resolve effective wedding date: prop > cookie
   let effectiveWeddingDate: string | null = null;
   if (propWeddingDate) {

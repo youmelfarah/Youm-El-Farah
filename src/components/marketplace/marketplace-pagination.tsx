@@ -1,7 +1,11 @@
+"use client";
+
+import { useT } from "@/i18n/client";
+import { translateDeep } from "@/i18n/translate";
 import * as React from "react";
 import {
   Pagination,
-  PaginationContent,
+  PaginationContent as PaginationContent_SRC,
   PaginationItem,
   PaginationLink,
   PaginationNext,
@@ -22,6 +26,8 @@ export function MarketplacePagination({
   pathname,
   searchParams,
 }: MarketplacePaginationProps) {
+  const t = useT();
+  const PaginationContent = translateDeep(PaginationContent_SRC, t);
   if (totalPages <= 1) return null;
 
   const createPageUrl = (page: number) => {
@@ -65,7 +71,7 @@ export function MarketplacePagination({
 
   return (
     <div className="pt-10 flex justify-center">
-      <Pagination aria-label="تنقل الصفحات">
+      <Pagination aria-label={t("تنقل الصفحات")}>
         <PaginationContent>
           {currentPage > 1 ? (
             <PaginationItem>

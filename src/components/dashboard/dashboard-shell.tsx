@@ -1,7 +1,10 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { translateDeep } from "@/i18n/translate";
+import { useT } from "@/i18n/client";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import Link from "@/i18n/link";
+import { useLocalizedPathname as usePathname } from "@/i18n/client";
 import {
   House,
   User,
@@ -25,7 +28,7 @@ interface DashboardShellProps {
   children: React.ReactNode;
 }
 
-const NAV_ITEMS = [
+const NAV_ITEMS_SRC = [
   { href: "/dashboard", label: "الرئيسية", shortLabel: "الرئيسية", icon: House },
   { href: "/dashboard/profile", label: "الملف التعريفي", shortLabel: "الملف", icon: User },
   { href: "/dashboard/offers", label: "العروض والباقات", shortLabel: "العروض", icon: Tag },
@@ -42,6 +45,8 @@ export function DashboardShell({
   newLeadsCount = 0,
   children,
 }: DashboardShellProps) {
+  const t = useT();
+  const NAV_ITEMS = translateDeep(NAV_ITEMS_SRC, t);
   const pathname = usePathname();
   const hasProvider = Boolean(providerStatus);
 
@@ -59,18 +64,21 @@ export function DashboardShell({
             <Logo href="/dashboard" variant="mark-less" size="sm" />
             <div className="min-w-0 border-s border-border ps-3">
               <span className="block truncate text-sm font-semibold text-text">
-                {providerName || "لوحة شريك يوم الفرح"}
+                {providerName || t("لوحة شريك يوم الفرح")}
               </span>
               <p className="truncate text-xs text-text-muted">{userName}</p>
             </div>
           </div>
-          <LogoutButton className="shrink-0" />
+          <div className="flex shrink-0 items-center gap-1">
+            <LanguageSwitcher />
+            <LogoutButton className="shrink-0" />
+          </div>
         </div>
 
         {/* Desktop Navigation Tabs */}
         {hasProvider && (
           <nav
-            aria-label="أقسام لوحة التحكم"
+            aria-label={t("أقسام لوحة التحكم")}
             className="hidden border-t border-border/60 bg-surface-raised md:block"
           >
             <div className="mx-auto flex max-w-5xl gap-1 px-5">
@@ -112,11 +120,7 @@ export function DashboardShell({
           >
             <WarningCircle className="h-5 w-5 shrink-0 text-warning mt-0.5" weight="bold" />
             <div>
-              <strong className="block text-text font-semibold mb-0.5">
-                حسابك قيد المراجعة والاعتماد
-              </strong>
-              يمكنك تعديل بياناتك وإضافة عروضك وصورك الآن، وسيظهر ملفك للزوار بعد الموافقة وتفعيل الاشتراك.
-            </div>
+              <strong className="block text-text font-semibold mb-0.5">{t("حسابك قيد المراجعة والاعتماد")}</strong>{t("يمكنك تعديل بياناتك وإضافة عروضك وصورك الآن، وسيظهر ملفك للزوار بعد الموافقة وتفعيل الاشتراك.")}</div>
           </div>
         )}
 
@@ -127,11 +131,7 @@ export function DashboardShell({
           >
             <XCircle className="h-5 w-5 shrink-0 text-danger mt-0.5" weight="bold" />
             <div>
-              <strong className="block font-semibold mb-0.5">
-                تم إيقاف حسابك مؤقتاً
-              </strong>
-              يرجى التواصل مع إدارة المنصة لتسوية حالة الحساب وتفعيله مجدداً.
-            </div>
+              <strong className="block font-semibold mb-0.5">{t("تم إيقاف حسابك مؤقتاً")}</strong>{t("يرجى التواصل مع إدارة المنصة لتسوية حالة الحساب وتفعيله مجدداً.")}</div>
           </div>
         )}
 
@@ -141,7 +141,7 @@ export function DashboardShell({
       {/* Mobile Bottom Navigation (44px min targets) */}
       {hasProvider && (
         <nav
-          aria-label="التنقل السفلي للجوال"
+          aria-label={t("التنقل السفلي للجوال")}
           className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface-raised md:hidden"
         >
           <div className="grid grid-cols-7">

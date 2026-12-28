@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { localizedRedirect as redirect } from "@/i18n/request";
 import type { Provider } from "@prisma/client";
 import {
   AuthError,
@@ -21,9 +21,9 @@ export async function requireProviderPage() {
       const current = await getSession();
       const role = (current?.user as { role?: string } | undefined)?.role;
       if (role === "ADMIN") {
-        redirect("/admin");
+        return await redirect("/admin");
       }
-      redirect("/unauthorized");
+      return await redirect("/unauthorized");
     }
     throw err;
   }
@@ -32,7 +32,7 @@ export async function requireProviderPage() {
     mustChangePassword?: boolean;
   };
   if (user.mustChangePassword) {
-    redirect("/account/change-password");
+    return await redirect("/account/change-password");
   }
 
   return session;
@@ -49,7 +49,7 @@ export async function requireOwnedProviderPage() {
   });
 
   if (!provider) {
-    redirect("/dashboard");
+    return await redirect("/dashboard");
   }
 
   return { session, provider };

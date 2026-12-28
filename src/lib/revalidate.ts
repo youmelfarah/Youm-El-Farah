@@ -1,4 +1,5 @@
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidateTag } from "next/cache";
+import { revalidateLocalizedPath } from "@/i18n/revalidate";
 
 /**
  * Revalidates public marketplace catalog pages (/services, /services/[categorySlug]).
@@ -7,7 +8,7 @@ export function revalidateMarketplace() {
   try {
     revalidateTag("marketplace", "max");
     revalidateTag("providers", "max");
-    revalidatePath("/services");
+    revalidateLocalizedPath("/services");
   } catch (err) {
     console.error("Failed to revalidate marketplace:", err);
   }
@@ -23,8 +24,8 @@ export function revalidateProvider(slug: string, providerId?: string) {
     if (providerId) {
       revalidateTag(`provider-id-${providerId}`, "max");
     }
-    revalidatePath(`/providers/${slug}`);
-    revalidatePath("/services");
+    revalidateLocalizedPath(`/providers/${slug}`);
+    revalidateLocalizedPath("/services");
   } catch (err) {
     console.error(`Failed to revalidate provider ${slug}:`, err);
   }
@@ -36,7 +37,7 @@ export function revalidateProvider(slug: string, providerId?: string) {
 export function revalidateCategories() {
   try {
     revalidateTag("categories", "max");
-    revalidatePath("/services");
+    revalidateLocalizedPath("/services");
   } catch (err) {
     console.error("Failed to revalidate categories:", err);
   }

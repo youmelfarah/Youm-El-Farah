@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/i18n/client";
 import * as React from "react";
 import { WhatsappLogo, PhoneCall, PaperPlaneTilt } from "@phosphor-icons/react";
 import { toast } from "sonner";
@@ -37,6 +38,7 @@ export function ProviderContactActions({
   minWeddingDate,
   viewer,
 }: ProviderContactActionsProps) {
+  const t = useT();
   // Track profile view after 2-second delay
   useTrackProfileView(providerId);
 
@@ -57,7 +59,7 @@ export function ProviderContactActions({
       return;
     }
     if (viewer.userRole !== "VISITOR" || viewer.userId === providerUserId) {
-      toast.error("طلبات عروض الأسعار متاحة لحسابات الزائرات فقط");
+      toast.error(t("طلبات عروض الأسعار متاحة لحسابات الزائرات فقط"));
       return;
     }
     setLeadModalOpen(true);
@@ -77,7 +79,7 @@ export function ProviderContactActions({
           >
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
               <WhatsappLogo className="h-5 w-5" weight="fill" />
-              <span>تواصلي على واتساب</span>
+              <span>{t("تواصلي على واتساب")}</span>
             </a>
           </Button>
         )}
@@ -90,7 +92,7 @@ export function ProviderContactActions({
           className="min-h-11 gap-2"
         >
           <PaperPlaneTilt className="h-5 w-5" weight="light" />
-          <span>اطلبي عرض سعر</span>
+          <span>{t("اطلبي عرض سعر")}</span>
         </Button>
 
         {phoneDigits && (
@@ -103,7 +105,7 @@ export function ProviderContactActions({
           >
             <a href={`tel:${phoneDigits}`}>
               <PhoneCall className="h-5 w-5" weight="regular" />
-              <span>اتصال هاتفي</span>
+              <span>{t("اتصال هاتفي")}</span>
             </a>
           </Button>
         )}
@@ -121,7 +123,7 @@ export function ProviderContactActions({
             >
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                 <WhatsappLogo className="h-4 w-4" weight="fill" />
-                <span>واتساب</span>
+                <span>{t("واتساب")}</span>
               </a>
             </Button>
           )}
@@ -133,7 +135,7 @@ export function ProviderContactActions({
             className="flex-1 min-h-11 gap-1.5 text-xs"
           >
             <PaperPlaneTilt className="h-4 w-4" weight="light" />
-            <span>اطلبي عرض سعر</span>
+            <span>{t("اطلبي عرض سعر")}</span>
           </Button>
 
           {phoneDigits && (
@@ -142,11 +144,11 @@ export function ProviderContactActions({
               variant="secondary"
               onClick={handleCall}
               className="min-h-11 gap-1.5 text-xs px-3"
-              aria-label="اتصال هاتفي"
+              aria-label={t("اتصال هاتفي")}
             >
               <a href={`tel:${phoneDigits}`}>
                 <PhoneCall className="h-4 w-4" weight="regular" />
-                <span>اتصال</span>
+                <span>{t("اتصال")}</span>
               </a>
             </Button>
           )}

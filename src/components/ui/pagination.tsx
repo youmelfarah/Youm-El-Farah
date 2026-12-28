@@ -1,8 +1,10 @@
 "use client";
 
+import { useT } from "@/i18n/client";
 import * as React from "react";
-import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import Link from "@/i18n/link";
+import { useSearchParams } from "next/navigation";
+import { useLocalizedPathname as usePathname } from "@/i18n/client";
 import { CaretLeft, CaretRight, DotsThree } from "@phosphor-icons/react";
 import { cn } from "@/lib/cn";
 import { buttonVariants } from "@/components/ui/button";
@@ -90,46 +92,55 @@ PaginationLink.displayName = "PaginationLink";
 export const PaginationPrevious = ({
   className,
   ...props
-}: PaginationLinkProps) => (
+}: PaginationLinkProps) => {
+  const t = useT();
+  return (
   <PaginationLink
-    aria-label="الانتقال إلى الصفحة السابقة"
+    aria-label={t("الانتقال إلى الصفحة السابقة")}
     className={cn("gap-1.5 px-3", className)}
     {...props}
   >
-    <CaretRight className="h-4 w-4" weight="bold" />
-    <span className="hidden sm:inline">السابق</span>
+    <CaretRight className="ltr:-scale-x-100 h-4 w-4" weight="bold" />
+    <span className="hidden sm:inline">{t("السابق")}</span>
   </PaginationLink>
 );
+};
 PaginationPrevious.displayName = "PaginationPrevious";
 
 export const PaginationNext = ({
   className,
   ...props
-}: PaginationLinkProps) => (
+}: PaginationLinkProps) => {
+  const t = useT();
+  return (
   <PaginationLink
-    aria-label="الانتقال إلى الصفحة التالية"
+    aria-label={t("الانتقال إلى الصفحة التالية")}
     className={cn("gap-1.5 px-3", className)}
     {...props}
   >
-    <span className="hidden sm:inline">التالي</span>
-    <CaretLeft className="h-4 w-4" weight="bold" />
+    <span className="hidden sm:inline">{t("التالي")}</span>
+    <CaretLeft className="ltr:-scale-x-100 h-4 w-4" weight="bold" />
   </PaginationLink>
 );
+};
 PaginationNext.displayName = "PaginationNext";
 
 export const PaginationEllipsis = ({
   className,
   ...props
-}: React.ComponentProps<"span">) => (
+}: React.ComponentProps<"span">) => {
+  const t = useT();
+  return (
   <span
     aria-hidden
     className={cn("flex h-11 w-11 items-center justify-center text-text-muted", className)}
     {...props}
   >
     <DotsThree className="h-5 w-5" weight="bold" />
-    <span className="sr-only">صفحات إضافية</span>
+    <span className="sr-only">{t("صفحات إضافية")}</span>
   </span>
 );
+};
 PaginationEllipsis.displayName = "PaginationEllipsis";
 
 /**
@@ -151,13 +162,14 @@ export function DataPagination({
   pageSize,
   className,
 }: DataPaginationProps) {
+  const t = useT();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
   if (totalPages <= 1) {
     return (
       <div className={cn("flex items-center justify-between border-t border-border bg-surface-raised px-4 py-3 text-xs text-text-muted", className)}>
-        <span>إجمالي النتائج: <strong className="tabular-nums text-text">{totalItems}</strong></span>
+        <span>{t("إجمالي النتائج:")}{" "}<strong className="tabular-nums text-text">{totalItems}</strong></span>
       </div>
     );
   }
@@ -173,38 +185,26 @@ export function DataPagination({
 
   return (
     <div className={cn("flex flex-wrap items-center justify-between gap-3 border-t border-border bg-surface-raised px-4 py-3 text-xs text-text-muted", className)}>
-      <div className="tabular-nums">
-        عرض {startItem} إلى {endItem} من أصل {totalItems} نتيجة
-      </div>
+      <div className="tabular-nums">{t("عرض {0} إلى {1} من أصل {2} نتيجة", startItem, endItem, totalItems)}</div>
       <div className="flex items-center gap-2">
         {currentPage > 1 ? (
           <Link
             href={createPageURL(currentPage - 1)}
             className="inline-flex min-h-11 items-center justify-center rounded-[4px] border border-border bg-surface-raised px-3.5 py-1.5 font-medium text-text transition hover:bg-surface-muted"
-          >
-            السابق
-          </Link>
+          >{t("السابق")}</Link>
         ) : (
-          <span className="inline-flex min-h-11 cursor-not-allowed items-center justify-center rounded-[4px] border border-border bg-surface-muted px-3.5 py-1.5 opacity-50">
-            السابق
-          </span>
+          <span className="inline-flex min-h-11 cursor-not-allowed items-center justify-center rounded-[4px] border border-border bg-surface-muted px-3.5 py-1.5 opacity-50">{t("السابق")}</span>
         )}
 
-        <span className="px-2 font-medium tabular-nums text-text">
-          صفحة {currentPage} من {totalPages}
-        </span>
+        <span className="px-2 font-medium tabular-nums text-text">{t("صفحة {0} من {1}", currentPage, totalPages)}</span>
 
         {currentPage < totalPages ? (
           <Link
             href={createPageURL(currentPage + 1)}
             className="inline-flex min-h-11 items-center justify-center rounded-[4px] border border-border bg-surface-raised px-3.5 py-1.5 font-medium text-text transition hover:bg-surface-muted"
-          >
-            التالي
-          </Link>
+          >{t("التالي")}</Link>
         ) : (
-          <span className="inline-flex min-h-11 cursor-not-allowed items-center justify-center rounded-[4px] border border-border bg-surface-muted px-3.5 py-1.5 opacity-50">
-            التالي
-          </span>
+          <span className="inline-flex min-h-11 cursor-not-allowed items-center justify-center rounded-[4px] border border-border bg-surface-muted px-3.5 py-1.5 opacity-50">{t("التالي")}</span>
         )}
       </div>
     </div>

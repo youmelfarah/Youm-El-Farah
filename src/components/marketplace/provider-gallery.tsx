@@ -1,5 +1,7 @@
 "use client";
 
+import { translateDeep } from "@/i18n/translate";
+import { useT } from "@/i18n/client";
 import * as React from "react";
 import Image from "next/image";
 import {
@@ -12,7 +14,7 @@ import {
   FacebookLogo,
   Images,
 } from "@phosphor-icons/react";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent as DialogContent_SRC } from "@/components/ui/dialog";
 import { CloudinaryImage } from "@/components/ui/cloudinary-image";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
@@ -68,6 +70,8 @@ function tileClass(index: number, total: number): string {
 }
 
 export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
+  const t = useT();
+  const DialogContent = translateDeep(DialogContent_SRC, t);
   const images = React.useMemo(() => media.filter((m) => m.type === "IMAGE"), [media]);
   const videos = React.useMemo(() => media.filter((m) => m.type === "VIDEO"), [media]);
 
@@ -141,9 +145,7 @@ export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
     return (
       <div className="rounded-[4px] border border-border border-dashed p-8 text-center bg-surface-raised">
         <Images className="mx-auto h-8 w-8 text-text-muted" weight="light" />
-        <p className="mt-2 text-sm text-text-muted">
-          لم يقم مقدم الخدمة بإضافة صور أو فيديوهات للمعرض بعد.
-        </p>
+        <p className="mt-2 text-sm text-text-muted">{t("لم يقم مقدم الخدمة بإضافة صور أو فيديوهات للمعرض بعد.")}</p>
       </div>
     );
   }
@@ -175,12 +177,12 @@ export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
                     "group relative block w-full overflow-hidden rounded-[2px] bg-surface-muted text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer",
                     tileClass(idx, shown.length)
                   )}
-                  aria-label={`عرض الصورة ${idx + 1} من ${images.length}: ${item.caption || providerName}`}
+                  aria-label={t("عرض الصورة {0} من {1}: {2}", idx + 1, images.length, item.caption || providerName)}
                 >
                   <CloudinaryImage
                     publicId={item.cloudinaryPublicId}
                     src={item.url}
-                    alt={item.caption || `${providerName} - صورة ${idx + 1}`}
+                    alt={item.caption || t("{0} - صورة {1}", providerName, idx + 1)}
                     aspectRatio="auto"
                     containerClassName="absolute inset-0 h-full w-full"
                     sizes={
@@ -194,7 +196,7 @@ export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
                   {/* Subtle Hover Gradient & Caption */}
                   <div className="absolute inset-0 bg-gradient-to-t from-text/75 via-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100 flex items-end p-3">
                     <span className="text-xs text-text-inverse truncate drop-shadow-xs">
-                      {item.caption || "تكبير الصورة"}
+                      {item.caption || t("تكبير الصورة")}
                     </span>
                   </div>
                 </button>
@@ -208,9 +210,7 @@ export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
               onClick={() => handleOpenLightbox(0)}
               className="mt-4 gap-2"
             >
-              <Images className="h-5 w-5" weight="light" aria-hidden="true" />
-              عرض كل الصور ({images.length})
-            </Button>
+              <Images className="h-5 w-5" weight="light" aria-hidden="true" />{t("عرض كل الصور ({0})", images.length)}</Button>
           )}
         </div>
       )}
@@ -218,9 +218,7 @@ export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
       {/* 2. VIDEOS SECTION */}
       {videos.length > 0 && (
         <div className="flex flex-col gap-4 pt-4 border-t border-border">
-          <h4 className="font-semibold text-base text-text">
-            فيديوهات ومقاطع العمل
-          </h4>
+          <h4 className="font-semibold text-base text-text">{t("فيديوهات ومقاطع العمل")}</h4>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {videos.map((vid) => {
               const ytId = extractYouTubeId(vid.url);
@@ -238,7 +236,7 @@ export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
                     >
                       <iframe
                         src={`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`}
-                        title={vid.caption || "فيديو يوتيوب"}
+                        title={vid.caption || t("فيديو يوتيوب")}
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen
                         className="h-full w-full border-none"
@@ -254,11 +252,11 @@ export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
                     type="button"
                     onClick={() => setLoadedVideos((prev) => ({ ...prev, [vid.id]: true }))}
                     className="group relative aspect-video w-full overflow-hidden rounded-[4px] border border-border bg-text text-text-inverse focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
-                    aria-label={`تشغيل الفيديو: ${vid.caption || providerName}`}
+                    aria-label={t("تشغيل الفيديو: {0}", vid.caption || providerName)}
                   >
                     <Image
                       src={`https://img.youtube.com/vi/${ytId}/hqdefault.jpg`}
-                      alt={vid.caption || "صورة معاينة الفيديو"}
+                      alt={vid.caption || t("صورة معاينة الفيديو")}
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover opacity-80 transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
@@ -298,11 +296,9 @@ export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
                     </div>
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-text truncate">
-                        {vid.caption || (isInsta ? "مشاهدة الفيديو على إنستغرام" : "مشاهدة الفيديو على فيسبوك")}
+                        {vid.caption || (isInsta ? t("مشاهدة الفيديو على إنستغرام") : t("مشاهدة الفيديو على فيسبوك"))}
                       </p>
-                      <span className="text-xs text-text-muted">
-                        فتح في نافذة جديدة
-                      </span>
+                      <span className="text-xs text-text-muted">{t("فتح في نافذة جديدة")}</span>
                     </div>
                   </div>
                   <ArrowSquareOut className="h-5 w-5 shrink-0 text-text-muted group-hover:text-text transition-colors" />
@@ -329,7 +325,7 @@ export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
               <div className="relative w-full h-[65vh] flex items-center justify-center p-2">
                 <Image
                   src={currentImage.url}
-                  alt={currentImage.caption || `${providerName} - صورة ${activeImageIndex! + 1}`}
+                  alt={currentImage.caption || t("{0} - صورة {1}", providerName, activeImageIndex! + 1)}
                   fill
                   className="object-contain"
                   priority
@@ -343,19 +339,19 @@ export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
                   <button
                     type="button"
                     onClick={handlePrev}
-                    aria-label="الصورة السابقة"
+                    aria-label={t("الصورة السابقة")}
                     className="absolute start-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-surface/80 text-text hover:bg-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <CaretRight className="h-6 w-6" weight="bold" />
+                    <CaretRight className="ltr:-scale-x-100 h-6 w-6" weight="bold" />
                   </button>
 
                   <button
                     type="button"
                     onClick={handleNext}
-                    aria-label="الصورة التالية"
+                    aria-label={t("الصورة التالية")}
                     className="absolute end-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-surface/80 text-text hover:bg-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <CaretLeft className="h-6 w-6" weight="bold" />
+                    <CaretLeft className="ltr:-scale-x-100 h-6 w-6" weight="bold" />
                   </button>
                 </>
               )}

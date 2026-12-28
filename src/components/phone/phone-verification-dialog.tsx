@@ -1,5 +1,7 @@
 "use client";
 
+import { translateDeep } from "@/i18n/translate";
+import { useT } from "@/i18n/client";
 import * as React from "react";
 import { CheckCircle, DeviceMobile } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
@@ -7,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Field } from "@/components/ui/field";
 import {
   Dialog,
-  DialogContent,
+  DialogContent as DialogContent_SRC,
   DialogDescription,
   DialogHeader,
   DialogTitle,
@@ -24,6 +26,7 @@ export function PhoneVerificationStep({
   onVerified,
   onCancel,
 }: PhoneVerificationStepProps) {
+  const t = useT();
   const [phone, setPhone] = React.useState(initialPhone);
   const [normalizedPhone, setNormalizedPhone] = React.useState("");
   const [code, setCode] = React.useState("");
@@ -58,14 +61,14 @@ export function PhoneVerificationStep({
         error?: string;
       };
       if (!res.ok || !data.ok || !data.phone) {
-        setError(data.error || "تعذر إرسال رمز التحقق");
+        setError(data.error || t("تعذر إرسال رمز التحقق"));
         return;
       }
       setNormalizedPhone(data.phone);
       setStep("enter-code");
       setCooldown(60);
     } catch {
-      setError("حدث خطأ في الاتصال. حاولي مرة أخرى.");
+      setError(t("حدث خطأ في الاتصال. حاولي مرة أخرى."));
     } finally {
       setLoading(false);
     }
@@ -87,13 +90,13 @@ export function PhoneVerificationStep({
         error?: string;
       };
       if (!res.ok || !data.ok || !data.phone) {
-        setError(data.error || "رمز التحقق غير صحيح");
+        setError(data.error || t("رمز التحقق غير صحيح"));
         return;
       }
       setStep("done");
       onVerified(data.phone);
     } catch {
-      setError("حدث خطأ في الاتصال. حاولي مرة أخرى.");
+      setError(t("حدث خطأ في الاتصال. حاولي مرة أخرى."));
     } finally {
       setLoading(false);
     }
@@ -103,7 +106,7 @@ export function PhoneVerificationStep({
     return (
       <div className="flex flex-col items-center gap-3 rounded-[4px] border border-success/30 bg-success-muted p-4 text-center">
         <CheckCircle className="h-8 w-8 text-success" weight="fill" />
-        <p className="text-sm font-semibold text-text">تم تأكيد رقم هاتفك بنجاح</p>
+        <p className="text-sm font-semibold text-text">{t("تم تأكيد رقم هاتفك بنجاح")}</p>
         <p className="tabular-nums text-xs text-text-muted" dir="ltr">
           {normalizedPhone}
         </p>
@@ -114,14 +117,12 @@ export function PhoneVerificationStep({
   if (step === "enter-code") {
     return (
       <form onSubmit={handleVerifyOtp} className="space-y-4">
-        <div className="rounded-[4px] border border-border bg-surface-muted p-3 text-xs text-text-muted">
-          تم إرسال رمز تحقق مكوّن من 6 أرقام إلى{" "}
-          <span className="tabular-nums font-semibold text-text" dir="ltr">
+        <div className="rounded-[4px] border border-border bg-surface-muted p-3 text-xs text-text-muted">{t("تم إرسال رمز تحقق مكوّن من 6 أرقام إلى")}{" "}<span className="tabular-nums font-semibold text-text" dir="ltr">
             {normalizedPhone}
           </span>
         </div>
 
-        <Field label="رمز التحقق (6 أرقام)" htmlFor="otp-code" required>
+        <Field label={t("رمز التحقق (6 أرقام)")} htmlFor="otp-code" required>
           <Input
             id="otp-code"
             inputMode="numeric"
@@ -153,8 +154,8 @@ export function PhoneVerificationStep({
             onClick={() => void handleSendOtp()}
           >
             {cooldown > 0
-              ? `إعادة الإرسال بعد ${cooldown} ثانية`
-              : "إعادة إرسال الرمز"}
+              ? t("إعادة الإرسال بعد {0} ثانية", cooldown)
+              : t("إعادة إرسال الرمز")}
           </Button>
           <Button
             type="button"
@@ -165,20 +166,14 @@ export function PhoneVerificationStep({
               setCode("");
               setError("");
             }}
-          >
-            تغيير الرقم
-          </Button>
+          >{t("تغيير الرقم")}</Button>
         </div>
 
         <div className="flex justify-end gap-2 pt-2">
           {onCancel && (
-            <Button type="button" variant="secondary" onClick={onCancel}>
-              إلغاء
-            </Button>
+            <Button type="button" variant="secondary" onClick={onCancel}>{t("إلغاء")}</Button>
           )}
-          <Button type="submit" variant="primary" loading={loading}>
-            تأكيد الرمز
-          </Button>
+          <Button type="submit" variant="primary" loading={loading}>{t("تأكيد الرمز")}</Button>
         </div>
       </form>
     );
@@ -188,15 +183,13 @@ export function PhoneVerificationStep({
     <form onSubmit={handleSendOtp} className="space-y-4">
       <div className="flex items-start gap-2.5 rounded-[4px] border border-border bg-surface-muted p-3 text-xs text-text-muted">
         <DeviceMobile className="h-4 w-4 shrink-0 text-accent-text mt-0.5" weight="light" />
-        <p>
-          لتأكيد مصداقية التقييمات، يرجى تأكيد رقم موبايلك المصري لمرة واحدة قبل إرسال أول تقييم.
-        </p>
+        <p>{t("لتأكيد مصداقية التقييمات، يرجى تأكيد رقم موبايلك المصري لمرة واحدة قبل إرسال أول تقييم.")}</p>
       </div>
 
       <Field
-        label="رقم الموبايل المصري"
+        label={t("رقم الموبايل المصري")}
         htmlFor="verify-phone-input"
-        helpText="مثال: 01012345678"
+        helpText={t("مثال: 01012345678")}
         required
       >
         <Input
@@ -222,13 +215,9 @@ export function PhoneVerificationStep({
 
       <div className="flex justify-end gap-2 pt-2">
         {onCancel && (
-          <Button type="button" variant="secondary" onClick={onCancel}>
-            إلغاء
-          </Button>
+          <Button type="button" variant="secondary" onClick={onCancel}>{t("إلغاء")}</Button>
         )}
-        <Button type="submit" variant="primary" loading={loading}>
-          إرسال رمز التحقق
-        </Button>
+        <Button type="submit" variant="primary" loading={loading}>{t("إرسال رمز التحقق")}</Button>
       </div>
     </form>
   );
@@ -245,14 +234,14 @@ export function PhoneVerificationDialog({
   initialPhone?: string;
   onVerified: (phone: string) => void;
 }) {
+  const t = useT();
+  const DialogContent = translateDeep(DialogContent_SRC, t);
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>تأكيد رقم الهاتف</DialogTitle>
-          <DialogDescription>
-            أدخلي رقم الموبايل المصري لاستلام رمز التحقق عبر رسالة نصية.
-          </DialogDescription>
+          <DialogTitle>{t("تأكيد رقم الهاتف")}</DialogTitle>
+          <DialogDescription>{t("أدخلي رقم الموبايل المصري لاستلام رمز التحقق عبر رسالة نصية.")}</DialogDescription>
         </DialogHeader>
         <PhoneVerificationStep
           initialPhone={initialPhone}

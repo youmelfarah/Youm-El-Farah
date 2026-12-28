@@ -1,12 +1,15 @@
 "use client";
 
+import { categoryName } from "@/i18n/translate";
+import { translateDeep } from "@/i18n/translate";
+import { useT } from "@/i18n/client";
 import * as React from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { Star } from "lucide-react";
 import { formatMoney } from "@/lib/format-money";
 import { formatArabicDateString } from "@/lib/calendar-dates";
-import { DISTRICT_LABELS } from "@/lib/districts";
+import { DISTRICT_LABELS as DISTRICT_LABELS_SRC } from "@/lib/districts";
 import { ProviderCover } from "@/components/marketplace/provider-cover";
 import type { PublicProviderCardData } from "@/lib/marketplace-query";
 import { FavoriteButton } from "@/components/marketplace/favorite-button";
@@ -29,6 +32,8 @@ export function ProviderCard({
   showFavoriteButton = true,
   coverIndex,
 }: ProviderCardProps) {
+  const t = useT();
+  const DISTRICT_LABELS = translateDeep(DISTRICT_LABELS_SRC, t);
   const [imgError, setImgError] = React.useState(false);
   const districtLabel = DISTRICT_LABELS[provider.district] || provider.district;
 
@@ -79,17 +84,16 @@ export function ProviderCard({
           {provider.name}
         </h3>
         <p className="text-sm text-text-muted sm:mt-0.5 sm:text-base">
-          {provider.primaryCategory && `${provider.primaryCategory.nameAr}، `}
+          {provider.primaryCategory && t("{0}، ", categoryName(t, provider.primaryCategory))}
           {districtLabel}
         </p>
         <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3 text-sm sm:mt-1.5 sm:text-base">
           <p className="text-text">
             {provider.minPrice !== null ? (
-              <>
-                يبدأ من <span className="whitespace-nowrap font-semibold">{formatMoney(provider.minPrice)}</span>
+              <>{t("يبدأ من")}{" "}<span className="whitespace-nowrap font-semibold">{formatMoney(provider.minPrice, undefined, t)}</span>
               </>
             ) : (
-              <span className="text-text-muted">تواصلي لمعرفة السعر</span>
+              <span className="text-text-muted">{t("تواصلي لمعرفة السعر")}</span>
             )}
           </p>
           {provider.reviewCount > 0 ? (
@@ -99,14 +103,12 @@ export function ProviderCard({
               <span className="text-sm text-text-muted">({provider.reviewCount})</span>
             </span>
           ) : (
-            <span className="shrink-0 text-text-muted">جديد</span>
+            <span className="shrink-0 text-text-muted">{t("جديد")}</span>
           )}
         </div>
         {activeDate && (
           <p className="mt-1.5 flex items-center gap-2 font-medium text-success">
-            <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-success" />
-            متاح يوم {formatArabicDateString(activeDate)}
-          </p>
+            <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-success" />{t("متاح يوم {0}", formatArabicDateString(activeDate, t))}</p>
         )}
       </div>
     </Link>

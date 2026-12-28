@@ -1,3 +1,4 @@
+import type { TFunction } from "@/i18n/translate";
 import { normalizeEgyptianPhone } from "./validation";
 import { formatArabicDateString, isValidDateString } from "./calendar-dates";
 
@@ -33,14 +34,15 @@ export function buildWhatsAppUrl({
   whatsapp,
   phone,
   date,
-}: BuildWhatsAppUrlOptions): string | null {
+}: BuildWhatsAppUrlOptions, t?: TFunction): string | null {
   const digits = normalizeWhatsAppDigits(whatsapp) || normalizeWhatsAppDigits(phone);
   if (!digits) return null;
 
-  let message = "أهلاً، شفت ملفكم على موقع يوم الفرح وحابة أسأل عن خدماتكم";
+  const greeting = "أهلاً، شفت ملفكم على موقع يوم الفرح وحابة أسأل عن خدماتكم";
+  let message = t ? t(greeting) : greeting;
   if (date) {
-    const formatted = isValidDateString(date) ? formatArabicDateString(date) : date;
-    message += ` في يوم ${formatted}`;
+    const formatted = isValidDateString(date) ? formatArabicDateString(date, t) : date;
+    message += t ? t(" في يوم {0}", formatted) : ` في يوم ${formatted}`;
   }
 
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;

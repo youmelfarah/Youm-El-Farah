@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/i18n/client";
 import { useState } from "react";
 import { WhatsappLogo, Copy, Check } from "@phosphor-icons/react";
 import {
@@ -23,6 +24,7 @@ export function WhatsAppReminderButton({
   state,
   variant = "sm",
 }: WhatsAppReminderButtonProps) {
+  const t = useT();
   const [copied, setCopied] = useState(false);
 
   if (state !== "EXPIRING" && state !== "EXPIRED") {
@@ -60,20 +62,20 @@ export function WhatsAppReminderButton({
           className={`inline-flex items-center justify-center gap-1.5 rounded-[4px] border border-success/40 bg-success-muted font-medium text-success transition hover:bg-success hover:text-text-inverse focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
             variant === "sm" ? "h-8 px-2.5 text-xs" : "h-10 px-3.5 text-sm"
           }`}
-          title="إرسال تذكير عبر واتساب"
+          title={t("إرسال تذكير عبر واتساب")}
         >
           <WhatsappLogo className="h-4 w-4" weight="regular" />
-          <span>تذكير واتساب</span>
+          <span>{t("تذكير واتساب")}</span>
         </a>
       ) : (
         <span
           className={`inline-flex items-center justify-center gap-1.5 rounded-[4px] border border-border bg-surface-muted font-medium text-text-muted opacity-50 ${
             variant === "sm" ? "h-8 px-2.5 text-xs" : "h-10 px-3.5 text-sm"
           }`}
-          title="لا يوجد رقم هاتف أو واتساب مسجل"
+          title={t("لا يوجد رقم هاتف أو واتساب مسجل")}
         >
           <WhatsappLogo className="h-4 w-4" weight="regular" />
-          <span>لا يوجد رقم</span>
+          <span>{t("لا يوجد رقم")}</span>
         </span>
       )}
 
@@ -83,17 +85,17 @@ export function WhatsAppReminderButton({
         size={variant === "sm" ? "sm" : "md"}
         onClick={handleCopy}
         className={variant === "sm" ? "h-8 px-2.5 text-xs" : "h-10 px-3 text-xs"}
-        title="نسخ نص الرسالة للحافظة"
+        title={t("نسخ نص الرسالة للحافظة")}
       >
         {copied ? (
           <>
             <Check className="h-3.5 w-3.5 text-success" weight="bold" />
-            <span>تم النسخ</span>
+            <span>{t("تم النسخ")}</span>
           </>
         ) : (
           <>
             <Copy className="h-3.5 w-3.5 text-text-muted" weight="light" />
-            <span>نسخ الرسالة</span>
+            <span>{t("نسخ الرسالة")}</span>
           </>
         )}
       </Button>

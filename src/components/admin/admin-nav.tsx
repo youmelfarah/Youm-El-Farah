@@ -1,7 +1,10 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { translateDeep } from "@/i18n/translate";
+import { useT } from "@/i18n/client";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import Link from "@/i18n/link";
+import { useLocalizedPathname as usePathname } from "@/i18n/client";
 import { useState } from "react";
 import {
   List,
@@ -27,7 +30,7 @@ interface NavItem {
   badgeKey?: "pendingReviews";
 }
 
-const NAV_ITEMS: NavItem[] = [
+const NAV_ITEMS_SRC: NavItem[] = [
   { href: "/admin", label: "نظرة عامة", icon: House, exact: true },
   { href: "/admin/providers", label: "مقدمو الخدمة", icon: Users },
   { href: "/admin/subscriptions", label: "الاشتراكات", icon: CreditCard },
@@ -45,6 +48,8 @@ export function AdminNav({
   user: { name?: string | null; email?: string | null };
   pendingReviewsCount?: number;
 }) {
+  const t = useT();
+  const NAV_ITEMS = translateDeep(NAV_ITEMS_SRC, t);
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -64,7 +69,7 @@ export function AdminNav({
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="flex h-11 w-11 items-center justify-center rounded-[4px] border border-border text-text transition hover:bg-surface-muted cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label="القائمة الرئيسية"
+            aria-label={t("القائمة الرئيسية")}
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" weight="bold" />
@@ -74,7 +79,10 @@ export function AdminNav({
           </button>
           <Logo variant="mark-less" size="sm" />
         </div>
-        <div className="text-xs text-text-muted">{user.name}</div>
+        <div className="flex items-center gap-2 text-xs text-text-muted">
+          {t(user.name ?? "")}
+          <LanguageSwitcher />
+        </div>
       </header>
 
       {/* Mobile Menu Drawer */}
@@ -108,8 +116,7 @@ export function AdminNav({
             })}
           </nav>
           <div className="mt-auto border-t border-border pt-4">
-            <div className="mb-2 text-xs text-text-muted">
-              مسجل باسم: <span className="font-semibold text-text">{user.email}</span>
+            <div className="mb-2 text-xs text-text-muted">{t("مسجل باسم:")}{" "}<span className="font-semibold text-text">{user.email}</span>
             </div>
             <LogoutButton className="w-full" />
           </div>
@@ -149,11 +156,12 @@ export function AdminNav({
 
         <div className="mt-auto border-t border-border pt-4">
           <div className="mb-3">
-            <p className="text-xs font-semibold text-text">{user.name}</p>
+            <p className="text-xs font-semibold text-text">{t(user.name ?? "")}</p>
             <p className="text-xs text-text-muted truncate tabular-nums" dir="ltr">
               {user.email}
             </p>
           </div>
+          <LanguageSwitcher className="mb-2 w-full border border-border" />
           <LogoutButton className="w-full" />
         </div>
       </aside>

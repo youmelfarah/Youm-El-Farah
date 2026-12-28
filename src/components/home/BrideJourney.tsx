@@ -1,8 +1,9 @@
 "use client";
 
+import { useT } from "@/i18n/client";
 import * as React from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { Container } from "@/components/ui/container";
 import { resolveCloudinaryDisplayUrl } from "@/lib/cloudinary-url";
 import type { JourneyContent, JourneyImageConfig } from "@/content/journey";
@@ -86,6 +87,7 @@ function WeddingCar() {
 }
 
 export function BrideJourney({ content, counts, weddingDate }: BrideJourneyProps) {
+  const t = useT();
   const listRef = React.useRef<HTMLOListElement | null>(null);
   const circleRefs = React.useRef<(HTMLDivElement | null)[]>([]);
   const drawnRef = React.useRef<SVGPathElement | null>(null);
@@ -296,8 +298,7 @@ export function BrideJourney({ content, counts, weddingDate }: BrideJourneyProps
                     </ul>
                   )}
                   {soon.length > 0 && (
-                    <p className="mx-auto mt-2 max-w-[30em] text-sm md:mx-0 md:mt-4 md:text-base" style={{ color: "var(--journey-muted)" }}>
-                      قريباً: {soon.map((chip) => chip.label).join("، ")}
+                    <p className="mx-auto mt-2 max-w-[30em] text-sm md:mx-0 md:mt-4 md:text-base" style={{ color: "var(--journey-muted)" }}>{t("قريباً:")}{" "}{soon.map((chip) => chip.label).join(t("، "))}
                     </p>
                   )}
                 </div>

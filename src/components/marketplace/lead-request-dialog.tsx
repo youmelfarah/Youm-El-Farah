@@ -1,7 +1,11 @@
 "use client";
 
+import { translateDeep } from "@/i18n/translate";
+import { useT } from "@/i18n/client";
 import * as React from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { useLocalizedRouter as useRouter } from "@/i18n/client";
+import { useLocalizedPathname as usePathname } from "@/i18n/client";
 import { CheckCircle, PaperPlaneTilt } from "@phosphor-icons/react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -10,7 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Field } from "@/components/ui/field";
 import {
   Dialog,
-  DialogContent,
+  DialogContent as DialogContent_SRC,
   DialogDescription,
   DialogFooter,
   DialogHeader,
@@ -18,7 +22,7 @@ import {
 } from "@/components/ui/dialog";
 import { LoginRequiredDialog } from "@/components/auth/login-required-dialog";
 import { LEAD_MAX_MESSAGE_LENGTH } from "@/lib/lead-validation";
-import { submitLeadAction } from "@/app/(public)/providers/[slug]/lead-actions";
+import { submitLeadAction } from "@/app/[lang]/(public)/providers/[slug]/lead-actions";
 
 export interface LeadOfferOption {
   id: string;
@@ -60,6 +64,8 @@ export function LeadRequestModal({
   initialOfferId,
   viewer,
 }: LeadRequestModalProps) {
+  const t = useT();
+  const DialogContent = translateDeep(DialogContent_SRC, t);
   const router = useRouter();
   const [name, setName] = React.useState(viewer.name);
   const [phone, setPhone] = React.useState(viewer.phone ?? "");
@@ -101,18 +107,18 @@ export function LeadRequestModal({
       });
 
       if (!res.ok) {
-        setError(res.error || "تعذر إرسال الطلب");
+        setError(res.error || t("تعذر إرسال الطلب"));
         return;
       }
 
       const msg =
         res.message ||
-        `وصل طلبك لـ ${providerName}. هيتواصلوا معاكِ على الرقم اللي كتبتيه.`;
+        t("وصل طلبك لـ {0}. هيتواصلوا معاكِ على الرقم اللي كتبتيه.", providerName);
       setSuccessMsg(msg);
-      toast.success("تم إرسال طلبك بنجاح");
+      toast.success(t("تم إرسال طلبك بنجاح"));
       router.refresh();
     } catch {
-      setError("حدث خطأ في الاتصال. حاولي مرة أخرى.");
+      setError(t("حدث خطأ في الاتصال. حاولي مرة أخرى."));
     } finally {
       setLoading(false);
     }
@@ -122,10 +128,8 @@ export function LeadRequestModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>اطلبي عرض سعر من {providerName}</DialogTitle>
-          <DialogDescription>
-            املئي بياناتك وهيتواصل معاكِ مقدم الخدمة مباشرة بالتفاصيل والسعر.
-          </DialogDescription>
+          <DialogTitle>{t("اطلبي عرض سعر من {0}", providerName)}</DialogTitle>
+          <DialogDescription>{t("املئي بياناتك وهيتواصل معاكِ مقدم الخدمة مباشرة بالتفاصيل والسعر.")}</DialogDescription>
         </DialogHeader>
 
         {successMsg ? (
@@ -141,9 +145,7 @@ export function LeadRequestModal({
                 type="button"
                 variant="primary"
                 onClick={() => onOpenChange(false)}
-              >
-                تم
-              </Button>
+              >{t("تم")}</Button>
             </DialogFooter>
           </div>
         ) : (
@@ -161,22 +163,22 @@ export function LeadRequestModal({
               />
             </div>
 
-            <Field label="الاسم" htmlFor="lead-name" required>
+            <Field label={t("الاسم")} htmlFor="lead-name" required>
               <Input
                 id="lead-name"
                 required
                 maxLength={100}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="اسمك الكامل"
+                placeholder={t("اسمك الكامل")}
               />
             </Field>
 
             <Field
-              label="رقم الموبايل"
+              label={t("رقم الموبايل")}
               htmlFor="lead-phone"
               required
-              helpText="رقمك بيظهر لمقدم الخدمة ده بس."
+              helpText={t("رقمك بيظهر لمقدم الخدمة ده بس.")}
             >
               <Input
                 id="lead-phone"
@@ -190,7 +192,7 @@ export function LeadRequestModal({
               />
             </Field>
 
-            <Field label="تاريخ الفرح المتوقع (اختياري)" htmlFor="lead-wedding-date">
+            <Field label={t("تاريخ الفرح المتوقع (اختياري)")} htmlFor="lead-wedding-date">
               <Input
                 id="lead-wedding-date"
                 type="date"
@@ -202,14 +204,14 @@ export function LeadRequestModal({
             </Field>
 
             {offers.length > 0 && (
-              <Field label="الباقة المطلوبة (اختياري)" htmlFor="lead-offer">
+              <Field label={t("الباقة المطلوبة (اختياري)")} htmlFor="lead-offer">
                 <select
                   id="lead-offer"
                   value={offerId}
                   onChange={(e) => setOfferId(e.target.value)}
                   className="flex h-11 w-full rounded-[4px] border border-border bg-surface-raised px-3.5 text-sm text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <option value="">استفسار عام (بدون باقة محددة)</option>
+                  <option value="">{t("استفسار عام (بدون باقة محددة)")}</option>
                   {offers.map((offer) => (
                     <option key={offer.id} value={offer.id}>
                       {offer.title}
@@ -220,14 +222,14 @@ export function LeadRequestModal({
             )}
 
             <Field
-              label="رسالتك أو استفسارك (اختياري)"
+              label={t("رسالتك أو استفسارك (اختياري)")}
               htmlFor="lead-message"
-              helpText={`${message.length} / ${LEAD_MAX_MESSAGE_LENGTH} حرف`}
+              helpText={t("{0} / {1} حرف", message.length, LEAD_MAX_MESSAGE_LENGTH)}
             >
               <Textarea
                 id="lead-message"
                 maxLength={LEAD_MAX_MESSAGE_LENGTH}
-                placeholder="مثال: عدد المدعوين التقريبي، أو أي تفاصيل حابة تسألي عنها..."
+                placeholder={t("مثال: عدد المدعوين التقريبي، أو أي تفاصيل حابة تسألي عنها...")}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
               />
@@ -247,9 +249,7 @@ export function LeadRequestModal({
                 type="button"
                 variant="secondary"
                 onClick={() => onOpenChange(false)}
-              >
-                إلغاء
-              </Button>
+              >{t("إلغاء")}</Button>
               <Button
                 type="submit"
                 variant="primary"
@@ -258,7 +258,7 @@ export function LeadRequestModal({
                 className="gap-2"
               >
                 <PaperPlaneTilt className="h-4 w-4" weight="light" />
-                <span>إرسال الطلب</span>
+                <span>{t("إرسال الطلب")}</span>
               </Button>
             </DialogFooter>
           </form>
@@ -292,6 +292,7 @@ export function OfferInquiryButton({
   minWeddingDate: string;
   viewer: LeadDialogViewer;
 }) {
+  const t = useT();
   const [modalOpen, setModalOpen] = React.useState(false);
   const [loginOpen, setLoginOpen] = React.useState(false);
 
@@ -301,7 +302,7 @@ export function OfferInquiryButton({
       return;
     }
     if (viewer.userRole !== "VISITOR" || viewer.userId === providerUserId) {
-      toast.error("طلبات عروض الأسعار متاحة لحسابات الزائرات فقط");
+      toast.error(t("طلبات عروض الأسعار متاحة لحسابات الزائرات فقط"));
       return;
     }
     setModalOpen(true);
@@ -315,9 +316,7 @@ export function OfferInquiryButton({
         size="sm"
         onClick={handleClick}
         className="text-xs text-accent-text hover:text-primary-hover min-h-11"
-      >
-        اسألي عن هذا العرض
-      </Button>
+      >{t("اسألي عن هذا العرض")}</Button>
 
       <LeadRequestModal
         open={modalOpen}
@@ -364,6 +363,7 @@ export function PendingLeadActionHandler({
   minWeddingDate: string;
   viewer: LeadDialogViewer;
 }) {
+  const t = useT();
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -381,7 +381,7 @@ export function PendingLeadActionHandler({
         setSelectedOfferId(offerFromParam);
         setOpen(true);
       } else {
-        toast.info("طلبات عروض الأسعار متاحة لحسابات الزائرات فقط");
+        toast.info(t("طلبات عروض الأسعار متاحة لحسابات الزائرات فقط"));
       }
       const params = new URLSearchParams(searchParams.toString());
       params.delete("pendingAction");

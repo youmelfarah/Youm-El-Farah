@@ -1,3 +1,4 @@
+import type { TFunction } from "@/i18n/translate";
 import { z } from "zod";
 
 export const WEEKDAY_KEYS = [
@@ -107,14 +108,14 @@ export function parseOpeningHours(raw: unknown): OpeningHours | null {
   return parsed.success ? parsed.data : null;
 }
 
-export function formatTime24ToArabic12(time24: string): string {
+export function formatTime24ToArabic12(time24: string, t?: TFunction): string {
   const match = TIME_24H_REGEX.exec(time24);
   if (!match) return time24;
   const hour24 = Number(match[1]);
   const minute = match[2];
   const period = hour24 >= 12 ? "م" : "ص";
   const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
-  return `${hour12}:${minute} ${period}`;
+  return `${hour12}:${minute} ${t ? t(period) : period}`;
 }
 
 export function toOpeningHoursSpecificationJsonLd(
