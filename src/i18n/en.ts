@@ -1200,7 +1200,7 @@ export const en: Record<string, string> = {
   "كل الخدمات": "All services",
   "اختاري نوع الخدمة": "Choose a service",
   "اختاري تاريخ الفرح": "Choose the wedding date",
-  "شوفي المتاح": "See who's available",
+  "شوفي المتاح": "Check availability",
   "هتبدئي بإيه؟": "Where will you start?",
   "وكمان": "And also",
   "بنجهّز أول مقدمي الخدمة، ارجعي قريب.": "We're adding the first vendors. Check back soon.",
@@ -1497,4 +1497,6 @@ export const en: Record<string, string> = {
   "أهلاً، شفت ملفكم على موقع يوم الفرح وحابة أسأل عن خدماتكم": "Hello, I saw your profile on Youm El-Farah and I'd like to ask about your services",
   "في يوم {0}": "on {0}",
   "يوم الفرح##date": "Wedding day",
+  // Seeded admin account name (ADMIN_NAME), shown in the header and admin nav
+  "مدير الموقع": "Site manager",
 };

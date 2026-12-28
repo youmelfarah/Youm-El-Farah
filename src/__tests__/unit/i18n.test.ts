@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
@@ -68,5 +69,16 @@ describe("localized links", () => {
     expect(localizeHref("https://wa.me/1", "ar")).toBe("https://wa.me/1");
     expect(stripLocale("/en/account")).toBe("/account");
     expect(stripLocale("/arabic")).toBe("/arabic");
+  });
+});
+
+describe("text direction", () => {
+  // Two copies mean two React contexts: menus would ignore the provider and stay left-to-right.
+  it("shares one @radix-ui/react-direction with the Radix components", () => {
+    const root = createRequire(path.resolve("package.json"));
+    const ours = root.resolve("@radix-ui/react-direction");
+    for (const name of ["@radix-ui/react-select", "@radix-ui/react-dropdown-menu", "@radix-ui/react-tabs"]) {
+      expect(createRequire(root.resolve(name)).resolve("@radix-ui/react-direction")).toBe(ours);
+    }
   });
 });

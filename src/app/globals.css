@@ -11,12 +11,24 @@
   unicode-range: U+0021-007E, U+00A1-00FF;
 }
 
-/* Two voices, never mixed:
-   font-heading = Aref Ruqaa: the logo, page titles (h1) and section titles (large h2)
-   font-body    = IBM Plex Sans Arabic: everything else, small headings and numbers included */
+/* Two voices per language, never mixed:
+   font-heading = the logo, page titles (h1) and section titles (large h2)
+   font-body    = everything else, small headings and numbers included
+   Arabic: Aref Ruqaa + IBM Plex Sans Arabic. English: Marcellus + Manrope, with the
+   Arabic faces behind them for the logo, names and other Arabic text. */
 @theme inline {
-  --font-heading: "Plex Heading Latin", var(--ff-heading), var(--ff-body), serif;
-  --font-body: var(--ff-body), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--stack-heading);
+  --font-body: var(--stack-body);
+}
+
+body {
+  --stack-heading: "Plex Heading Latin", var(--ff-heading), var(--ff-body), serif;
+  --stack-body: var(--ff-body), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html[lang="en"] body {
+  --stack-heading: var(--ff-latin-heading), var(--ff-heading), var(--ff-body), serif;
+  --stack-body: var(--ff-latin-body), var(--ff-body), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 @theme {
@@ -225,7 +237,7 @@ body {
   line-height: 1.85;
   color: var(--text);
   background-color: var(--surface);
-  font-family: var(--ff-body), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--stack-body);
   letter-spacing: 0;
 }
 
@@ -249,7 +261,7 @@ h6 {
    legible, so a heading that asks for text-base/lg/xl keeps the body face. */
 h1:not(.text-base, .text-lg, .text-xl),
 .bridal h2:not(.text-base, .text-lg, .text-xl) {
-  font-family: "Plex Heading Latin", var(--ff-heading), var(--ff-body), serif;
+  font-family: var(--stack-heading);
   line-height: 1.45;
   text-wrap: balance;
 }
@@ -259,21 +271,21 @@ h1:not([style], .text-base, .text-lg, .text-xl) {
 }
 
 .text-display {
-  font-family: "Plex Heading Latin", var(--ff-heading), var(--ff-body), serif;
+  font-family: var(--stack-heading);
   font-size: clamp(2.75rem, 5vw + 1.5rem, 5.5rem);
   line-height: 1.2;
   letter-spacing: 0;
 }
 
 .text-h1 {
-  font-family: "Plex Heading Latin", var(--ff-heading), var(--ff-body), serif;
+  font-family: var(--stack-heading);
   font-size: clamp(2.25rem, 3vw + 1.5rem, 3.75rem);
   line-height: 1.25;
   letter-spacing: 0;
 }
 
 .text-h2 {
-  font-family: "Plex Heading Latin", var(--ff-heading), var(--ff-body), serif;
+  font-family: var(--stack-heading);
   font-size: clamp(1.75rem, 2vw + 1.25rem, 2.75rem);
   line-height: 1.3;
   letter-spacing: 0;
@@ -303,6 +315,22 @@ h1:not([style], .text-base, .text-lg, .text-xl) {
 .text-caption {
   font-size: var(--text-xs);
   line-height: 1.5;
+}
+
+/* English setting: the line heights above are tuned for Arabic and read loose in Latin.
+   Unlayered, to win over the size utilities on headings. */
+html[lang="en"] body {
+  line-height: 1.65;
+  --hero-leading: 1.12;
+}
+
+html[lang="en"] :is(h1:not(.text-base, .text-lg, .text-xl), .bridal h2:not(.text-base, .text-lg, .text-xl), .text-display, .text-h1, .text-h2) {
+  line-height: 1.18;
+}
+
+/* Marcellus has one weight: asking for bold would smear it with a synthetic one */
+html[lang="en"] :is(h1:not(.text-base, .text-lg, .text-xl), .bridal h2:not(.text-base, .text-lg, .text-xl), .font-heading, .text-display, .text-h1, .text-h2) {
+  font-weight: 400;
 }
 
 /* Motion transition helper tokens */

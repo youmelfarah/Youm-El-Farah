@@ -57,7 +57,7 @@ export function HomeSearchCard({
     >
       <div className="grid grid-cols-[4fr_5fr] gap-3 sm:grid-cols-12 sm:items-end lg:grid-cols-[4fr_5fr] xl:grid-cols-12">
         {/* Category Select */}
-        <div className="flex flex-col gap-1.5 sm:col-span-4 lg:col-span-1 xl:col-span-4">
+        <div className="flex flex-col gap-1.5 sm:col-span-4 lg:col-span-1 xl:col-span-4 ltr:sm:col-span-6 ltr:lg:col-span-1 ltr:xl:col-span-6">
           <label htmlFor="hero-category-select" className="text-sm font-medium text-text">{t("نوع الخدمة")}</label>
           <Select value={category} onValueChange={setCategory}>
             <SelectTrigger
@@ -78,7 +78,7 @@ export function HomeSearchCard({
         </div>
 
         {/* Wedding Date Picker */}
-        <div className="flex flex-col gap-1.5 sm:col-span-5 lg:col-span-1 xl:col-span-5">
+        <div className="flex flex-col gap-1.5 sm:col-span-5 lg:col-span-1 xl:col-span-5 ltr:sm:col-span-6 ltr:lg:col-span-1 ltr:xl:col-span-6">
           <label className="text-sm font-medium text-text">{t("يوم الفرح##date")}</label>
           <WeddingDatePicker
             currentDate={date}
@@ -90,8 +90,8 @@ export function HomeSearchCard({
           />
         </div>
 
-        {/* Action Button */}
-        <div className="col-span-2 sm:col-span-3 lg:col-span-2 xl:col-span-3">
+        {/* Action Button: English wording is too long for a third column, so it takes its own row */}
+        <div className="col-span-2 sm:col-span-3 lg:col-span-2 xl:col-span-3 ltr:sm:col-span-12 ltr:lg:col-span-2 ltr:xl:col-span-12">
           <Button
             type="submit"
             variant="primary"

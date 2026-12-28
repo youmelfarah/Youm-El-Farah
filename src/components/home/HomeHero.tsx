@@ -54,12 +54,12 @@ export function HomeHero({ categories, weddingDate, daysLeft }: HomeHeroProps) {
         <div className="lg:w-[46%] lg:max-w-[38.75rem]">
           <h1
             className="font-bold text-text"
-            style={{ fontSize: "clamp(2rem, max(min(9vw, 2.5rem), 4.2vw), 5.5rem)", lineHeight: 1.4 }}
+            style={{ fontSize: "clamp(2rem, max(min(9vw, 2.5rem), 4.2vw), 5.5rem)", lineHeight: "var(--hero-leading, 1.4)" }}
           >
             {hero.titleLines[0]}{" "}
             <span className="text-primary lg:block">{hero.titleLines[1]}</span>
           </h1>
-          <p className="mt-1 max-w-[27em] text-lg text-text lg:mt-4 lg:text-xl lg:leading-loose">
+          <p className="mt-1 max-w-[27em] text-lg text-text lg:mt-4 lg:text-xl lg:leading-loose ltr:lg:leading-relaxed">
             {hero.paragraph}
           </p>
 

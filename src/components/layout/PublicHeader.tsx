@@ -160,7 +160,7 @@ export function PublicHeader({
                   >
                     <User className="h-4 w-4" weight="light" />
                     <span className="max-w-[110px] truncate">
-                      {user.name || user.email || t("حسابي")}
+                      {t(user.name || user.email || "حسابي")}
                     </span>
                     <CaretDown className="h-3 w-3 opacity-60" />
                   </Button>
@@ -169,7 +169,7 @@ export function PublicHeader({
                   <DropdownMenuLabel className="font-normal border-b border-border pb-2 mb-1">
                     <div className="flex flex-col space-y-1">
                       <p className="text-sm font-semibold text-text leading-none">
-                        {user.name || t("مستخدم مسجل")}
+                        {t(user.name || "مستخدم مسجل")}
                       </p>
                       {user.email && (
                         <p className="text-xs text-text-muted leading-none mt-1 truncate">
@@ -315,7 +315,7 @@ export function PublicHeader({
                 ) : user ? (
                   <div className="flex flex-col gap-2 pt-2 border-t border-border/60">
                     <div className="px-1 py-1 text-xs">
-                      <p className="font-semibold text-text">{user.name || t("مستخدم مسجل")}</p>
+                      <p className="font-semibold text-text">{t(user.name || "مستخدم مسجل")}</p>
                       {user.email && (
                         <p className="text-xs text-text-muted truncate">{user.email}</p>
                       )}

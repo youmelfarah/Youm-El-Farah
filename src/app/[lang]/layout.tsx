@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Aref_Ruqaa, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Aref_Ruqaa, IBM_Plex_Sans_Arabic, Manrope, Marcellus } from "next/font/google";
 import { Toaster } from "@/components/ui/toast";
 import { getBaseAppUrl } from "@/lib/seo";
 import { notFound } from "next/navigation";
@@ -25,6 +25,26 @@ const plexArabic = IBM_Plex_Sans_Arabic({
   preload: true,
   variable: "--ff-body",
 });
+
+/** English voices (see latinFamily below) */
+const marcellus = Marcellus({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  display: "swap",
+});
+
+/** The face alone: next/font's Arial/Times fallback would claim Arabic letters before the Arabic faces. */
+const latinFamily = (font: { style: { fontFamily: string } }) => font.style.fontFamily.split(",")[0];
+
+const latinVars = {
+  "--ff-latin-heading": latinFamily(marcellus),
+  "--ff-latin-body": latinFamily(manrope),
+} as React.CSSProperties;
 
 export const viewport: Viewport = {
   themeColor: "#FFFBFA",
@@ -66,6 +86,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     <html lang={locale} dir={dirFor(locale)} data-theme="light" suppressHydrationWarning>
       <body
         className={`${arefRuqaa.variable} ${plexArabic.variable} min-h-screen bg-surface font-body text-text antialiased`}
+        style={latinVars}
         suppressHydrationWarning
       >
         <LocaleProvider locale={locale}>

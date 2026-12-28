@@ -80,7 +80,7 @@ export function AdminNav({
           <Logo variant="mark-less" size="sm" />
         </div>
         <div className="flex items-center gap-2 text-xs text-text-muted">
-          {user.name}
+          {t(user.name ?? "")}
           <LanguageSwitcher />
         </div>
       </header>
@@ -156,7 +156,7 @@ export function AdminNav({
 
         <div className="mt-auto border-t border-border pt-4">
           <div className="mb-3">
-            <p className="text-xs font-semibold text-text">{user.name}</p>
+            <p className="text-xs font-semibold text-text">{t(user.name ?? "")}</p>
             <p className="text-xs text-text-muted truncate tabular-nums" dir="ltr">
               {user.email}
             </p>
