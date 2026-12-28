@@ -15,3 +15,17 @@ All images are free to use under the **Unsplash License** (commercial and non-co
 | `journey/06-wedding-car-alt.webp` | Alternative / Extra: سيارة عرس بيضاء | A white car with a flower arrangement on the hood | [Mike Cho](https://unsplash.com/@mike_cho) | [Unsplash Photo](https://unsplash.com/photos/a-white-car-with-a-flower-arrangement-on-the-hood-VUggvNYNUFg) | [Unsplash License](Unsplash License (Free commercial & non-commercial use)) |
 
 *Generated on 2026-11-17T02:21:54.118Z*
+
+## Home page photos (`public/images/home/`)
+
+Downloaded 2026-12-28 at reduced size. All are marked "Free to use under the Unsplash License".
+
+| File | Used in | Photographer | Source |
+|:-----|:--------|:-------------|:-------|
+| `hero-couple.webp` | Hero | [Eugenia Pan'kiv](https://unsplash.com/@eugenivy_now) | [1Bs2sZ9fD2Q](https://unsplash.com/photos/man-in-gray-suit-and-woman-in-white-wedding-dress-1Bs2sZ9fD2Q) |
+| `dancing-couple.webp` | How it works | [Marius Muresan](https://unsplash.com/@muresan113) | [DOyBAKWmOa0](https://unsplash.com/photos/newlyweds-dancing-in-a-european-city-square-DOyBAKWmOa0) |
+| `florist-hands.webp` | For providers | [Artsy Vibes](https://unsplash.com/@artsyvibes) | [5yYuBoXpBUI](https://unsplash.com/photos/woman-arranging-assorted-color-flowers-5yYuBoXpBUI) |
+| `session-golden-hour.webp` | Services: photo locations | [Pedro Pulido](https://unsplash.com/@pedropulidophotography) | [AOyHojSKQmQ](https://unsplash.com/photos/newlyweds-embracing-in-a-sunlit-grassy-field-AOyHojSKQmQ) |
+| `makeup.webp` | Services: makeup | [Alexander Mass](https://unsplash.com/@alexandermassph) | [tKUG1Ckuryw](https://unsplash.com/photos/a-makeup-artist-applies-blush-to-a-womans-face-tKUG1Ckuryw) |
+| `venue-flower-arch.webp` | Services: venues | [Zaraq Iqbal](https://unsplash.com/@zaraqiqbal) | [taCoSDNQbX8](https://unsplash.com/photos/elegant-venue-decorated-with-flowers-for-an-event-taCoSDNQbX8) |
+| `kosha-white.webp` | Services: decorations | [Muhammad Qayyum Abdul Rahman](https://unsplash.com/@qayyum_03) | [7lKnIJO6C7U](https://unsplash.com/photos/a-white-bench-with-flowers-and-candles-on-it-7lKnIJO6C7U) |

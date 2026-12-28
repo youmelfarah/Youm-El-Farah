@@ -100,7 +100,7 @@ export function WeddingDateCalendar({
           onClick={handlePrevMonth}
           disabled={!canGoPrev}
           aria-label="الشهر السابق"
-          className="h-11 w-11 min-h-[44px] min-w-[44px]"
+          className="h-11 w-11 min-h-11 min-w-11"
         >
           <CaretRight className="h-4 w-4" weight="bold" />
         </Button>
@@ -117,7 +117,7 @@ export function WeddingDateCalendar({
           onClick={handleNextMonth}
           disabled={!canGoNext}
           aria-label="الشهر التالي"
-          className="h-11 w-11 min-h-[44px] min-w-[44px]"
+          className="h-11 w-11 min-h-11 min-w-11"
         >
           <CaretLeft className="h-4 w-4" weight="bold" />
         </Button>
@@ -138,7 +138,7 @@ export function WeddingDateCalendar({
       {/* Day cells grid */}
       <div className="grid grid-cols-7 gap-1 pt-1" role="grid" aria-label="تقويم تحديد يوم الفرح">
         {Array.from({ length: leadingOffset }).map((_, i) => (
-          <div key={`empty-${i}`} className="min-h-[44px] min-w-[44px]" aria-hidden="true" />
+          <div key={`empty-${i}`} className="min-h-11 min-w-11" aria-hidden="true" />
         ))}
 
         {cells.map((cell) => (
@@ -150,7 +150,7 @@ export function WeddingDateCalendar({
             aria-label={`${cell.day} ${ARABIC_MONTHS[currentMonth - 1]} ${currentYear}`}
             aria-selected={cell.isSelected}
             className={cn(
-              "min-h-[44px] min-w-[44px] flex flex-col items-center justify-center rounded-[4px] font-latin text-sm transition-colors relative",
+              "min-h-11 min-w-11 flex flex-col items-center justify-center rounded-[4px] font-latin text-sm transition-colors relative",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               cell.disabled
                 ? "text-text-muted/40 opacity-40 cursor-not-allowed"

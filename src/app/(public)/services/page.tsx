@@ -1,13 +1,6 @@
 import type { Metadata } from "next";
-import { prisma } from "@/lib/prisma";
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { CategoryChips } from "@/components/marketplace/category-chips";
-import { MarketplaceFilters } from "@/components/marketplace/marketplace-filters";
-import { ProviderCard } from "@/components/marketplace/provider-card";
-import { ListingEmptyState } from "@/components/marketplace/listing-empty-state";
-import { MarketplacePagination } from "@/components/marketplace/marketplace-pagination";
+import { ListingView } from "@/components/marketplace/listing-view";
+import { servicesContent } from "@/content/services";
 import { getWeddingDateFromCookie } from "@/lib/wedding-date";
 import {
   listingParamsSchema,
@@ -50,9 +43,9 @@ export async function generateMetadata({
   );
 
   return {
-    title: "خدمات وتجهيزات الأفراح في بني سويف",
+    title: servicesContent.title,
     description:
-      "دليلكِ الشامل لاختيار أرقى خدمات وتجهيزات الزفاف في محافظة بني سويف: قاعات، مصورين، كوافير وميك أب، فساتين وأتيليهات.",
+      "قاعات ومصورين وميك أب وفساتين في بني سويف. قارني الشغل والأسعار، وشوفي مين فاضي في يوم فرحك.",
     alternates: {
       canonical: canonicalUrl,
     },
@@ -84,22 +77,9 @@ export default async function ServicesPage({ searchParams }: ServicesPageProps) 
 
   const cookieDate = await getWeddingDateFromCookie();
 
-  // Fetch active categories for chips
-  const categories = await prisma.category.findMany({
-    where: { isActive: true },
-    select: { id: true, slug: true, nameAr: true },
-    orderBy: { sortOrder: "asc" },
-  });
-
   // Query providers
-  const {
-    providers,
-    totalCount,
-    totalPages,
-    currentPage,
-    isDateExclusion,
-    activeDate,
-  } = await queryMarketplaceProviders(params, undefined, cookieDate);
+  const result = await queryMarketplaceProviders(params, undefined, cookieDate);
+  const { providers, totalCount, currentPage } = result;
 
   const baseUrl = getBaseAppUrl();
 
@@ -126,7 +106,7 @@ export default async function ServicesPage({ searchParams }: ServicesPageProps) 
       },
       {
         "@type": "ItemList",
-        name: "خدمات وتجهيزات الأفراح في بني سويف",
+        name: servicesContent.title,
         numberOfItems: totalCount,
         itemListElement: providers.map((p, index) => ({
           "@type": "ListItem",
@@ -158,60 +138,15 @@ export default async function ServicesPage({ searchParams }: ServicesPageProps) 
         dangerouslySetInnerHTML={{ __html: safeJsonLdString(jsonLd) }}
       />
 
-      <Section spacing="none" className="border-b border-border bg-surface-raised py-8 sm:py-10">
-        <Container>
-          <SectionHeading
-            as="h1"
-            title="خدمات وتجهيزات الأفراح في بني سويف"
-            description="تصفحي وقارني بين نخبة مزودي خدمات الزفاف في جميع مراكز بني سويف، مع أسعار معلنة وتأكيد فوري لتوافر المواعيد."
-          />
-
-          <div className="mt-6">
-            <CategoryChips
-              categories={categories}
-              searchParams={rawParams as Record<string, string | number | undefined>}
-            />
-          </div>
-        </Container>
-      </Section>
-
-      <Section spacing="none" className="pt-6 sm:pt-8 pb-16 sm:pb-24 bg-surface">
-        <Container>
-          <MarketplaceFilters
-            initialParams={params}
-            totalCount={totalCount}
-            cookieDate={cookieDate}
-          >
-            {providers.length > 0 ? (
-              <>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {providers.map((p, idx) => (
-                    <ProviderCard
-                      key={p.id}
-                      provider={p}
-                      activeDate={activeDate}
-                      priority={idx < 2}
-                    />
-                  ))}
-                </div>
-
-                <MarketplacePagination
-                  currentPage={currentPage}
-                  totalPages={totalPages}
-                  pathname="/services"
-                  searchParams={rawParams as Record<string, string | number | undefined>}
-                />
-              </>
-            ) : (
-              <ListingEmptyState
-                isDateExclusion={isDateExclusion}
-                activeDate={activeDate}
-                resetUrl="/services"
-              />
-            )}
-          </MarketplaceFilters>
-        </Container>
-      </Section>
+      <ListingView
+        title={servicesContent.title}
+        intro={servicesContent.intro}
+        pathname="/services"
+        params={params}
+        rawParams={rawParams}
+        cookieDate={cookieDate}
+        result={result}
+      />
     </>
   );
 }

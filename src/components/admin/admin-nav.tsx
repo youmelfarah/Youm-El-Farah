@@ -90,7 +90,7 @@ export function AdminNav({
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={cn(
-                    "flex min-h-[44px] items-center gap-3 rounded-[4px] px-3.5 py-2.5 text-sm font-medium transition-colors",
+                    "flex min-h-11 items-center gap-3 rounded-[4px] px-3.5 py-2.5 text-sm font-medium transition-colors",
                     active
                       ? "bg-text text-text-inverse"
                       : "text-text hover:bg-surface-muted"
@@ -134,7 +134,7 @@ export function AdminNav({
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex min-h-[44px] items-center gap-3 rounded-[4px] px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  "flex min-h-11 items-center gap-3 rounded-[4px] px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   active
                     ? "bg-text text-text-inverse"
                     : "text-text hover:bg-surface-muted"

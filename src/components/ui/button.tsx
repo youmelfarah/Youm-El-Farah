@@ -29,11 +29,11 @@ export const buttonVariants = cva(
           "bg-success text-text-inverse hover:opacity-90 active:opacity-95",
       },
       size: {
-        sm: "h-9 min-h-[36px] px-3 text-xs",
-        md: "h-11 min-h-[44px] px-4 text-sm",
-        lg: "h-13 min-h-[52px] px-6 text-base",
-        icon: "h-11 w-11 min-h-[44px] min-w-[44px] p-0",
-        "icon-sm": "h-9 w-9 min-h-[36px] min-w-[36px] p-0",
+        sm: "h-9 min-h-9 px-3 text-xs",
+        md: "h-11 min-h-11 px-4 text-sm",
+        lg: "h-13 min-h-13 px-6 text-base",
+        icon: "h-11 w-11 min-h-11 min-w-11 p-0",
+        "icon-sm": "h-9 w-9 min-h-9 min-w-9 p-0",
       },
     },
     defaultVariants: {

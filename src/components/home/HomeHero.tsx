@@ -4,6 +4,7 @@ import {
   type HomeSearchCategory,
 } from "@/components/marketplace/home-search-card";
 import { BridalVeil } from "@/components/home/BridalVeil";
+import { ScallopEdge } from "@/components/ui/scallop-edge";
 import { homeContent } from "@/content/home";
 
 export interface HomeHeroProps {
@@ -26,42 +27,48 @@ export function HomeHero({ categories, weddingDate, daysLeft }: HomeHeroProps) {
   return (
     <section
       data-theme="light"
-      className="relative bg-[#FDE4DA] -mt-16 w-full overflow-hidden lg:min-h-[max(100svh,680px)] lg:grid lg:grid-cols-[1fr_42vw]"
+      className="relative -mt-16 w-full overflow-hidden bg-surface lg:flex lg:min-h-[max(100svh,40rem)] lg:items-center"
     >
-      {/* Photo: top band on phones, full-height left side on desktop, clear of the header */}
-      <div className="relative mt-16 h-[38svh] min-h-[260px] w-full lg:order-2 lg:h-auto">
+      {/* Photo: tall band on phones, everything under the header on desktop */}
+      <div className="relative mt-16 h-[48svh] min-h-[320px] lg:absolute lg:-left-[9%] lg:bottom-0 lg:right-0 lg:top-16 lg:mt-0 lg:h-auto">
         <Image
-          src="/demo-images/journey/03-photo-session.webp"
+          src="/images/home/hero-couple.webp"
           alt={hero.imageAlt}
           fill
           priority
-          sizes="(max-width: 1023px) 100vw, 42vw"
-          className="object-cover object-[55%_2%]"
+          sizes="(max-width: 1023px) 160vw, 100vw"
+          className="object-cover object-[29%_0%] lg:object-[0%_0%]"
         />
+        <div aria-hidden="true" className="hero-wash absolute inset-0" />
+        <ScallopEdge className="absolute inset-x-0 -bottom-px z-20 text-surface lg:hidden" />
       </div>
 
-      <div className="relative flex flex-col justify-center px-5 pb-10 pt-5 sm:px-8 lg:order-1 lg:ps-[max(2.5rem,calc((100vw-1280px)/2+2.5rem))] lg:pe-14 lg:pb-16 lg:pt-28">
-        <h1
-          className="font-bold text-text"
-          style={{ fontSize: "clamp(2.375rem, 4.7vw, 4.75rem)" }}
-        >
-          {hero.titleLines[0]}{" "}
-          <span className="lg:block">{hero.titleLines[1]}</span>
-        </h1>
-        <p className="mt-3 max-w-[34em] text-base text-text-muted lg:mt-5 lg:text-lg">
-          {hero.paragraph}
-        </p>
+      <div className="relative z-20 mx-auto w-full max-w-[85rem] px-5 pb-12 pt-4 sm:px-8 lg:px-10 lg:pb-10 lg:pt-24">
+        <div className="lg:w-[46%] lg:max-w-[38.75rem]">
+          <h1
+            className="font-bold text-text"
+            style={{ fontSize: "clamp(2.5rem, 4.2vw, 5.5rem)", lineHeight: 1.4 }}
+          >
+            {hero.titleLines[0]}{" "}
+            <span className="text-primary lg:block">{hero.titleLines[1]}</span>
+          </h1>
+          <p className="mt-2 max-w-[27em] text-lg text-text lg:mt-4 lg:text-xl lg:leading-loose">
+            {hero.paragraph}
+          </p>
 
-        <div className="relative z-20 mt-6 max-w-2xl lg:mt-10">
-          <HomeSearchCard categories={categories} initialWeddingDate={weddingDate} />
+          <div className="mt-6 lg:mt-9">
+            <HomeSearchCard categories={categories} initialWeddingDate={weddingDate} />
+          </div>
+
+          {daysLeft !== null && (
+            <p className="mt-4 font-invite text-2xl text-accent-text lg:text-3xl">
+              {countdownText(daysLeft)}
+            </p>
+          )}
         </div>
-
-        {daysLeft !== null && (
-          <p className="mt-5 font-invite text-2xl text-accent-text">{countdownText(daysLeft)}</p>
-        )}
       </div>
 
-      <BridalVeil className="absolute inset-x-0 bottom-0 top-16 z-10 h-[calc(100%-4rem)] w-full lg:top-0 lg:h-full" />
+      <BridalVeil className="absolute inset-x-0 top-16 z-10 h-[max(48svh,320px)] w-full lg:h-[calc(100%-4rem)]" />
     </section>
   );
 }

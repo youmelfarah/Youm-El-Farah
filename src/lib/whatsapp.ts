@@ -45,3 +45,9 @@ export function buildWhatsAppUrl({
 
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
+
+/** "201275729927" → "0127 572 9927", the way it is written locally */
+export function formatLocalPhone(digits: string): string {
+  const local = digits.replace(/^20/, "0");
+  return local.replace(/^(\d{4})(\d{3})(\d{4})$/, "$1 $2 $3");
+}

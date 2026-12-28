@@ -115,7 +115,7 @@ export default async function DashboardLeadsPage(props: {
         <Link
           href="/dashboard/leads"
           className={cn(
-            "inline-flex min-h-[40px] items-center gap-2 rounded-[4px] border px-3.5 py-2 text-xs font-medium transition-colors",
+            "inline-flex min-h-10 items-center gap-2 rounded-[4px] border px-3.5 py-2 text-xs font-medium transition-colors",
             !statusFilter
               ? "border-text bg-text text-text-inverse"
               : "border-border bg-surface-raised text-text hover:bg-surface-muted"
@@ -134,7 +134,7 @@ export default async function DashboardLeadsPage(props: {
               key={st}
               href={`/dashboard/leads?status=${st}`}
               className={cn(
-                "inline-flex min-h-[40px] items-center gap-2 rounded-[4px] border px-3.5 py-2 text-xs font-medium transition-colors",
+                "inline-flex min-h-10 items-center gap-2 rounded-[4px] border px-3.5 py-2 text-xs font-medium transition-colors",
                 active
                   ? "border-text bg-text text-text-inverse"
                   : "border-border bg-surface-raised text-text hover:bg-surface-muted"

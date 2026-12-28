@@ -58,7 +58,7 @@ export const PaginationLink = ({
       variant: isActive ? "primary" : "secondary",
       size: "sm",
     }),
-    "min-h-[44px] min-w-[44px] rounded-[4px] px-3 font-medium",
+    "min-h-11 min-w-11 rounded-[4px] px-3 font-medium",
     isActive && "pointer-events-none",
     className
   );
@@ -180,12 +180,12 @@ export function DataPagination({
         {currentPage > 1 ? (
           <Link
             href={createPageURL(currentPage - 1)}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-[4px] border border-border bg-surface-raised px-3.5 py-1.5 font-medium text-text transition hover:bg-surface-muted"
+            className="inline-flex min-h-11 items-center justify-center rounded-[4px] border border-border bg-surface-raised px-3.5 py-1.5 font-medium text-text transition hover:bg-surface-muted"
           >
             السابق
           </Link>
         ) : (
-          <span className="inline-flex min-h-[44px] cursor-not-allowed items-center justify-center rounded-[4px] border border-border bg-surface-muted px-3.5 py-1.5 opacity-50">
+          <span className="inline-flex min-h-11 cursor-not-allowed items-center justify-center rounded-[4px] border border-border bg-surface-muted px-3.5 py-1.5 opacity-50">
             السابق
           </span>
         )}
@@ -197,12 +197,12 @@ export function DataPagination({
         {currentPage < totalPages ? (
           <Link
             href={createPageURL(currentPage + 1)}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-[4px] border border-border bg-surface-raised px-3.5 py-1.5 font-medium text-text transition hover:bg-surface-muted"
+            className="inline-flex min-h-11 items-center justify-center rounded-[4px] border border-border bg-surface-raised px-3.5 py-1.5 font-medium text-text transition hover:bg-surface-muted"
           >
             التالي
           </Link>
         ) : (
-          <span className="inline-flex min-h-[44px] cursor-not-allowed items-center justify-center rounded-[4px] border border-border bg-surface-muted px-3.5 py-1.5 opacity-50">
+          <span className="inline-flex min-h-11 cursor-not-allowed items-center justify-center rounded-[4px] border border-border bg-surface-muted px-3.5 py-1.5 opacity-50">
             التالي
           </span>
         )}

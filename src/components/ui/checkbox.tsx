@@ -9,7 +9,7 @@ export const Checkbox = React.forwardRef<
   React.ElementRef<typeof CheckboxPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>
 >(({ className, ...props }, ref) => (
-  <span className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center">
+  <span className="inline-flex min-h-11 min-w-11 items-center justify-center">
     <CheckboxPrimitive.Root
       ref={ref}
       className={cn(

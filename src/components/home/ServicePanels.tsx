@@ -1,24 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FEATURED_CATEGORIES } from "@/content/home";
+import { providerCountText } from "@/lib/provider-count";
 
 export interface ServicePanelsProps {
   counts: Record<string, number>;
   weddingDate: string | null;
 }
 
-function providerCountText(count: number): string {
-  if (count === 0) return "قريباً";
-  if (count === 1) return "مقدم خدمة واحد";
-  if (count === 2) return "اتنين مقدمين خدمة";
-  return `${count} ${count <= 10 ? "مقدمين خدمة" : "مقدم خدمة"}`;
-}
-
 export function ServicePanels({ counts, weddingDate }: ServicePanelsProps) {
   const query = weddingDate ? `?date=${encodeURIComponent(weddingDate)}` : "";
 
   return (
-    <div className="service-panels flex flex-col gap-1.5 lg:h-[min(72vh,620px)] lg:flex-row lg:gap-2">
+    <div className="service-panels flex flex-col gap-1.5 lg:h-[min(68vh,38.75rem)] lg:flex-row lg:gap-2">
       {FEATURED_CATEGORIES.map((category) => (
         <Link
           key={category.slug}
@@ -36,7 +30,7 @@ export function ServicePanels({ counts, weddingDate }: ServicePanelsProps) {
           {/* Dark scrim for legibility */}
           <span
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-l from-[#1B3A34]/80 to-[#1B3A34]/5 lg:bg-gradient-to-t lg:from-[#1B3A34]/85 lg:via-[#1B3A34]/25 lg:to-transparent"
+            className="absolute inset-0 bg-gradient-to-l from-[#33211C]/80 to-[#33211C]/5 lg:bg-gradient-to-t lg:from-[#33211C]/85 lg:via-[#33211C]/20 lg:to-transparent"
           />
           <span className="absolute inset-0 flex flex-col justify-center p-5 lg:justify-end lg:p-6">
             <span className="font-invite text-3xl font-bold leading-normal lg:text-[2rem]">

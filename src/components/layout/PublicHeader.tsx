@@ -110,7 +110,7 @@ export function PublicHeader({
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "min-h-[44px] inline-flex items-center transition-colors relative py-1",
+                  "min-h-11 inline-flex items-center transition-colors relative py-1",
                   active
                     ? "text-primary font-semibold border-b-2 border-primary"
                     : "text-text-muted hover:text-text"
@@ -130,7 +130,7 @@ export function PublicHeader({
             asChild
             variant="secondary"
             size="sm"
-            className="hidden sm:inline-flex text-sm min-h-[44px]"
+            className="hidden sm:inline-flex text-sm min-h-11"
           >
             <Link href="/join">{navigationContent.header.actions.join}</Link>
           </Button>
@@ -145,7 +145,7 @@ export function PublicHeader({
                   <Button
                     variant="secondary"
                     size="sm"
-                    className="min-h-[44px] gap-2 text-xs"
+                    className="min-h-11 gap-2 text-xs"
                     aria-label="قائمة الحساب"
                   >
                     <User className="h-4 w-4" weight="light" />
@@ -172,7 +172,7 @@ export function PublicHeader({
                     <DropdownMenuItem asChild>
                       <Link
                         href="/admin"
-                        className="flex items-center gap-2 cursor-pointer w-full min-h-[36px]"
+                        className="flex items-center gap-2 cursor-pointer w-full min-h-9"
                       >
                         <ShieldCheck className="h-4 w-4 text-accent-text" weight="light" />
                         <span>{navigationContent.header.actions.adminDashboard}</span>
@@ -183,7 +183,7 @@ export function PublicHeader({
                     <DropdownMenuItem asChild>
                       <Link
                         href="/dashboard"
-                        className="flex items-center gap-2 cursor-pointer w-full min-h-[36px]"
+                        className="flex items-center gap-2 cursor-pointer w-full min-h-9"
                       >
                         <Storefront className="h-4 w-4 text-accent-text" weight="light" />
                         <span>{navigationContent.header.actions.providerDashboard}</span>
@@ -198,7 +198,7 @@ export function PublicHeader({
                       <DropdownMenuItem asChild>
                         <Link
                           href="/account"
-                          className="flex items-center gap-2 cursor-pointer w-full min-h-[36px]"
+                          className="flex items-center gap-2 cursor-pointer w-full min-h-9"
                         >
                           <User className="h-4 w-4 text-accent-text" weight="light" />
                           <span>{navigationContent.header.actions.myAccount}</span>
@@ -207,7 +207,7 @@ export function PublicHeader({
                       <DropdownMenuItem asChild>
                         <Link
                           href="/account/favorites"
-                          className="flex items-center gap-2 cursor-pointer w-full min-h-[36px]"
+                          className="flex items-center gap-2 cursor-pointer w-full min-h-9"
                         >
                           <Heart className="h-4 w-4 text-accent-text" weight="light" />
                           <span>{navigationContent.header.actions.favorites}</span>
@@ -216,7 +216,7 @@ export function PublicHeader({
                       <DropdownMenuItem asChild>
                         <Link
                           href="/account/reviews"
-                          className="flex items-center gap-2 cursor-pointer w-full min-h-[36px]"
+                          className="flex items-center gap-2 cursor-pointer w-full min-h-9"
                         >
                           <Star className="h-4 w-4 text-accent-text" weight="light" />
                           <span>{navigationContent.header.actions.myReviews}</span>
@@ -228,7 +228,7 @@ export function PublicHeader({
                   <DropdownMenuItem
                     danger
                     onClick={handleLogout}
-                    className="flex items-center gap-2 cursor-pointer min-h-[36px]"
+                    className="flex items-center gap-2 cursor-pointer min-h-9"
                   >
                     <SignOut className="h-4 w-4" weight="light" />
                     <span>{navigationContent.header.actions.logout}</span>
@@ -240,7 +240,7 @@ export function PublicHeader({
                 asChild
                 variant="ghost"
                 size="sm"
-                className="text-sm min-h-[44px]"
+                className="text-sm min-h-11"
               >
                 <Link href="/login">{navigationContent.header.actions.login}</Link>
               </Button>
@@ -253,7 +253,7 @@ export function PublicHeader({
               <Button
                 variant="ghost"
                 size="icon"
-                className="md:hidden h-11 w-11 min-h-[44px] min-w-[44px]"
+                className="md:hidden h-11 w-11 min-h-11 min-w-11"
                 aria-label="فتح القائمة الرئيسية"
               >
                 <List className="h-5 w-5" weight="light" />
@@ -279,7 +279,7 @@ export function PublicHeader({
                       href={link.href}
                       onClick={() => setIsOpen(false)}
                       className={cn(
-                        "flex min-h-[44px] items-center border-b border-border/50 text-sm transition-colors",
+                        "flex min-h-11 items-center border-b border-border/50 text-sm transition-colors",
                         active
                           ? "text-primary font-semibold ps-2 border-primary/60"
                           : "text-text hover:text-primary"
@@ -294,7 +294,7 @@ export function PublicHeader({
 
               {/* Account & Join Actions on Mobile */}
               <div className="flex flex-col gap-3 mt-auto pt-6 border-t border-border">
-                <Button asChild variant="primary" className="w-full min-h-[44px]">
+                <Button asChild variant="primary" className="w-full min-h-11">
                   <Link href="/join" onClick={() => setIsOpen(false)}>
                     {navigationContent.header.actions.join}
                   </Link>
@@ -311,14 +311,14 @@ export function PublicHeader({
                       )}
                     </div>
                     {user.role === "ADMIN" && (
-                      <Button asChild variant="secondary" className="w-full min-h-[44px]">
+                      <Button asChild variant="secondary" className="w-full min-h-11">
                         <Link href="/admin" onClick={() => setIsOpen(false)}>
                           {navigationContent.header.actions.adminDashboard}
                         </Link>
                       </Button>
                     )}
                     {user.role === "PROVIDER" && (
-                      <Button asChild variant="secondary" className="w-full min-h-[44px]">
+                      <Button asChild variant="secondary" className="w-full min-h-11">
                         <Link href="/dashboard" onClick={() => setIsOpen(false)}>
                           {navigationContent.header.actions.providerDashboard}
                         </Link>
@@ -326,17 +326,17 @@ export function PublicHeader({
                     )}
                     {user.role === "VISITOR" && (
                       <>
-                        <Button asChild variant="secondary" className="w-full min-h-[44px]">
+                        <Button asChild variant="secondary" className="w-full min-h-11">
                           <Link href="/account" onClick={() => setIsOpen(false)}>
                             {navigationContent.header.actions.myAccount}
                           </Link>
                         </Button>
-                        <Button asChild variant="secondary" className="w-full min-h-[44px]">
+                        <Button asChild variant="secondary" className="w-full min-h-11">
                           <Link href="/account/favorites" onClick={() => setIsOpen(false)}>
                             {navigationContent.header.actions.favorites}
                           </Link>
                         </Button>
-                        <Button asChild variant="secondary" className="w-full min-h-[44px]">
+                        <Button asChild variant="secondary" className="w-full min-h-11">
                           <Link href="/account/reviews" onClick={() => setIsOpen(false)}>
                             {navigationContent.header.actions.myReviews}
                           </Link>
@@ -350,13 +350,13 @@ export function PublicHeader({
                         setIsOpen(false);
                         handleLogout();
                       }}
-                      className="w-full min-h-[44px] text-danger hover:text-danger hover:bg-danger-muted"
+                      className="w-full min-h-11 text-danger hover:text-danger hover:bg-danger-muted"
                     >
                       {navigationContent.header.actions.logout}
                     </Button>
                   </div>
                 ) : (
-                  <Button asChild variant="secondary" className="w-full min-h-[44px]">
+                  <Button asChild variant="secondary" className="w-full min-h-11">
                     <Link href="/login" onClick={() => setIsOpen(false)}>
                       {navigationContent.header.actions.login}
                     </Link>

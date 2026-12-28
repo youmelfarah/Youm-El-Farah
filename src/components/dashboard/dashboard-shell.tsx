@@ -82,7 +82,7 @@ export function DashboardShell({
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "flex min-h-[44px] items-center gap-2 border-b-2 px-4 py-2.5 text-xs font-medium transition-colors",
+                      "flex min-h-11 items-center gap-2 border-b-2 px-4 py-2.5 text-xs font-medium transition-colors",
                       active
                         ? "border-text text-text font-semibold"
                         : "border-transparent text-text-muted hover:text-text"
@@ -153,7 +153,7 @@ export function DashboardShell({
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "relative flex min-h-[52px] flex-col items-center justify-center gap-1 py-1 text-[10px] font-medium transition-colors",
+                    "relative flex min-h-13 flex-col items-center justify-center gap-1 py-1 text-[10px] font-medium transition-colors",
                     active
                       ? "text-text font-semibold bg-surface-muted"
                       : "text-text-muted hover:text-text"

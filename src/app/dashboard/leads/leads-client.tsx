@@ -209,7 +209,7 @@ export function DashboardLeadsClient({ leads }: { leads: DashboardLeadItem[] }) 
                     <Textarea
                       id={`lead-note-${lead.id}`}
                       maxLength={LEAD_MAX_NOTE_LENGTH}
-                      className="min-h-[44px]"
+                      className="min-h-11"
                       placeholder="مثال: تم الاتفاق على معاينة القاعة يوم الجمعة..."
                       value={draft.note}
                       onChange={(e) =>

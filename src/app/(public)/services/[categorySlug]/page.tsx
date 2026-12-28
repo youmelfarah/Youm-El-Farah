@@ -1,14 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { CategoryChips } from "@/components/marketplace/category-chips";
-import { MarketplaceFilters } from "@/components/marketplace/marketplace-filters";
-import { ProviderCard } from "@/components/marketplace/provider-card";
-import { ListingEmptyState } from "@/components/marketplace/listing-empty-state";
-import { MarketplacePagination } from "@/components/marketplace/marketplace-pagination";
+import { ListingView } from "@/components/marketplace/listing-view";
+import { getCategoryIntro } from "@/content/services";
 import { getWeddingDateFromCookie } from "@/lib/wedding-date";
 import {
   listingParamsSchema,
@@ -70,8 +64,8 @@ export async function generateMetadata({
   );
 
   return {
-    title: `${category.nameAr} في بني سويف | يوم الفرح`,
-    description: `دليل ومقارنة أفضل ${category.nameAr} في محافظة بني سويف. تصفحي الأسعار، الصور، وتأكدي من توافر المواعيد ليوم زفافكِ.`,
+    title: `${category.nameAr} في بني سويف`,
+    description: `${category.nameAr} في بني سويف: قارني الشغل والأسعار، وشوفي مين فاضي في يوم فرحك، وكلمي مقدم الخدمة مباشرة.`,
     alternates: {
       canonical: canonicalUrl,
     },
@@ -112,22 +106,9 @@ export default async function CategoryPage({
 
   const cookieDate = await getWeddingDateFromCookie();
 
-  // Fetch active categories for the chips bar
-  const categories = await prisma.category.findMany({
-    where: { isActive: true },
-    select: { id: true, slug: true, nameAr: true },
-    orderBy: { sortOrder: "asc" },
-  });
-
   // Query providers for this category
-  const {
-    providers,
-    totalCount,
-    totalPages,
-    currentPage,
-    isDateExclusion,
-    activeDate,
-  } = await queryMarketplaceProviders(filterParams, category.slug, cookieDate);
+  const result = await queryMarketplaceProviders(filterParams, category.slug, cookieDate);
+  const { providers, totalCount, currentPage } = result;
 
   const baseUrl = getBaseAppUrl();
 
@@ -192,61 +173,16 @@ export default async function CategoryPage({
         dangerouslySetInnerHTML={{ __html: safeJsonLdString(jsonLd) }}
       />
 
-      <Section spacing="none" className="border-b border-border bg-surface-raised py-8 sm:py-10">
-        <Container>
-          <SectionHeading
-            as="h1"
-            title={`${category.nameAr} في بني سويف`}
-            description={`أفضل وأرقى ${category.nameAr} في مختلف مراكز محافظة بني سويف، مع أسعار الباقات وخيارات الحجز المباشر.`}
-          />
-
-          <div className="mt-6">
-            <CategoryChips
-              categories={categories}
-              activeCategorySlug={category.slug}
-              searchParams={rawParams as Record<string, string | number | undefined>}
-            />
-          </div>
-        </Container>
-      </Section>
-
-      <Section spacing="none" className="pt-6 sm:pt-8 pb-16 sm:pb-24 bg-surface">
-        <Container>
-          <MarketplaceFilters
-            initialParams={filterParams}
-            totalCount={totalCount}
-            cookieDate={cookieDate}
-          >
-            {providers.length > 0 ? (
-              <>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {providers.map((p, idx) => (
-                    <ProviderCard
-                      key={p.id}
-                      provider={p}
-                      activeDate={activeDate}
-                      priority={idx < 2}
-                    />
-                  ))}
-                </div>
-
-                <MarketplacePagination
-                  currentPage={currentPage}
-                  totalPages={totalPages}
-                  pathname={`/services/${category.slug}`}
-                  searchParams={rawParams as Record<string, string | number | undefined>}
-                />
-              </>
-            ) : (
-              <ListingEmptyState
-                isDateExclusion={isDateExclusion}
-                activeDate={activeDate}
-                resetUrl={`/services/${category.slug}`}
-              />
-            )}
-          </MarketplaceFilters>
-        </Container>
-      </Section>
+      <ListingView
+        title={`${category.nameAr} في بني سويف`}
+        intro={getCategoryIntro(category.slug)}
+        pathname={`/services/${category.slug}`}
+        categorySlug={category.slug}
+        params={filterParams}
+        rawParams={rawParams}
+        cookieDate={cookieDate}
+        result={result}
+      />
     </>
   );
 }

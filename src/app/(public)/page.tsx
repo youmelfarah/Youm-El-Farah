@@ -18,7 +18,7 @@ import { HomeHero } from "@/components/home/HomeHero";
 import { ServicePanels } from "@/components/home/ServicePanels";
 import { JourneySection } from "@/components/home/JourneySection";
 
-const H2_STYLE = { fontSize: "clamp(2.25rem, 4.6vw, 4.25rem)" };
+const H2_STYLE = { fontSize: "clamp(2.25rem, 3.4vw, 4.25rem)" };
 
 function daysUntil(date: string): number {
   const ms =
@@ -226,7 +226,7 @@ export default async function HomePage(props: HomePageProps = {}) {
             {homeContent.servicesIndex.title}
           </h2>
         </Container>
-        <div className="mx-auto max-w-[1600px] lg:px-10">
+        <div className="mx-auto max-w-[100rem] lg:px-10">
           <ServicePanels counts={providerCountsBySlug} weddingDate={weddingDate} />
         </div>
         {moreCategories.length > 0 && (
@@ -251,14 +251,14 @@ export default async function HomePage(props: HomePageProps = {}) {
       <section className="bg-tint-blush lg:grid lg:grid-cols-[42vw_1fr]">
         <div className="relative h-[52svh] lg:h-auto">
           <Image
-            src="/demo-images/journey/04a-katb-ketab-hands.webp"
-            alt="إيد العروسة والعريس بالدبل"
+            src="/images/home/dancing-couple.webp"
+            alt="عريس بيلفّ عروسته وهي بتضحك وماسكة بوكيه ورد أبيض"
             fill
             sizes="(max-width: 1023px) 100vw, 42vw"
-            className="object-cover"
+            className="object-cover object-[60%_50%]"
           />
         </div>
-        <div className="px-5 py-14 sm:px-8 lg:py-28 lg:ps-20 lg:pe-[max(2.5rem,calc((100vw-1280px)/2+2.5rem))]">
+        <div className="px-5 py-14 sm:px-8 lg:py-28 lg:ps-20 lg:pe-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
           <h2 className="font-bold" style={H2_STYLE}>
             {homeContent.howItWorks.title}
           </h2>
@@ -294,8 +294,8 @@ export default async function HomePage(props: HomePageProps = {}) {
               </Link>
             </div>
             <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-14">
-              {providers.map((p) => (
-                <ProviderCard key={p.id} provider={p} />
+              {providers.map((p, i) => (
+                <ProviderCard key={p.id} provider={p} coverIndex={i} />
               ))}
             </div>
           </Container>
@@ -331,18 +331,18 @@ export default async function HomePage(props: HomePageProps = {}) {
       {/* Service providers */}
       <section data-theme="dark" className="relative overflow-hidden">
         <Image
-          src="/demo-images/journey/05-wedding-hall.webp"
+          src="/images/home/florist-hands.webp"
           alt=""
           fill
           sizes="100vw"
-          className="object-cover object-[50%_70%]"
+          className="object-cover object-[50%_45%]"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-[#1B3A34]/75" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[#33211C]/65" />
         <Container className="relative py-20 lg:py-36">
           <h2 className="max-w-[14em] font-bold" style={H2_STYLE}>
             {homeContent.forProviders.title}
           </h2>
-          <p className="mt-3 max-w-[34em] text-lg text-text-muted">
+          <p className="mt-3 max-w-[34em] text-lg text-text">
             {homeContent.forProviders.paragraph}
           </p>
           <Button asChild size="lg" className="mt-8">

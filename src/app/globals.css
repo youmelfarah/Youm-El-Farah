@@ -40,6 +40,11 @@
   --color-warning: var(--warning);
   --color-warning-muted: var(--warning-muted);
 
+  /* Small text keeps a readable floor when the desktop root size shrinks */
+  --text-xs: max(0.75rem, 12px);
+  --text-sm: max(0.875rem, 13px);
+  --text-base: max(1rem, 15px);
+
   --radius-sm: 2px;
   --radius-md: 4px;
   --radius-lg: 8px;
@@ -174,7 +179,16 @@ html {
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
+/* Desktop scale: 14px root on laptop-width screens, growing to 16px at 1920px.
+   Every rem size follows it. Touch devices keep 16px so tap targets stay 44px. */
+@media (min-width: 1024px) and (pointer: fine) {
+  html {
+    font-size: clamp(87.5%, 37.5% + 0.5208vw, 100%);
+  }
+}
+
 body {
+  font-size: var(--text-base);
   line-height: 1.85;
   color: var(--text);
   background-color: var(--surface);
@@ -228,23 +242,23 @@ h6 {
 }
 
 .text-body {
-  font-size: 1rem;
+  font-size: var(--text-base);
   line-height: 1.85;
 }
 
 .text-small {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   line-height: 1.6;
 }
 
 .text-caption {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   line-height: 1.5;
 }
 
 .eyebrow {
   font-family: var(--font-display-latin), serif;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   line-height: 1.1;
@@ -272,11 +286,11 @@ h6 {
 }
 
 .bridal h1:not([style]) {
-  font-size: clamp(2.375rem, 4.4vw, 3.75rem);
+  font-size: clamp(2.375rem, 3.4vw, 3.75rem);
 }
 
 .bridal h2:not([style]) {
-  font-size: clamp(1.875rem, 2.8vw, 2.625rem);
+  font-size: clamp(1.875rem, 2.3vw, 2.625rem);
 }
 
 /* Service photo panels: a row that opens on hover/focus, stacked bands on phones */
@@ -302,6 +316,34 @@ h6 {
   transform: scale(1.03);
 }
 
+/* Covers for providers without a photo */
+.provider-cover {
+  background-color: var(--cover-bg);
+  color: var(--text);
+}
+
+.provider-cover-drawing {
+  color: var(--cover-ink);
+}
+
+.cover-tone-0 { --cover-bg: var(--tint-blush); --cover-ink: #F6BFC4; }
+.cover-tone-1 { --cover-bg: var(--tint-butter); --cover-ink: #F8D27F; }
+.cover-tone-2 { --cover-bg: var(--tint-sky); --cover-ink: #A9D3D9; }
+.cover-tone-3 { --cover-bg: var(--tint-peach); --cover-ink: #FBBE9E; }
+.cover-tone-4 { --cover-bg: var(--tint-mint); --cover-ink: #AFD9BE; }
+
+/* Hero photo fades to paper under the headline; phones show the photo on its own */
+.hero-wash {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .hero-wash {
+    display: block;
+    background: linear-gradient(to left, rgb(255 252 249 / 0.95) 0%, rgb(255 252 249 / 0.86) 32%, rgb(255 252 249 / 0) 58%);
+  }
+}
+
 /* ─── Bride's Journey Section Tone Palette & Tokens ───────────────────────── */
 /* dawn */
 .journey-tone-0 {
@@ -323,20 +365,20 @@ h6 {
 
 /* golden hour */
 .journey-tone-2 {
-  --journey-bg: #FFE3A6;
+  --journey-bg: #FFF1D2;
   --journey-text: #23352F;
-  --journey-line: #A83A45;
+  --journey-line: #B04450;
   --journey-muted: #5C5236;
-  --journey-orb: #F79A4B;
+  --journey-orb: #F9B871;
 }
 
 /* sunset */
 .journey-tone-3 {
-  --journey-bg: #F8B7A0;
+  --journey-bg: #FBD5C8;
   --journey-text: #23352F;
-  --journey-line: #8C2A42;
-  --journey-muted: #4F3A33;
-  --journey-orb: #EF6F57;
+  --journey-line: #A63350;
+  --journey-muted: #55423B;
+  --journey-orb: #F2937F;
 }
 
 /* night */
@@ -360,7 +402,7 @@ h6 {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 44px;
+  min-height: 2.75rem;
   padding: 0.5rem 1.125rem;
   border-radius: 4px;
   border: 1px solid var(--journey-line);
@@ -387,7 +429,7 @@ h6 {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 44px;
+  min-height: 2.75rem;
   padding: 0.5rem 1.125rem;
   border-radius: 4px;
   border: 1px dashed var(--journey-line);
@@ -402,8 +444,8 @@ h6 {
 
 .journey-orb {
   position: absolute;
-  left: clamp(-34px, 2.5vw, 44px);
-  width: clamp(72px, 9vw, 132px);
+  left: clamp(-40px, calc(6vw - 62px), 44px);
+  width: clamp(64px, 9vw, 132px);
   aspect-ratio: 1;
   border-radius: 50%;
   background-color: var(--journey-orb);

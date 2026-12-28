@@ -7,7 +7,7 @@ import { Star } from "lucide-react";
 import { formatMoney } from "@/lib/format-money";
 import { formatArabicDateString } from "@/lib/calendar-dates";
 import { DISTRICT_LABELS } from "@/lib/districts";
-import { LaceEdge } from "@/components/ui/lace-edge";
+import { ProviderCover } from "@/components/marketplace/provider-cover";
 import type { PublicProviderCardData } from "@/lib/marketplace-query";
 import { FavoriteButton } from "@/components/marketplace/favorite-button";
 
@@ -17,6 +17,8 @@ export interface ProviderCardProps {
   priority?: boolean;
   initialFavorited?: boolean;
   showFavoriteButton?: boolean;
+  /** Position in a short list; varies the cover of providers without a photo */
+  coverIndex?: number;
 }
 
 export function ProviderCard({
@@ -25,6 +27,7 @@ export function ProviderCard({
   priority = false,
   initialFavorited,
   showFavoriteButton = true,
+  coverIndex,
 }: ProviderCardProps) {
   const [imgError, setImgError] = React.useState(false);
   const districtLabel = DISTRICT_LABELS[provider.district] || provider.district;
@@ -61,25 +64,13 @@ export function ProviderCard({
             className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transform-none"
           />
         ) : (
-          <div
-            className="absolute inset-0 flex items-center justify-center bg-tint-blush p-6 text-center select-none"
-          >
-            <LaceEdge className="absolute inset-y-0 left-0 text-surface-raised" />
-            <span className="font-invite text-4xl font-bold leading-normal text-primary">
-              {provider.primaryCategory?.nameAr || "خدمات زفاف"}
-            </span>
-          </div>
+          <ProviderCover
+            slug={provider.slug}
+            name={provider.name}
+            categorySlug={provider.primaryCategory?.slug}
+            index={coverIndex}
+          />
         )}
-
-        {/* Badges Over Cover */}
-        <div className="absolute bottom-3 start-3 pointer-events-none">
-          {activeDate && (
-            <span className="inline-flex items-center gap-1.5 rounded-[2px] bg-tint-mint text-text px-2.5 py-1 text-sm font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-success" />
-              <span>متاح يوم {formatArabicDateString(activeDate)}</span>
-            </span>
-          )}
-        </div>
       </div>
 
       <div className="flex flex-1 flex-col pt-4">
@@ -113,6 +104,12 @@ export function ProviderCard({
             <span className="text-text-muted">تواصلي لمعرفة السعر</span>
           )}
         </p>
+        {activeDate && (
+          <p className="mt-1.5 flex items-center gap-2 font-medium text-success">
+            <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-success" />
+            متاح يوم {formatArabicDateString(activeDate)}
+          </p>
+        )}
       </div>
     </Link>
     </div>

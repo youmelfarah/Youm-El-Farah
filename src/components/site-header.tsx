@@ -57,20 +57,20 @@ export function SiteHeader() {
                 {user.name || user.email}
               </span>
               {user.role === "ADMIN" && (
-                <Button asChild variant="secondary" size="sm" className="min-h-[44px]">
+                <Button asChild variant="secondary" size="sm" className="min-h-11">
                   <Link href="/admin">لوحة الإدارة</Link>
                 </Button>
               )}
               {user.role === "PROVIDER" && (
-                <Button asChild variant="secondary" size="sm" className="min-h-[44px]">
+                <Button asChild variant="secondary" size="sm" className="min-h-11">
                   <Link href="/dashboard">لوحة مقدم الخدمة</Link>
                 </Button>
               )}
-              <LogoutButton className="min-h-[44px]" />
+              <LogoutButton className="min-h-11" />
             </>
           ) : (
             pathname !== "/login" && (
-              <Button asChild variant="primary" size="sm" className="min-h-[44px]">
+              <Button asChild variant="primary" size="sm" className="min-h-11">
                 <Link href="/login">تسجيل الدخول</Link>
               </Button>
             )
@@ -84,7 +84,7 @@ export function SiteHeader() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-11 w-11 min-h-[44px] min-w-[44px]"
+                className="h-11 w-11 min-h-11 min-w-11"
                 aria-label="فتح القائمة الرئيسية"
               >
                 <List className="h-5 w-5" weight="light" />
@@ -116,7 +116,7 @@ export function SiteHeader() {
                       <Button
                         asChild
                         variant="secondary"
-                        className="w-full min-h-[44px] justify-start"
+                        className="w-full min-h-11 justify-start"
                       >
                         <Link href="/admin" onClick={() => setMobileMenuOpen(false)}>
                           لوحة الإدارة
@@ -127,7 +127,7 @@ export function SiteHeader() {
                       <Button
                         asChild
                         variant="secondary"
-                        className="w-full min-h-[44px] justify-start"
+                        className="w-full min-h-11 justify-start"
                       >
                         <Link href="/dashboard" onClick={() => setMobileMenuOpen(false)}>
                           لوحة مقدم الخدمة
@@ -137,7 +137,7 @@ export function SiteHeader() {
                   </nav>
 
                   <div className="mt-auto pt-6 border-t border-border">
-                    <LogoutButton className="w-full min-h-[44px]" />
+                    <LogoutButton className="w-full min-h-11" />
                   </div>
                 </div>
               ) : (
@@ -146,12 +146,12 @@ export function SiteHeader() {
                     مرحباً بكِ في يوم الفرح، دليلكِ الشامل لخدمات وأفراح بني سويف.
                   </p>
                   <div className="flex flex-col gap-3 pt-4 border-t border-border">
-                    <Button asChild variant="primary" className="w-full min-h-[44px]">
+                    <Button asChild variant="primary" className="w-full min-h-11">
                       <Link href="/login" onClick={() => setMobileMenuOpen(false)}>
                         تسجيل الدخول
                       </Link>
                     </Button>
-                    <Button asChild variant="secondary" className="w-full min-h-[44px]">
+                    <Button asChild variant="secondary" className="w-full min-h-11">
                       <Link href="/login" onClick={() => setMobileMenuOpen(false)}>
                         انضم كمقدم خدمة
                       </Link>

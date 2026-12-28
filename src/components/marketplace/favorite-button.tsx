@@ -221,7 +221,7 @@ export function FavoriteButton({
           aria-pressed={favorited}
           aria-label={favorited ? "إزالة من المفضلة" : "إضافة إلى المفضلة"}
           className={cn(
-            "min-h-[44px] gap-2",
+            "min-h-11 gap-2",
             !favorited && "border-border-strong",
             className
           )}
