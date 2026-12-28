@@ -302,6 +302,34 @@ h6 {
   transform: scale(1.03);
 }
 
+/* Covers for providers without a photo */
+.provider-cover {
+  background-color: var(--cover-bg);
+  color: var(--text);
+}
+
+.provider-cover-drawing {
+  color: var(--cover-ink);
+}
+
+.cover-tone-0 { --cover-bg: var(--tint-blush); --cover-ink: #F6BFC4; }
+.cover-tone-1 { --cover-bg: var(--tint-butter); --cover-ink: #F8D27F; }
+.cover-tone-2 { --cover-bg: var(--tint-sky); --cover-ink: #A9D3D9; }
+.cover-tone-3 { --cover-bg: var(--tint-peach); --cover-ink: #FBBE9E; }
+.cover-tone-4 { --cover-bg: var(--tint-mint); --cover-ink: #AFD9BE; }
+
+/* Hero photo fades to paper under the headline; phones show the photo on its own */
+.hero-wash {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .hero-wash {
+    display: block;
+    background: linear-gradient(to left, rgb(255 252 249 / 0.95) 0%, rgb(255 252 249 / 0.86) 32%, rgb(255 252 249 / 0) 58%);
+  }
+}
+
 /* ─── Bride's Journey Section Tone Palette & Tokens ───────────────────────── */
 /* dawn */
 .journey-tone-0 {
@@ -323,20 +351,20 @@ h6 {
 
 /* golden hour */
 .journey-tone-2 {
-  --journey-bg: #FFE3A6;
+  --journey-bg: #FFF1D2;
   --journey-text: #23352F;
-  --journey-line: #A83A45;
+  --journey-line: #B04450;
   --journey-muted: #5C5236;
-  --journey-orb: #F79A4B;
+  --journey-orb: #F9B871;
 }
 
 /* sunset */
 .journey-tone-3 {
-  --journey-bg: #F8B7A0;
+  --journey-bg: #FBD5C8;
   --journey-text: #23352F;
-  --journey-line: #8C2A42;
-  --journey-muted: #4F3A33;
-  --journey-orb: #EF6F57;
+  --journey-line: #A63350;
+  --journey-muted: #55423B;
+  --journey-orb: #F2937F;
 }
 
 /* night */
@@ -402,8 +430,8 @@ h6 {
 
 .journey-orb {
   position: absolute;
-  left: clamp(-34px, 2.5vw, 44px);
-  width: clamp(72px, 9vw, 132px);
+  left: clamp(-40px, calc(6vw - 62px), 44px);
+  width: clamp(64px, 9vw, 132px);
   aspect-ratio: 1;
   border-radius: 50%;
   background-color: var(--journey-orb);

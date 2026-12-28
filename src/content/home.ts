@@ -16,15 +16,15 @@ export const FEATURED_CATEGORIES: readonly FeaturedCategory[] = [
     slug: "venues",
     label: "القاعات",
     subtitle: "قاعات أفراح وكوشة فاخرة لليلة العمر",
-    image: "/images/hero-wheel/venues.webp",
+    image: "/images/home/venue-flower-arch.webp",
     focus: "50% 60%",
   },
   {
     slug: "photo-session-locations",
     label: "أماكن السيشنز",
     subtitle: "لوكيشنز تصوير خارجية وداخلية مميزة",
-    image: "/images/hero-wheel/photo-sessions.webp",
-    focus: "52% 40%",
+    image: "/images/home/session-golden-hour.webp",
+    focus: "48% 50%",
   },
   {
     slug: "hotels",
@@ -44,14 +44,14 @@ export const FEATURED_CATEGORIES: readonly FeaturedCategory[] = [
     slug: "makeup-artist",
     label: "الميكب أرتيست",
     subtitle: "إطلالة عروسة ساحرة ومميزة في يومك",
-    image: "/images/hero-wheel/makeup-artists.webp",
-    focus: "78% 40%",
+    image: "/images/home/makeup.webp",
+    focus: "50% 40%",
   },
   {
     slug: "decorations",
     label: "ديكوريشنز",
     subtitle: "كوشة وزهور وتنسيق قاعات بذوق رفيع",
-    image: "/images/hero-wheel/decorations.webp",
+    image: "/images/home/kosha-white.webp",
     focus: "50% 50%",
   },
 ];
@@ -66,7 +66,7 @@ export const homeContent = {
     titleLines: ["كل تفاصيل يوم فرحك،", "في مكان واحد"],
     paragraph:
       "قاعات وتصوير وميك أب وفساتين من بني سويف. اختاري يومك وشوفي مين فاضي فيه.",
-    imageAlt: "عروسة بتاج وفستان أبيض وعريسها حاضنها",
+    imageAlt: "عروسة وعريسها بيضحكوا قدام بحيرة، وفي إيده بوكيه ورد",
     searchCard: {
       allCategories: "كل الخدمات",
       categoryPlaceholder: "اختاري نوع الخدمة",

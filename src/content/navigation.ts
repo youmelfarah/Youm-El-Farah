@@ -22,34 +22,33 @@ export const navigationContent = {
     },
   },
   footer: {
-    tagline: "دليل خدمات الأفراح في بني سويف.",
-    sections: {
-      site: {
-        title: "الموقع",
+    about:
+      "قاعات ومصورين وميك أب وأتيليهات من بني سويف والمراكز اللي حواليها. بتشوفي الشغل والسعر، وبتتفقي مع صاحب الخدمة بنفسك.",
+    whatsapp: "عندك سؤال؟ ابعتيلنا واتساب",
+    groups: [
+      {
+        title: "للعروسة",
         links: [
-          { href: "/", label: "الرئيسية" },
-          { href: "/services", label: "الخدمات" },
-          { href: "/about", label: "من نحن" },
-          { href: "/contact", label: "تواصل معنا" },
+          { href: "/services", label: "كل الخدمات" },
+          { href: "/services/venues", label: "القاعات" },
+          { href: "/services/photographer", label: "المصورين" },
+          { href: "/services/makeup-artist", label: "الميك أب" },
+          { href: "/services/atelier", label: "الأتيليهات" },
         ],
       },
-      providers: {
-        title: "لمقدمي الخدمة",
+      {
+        title: "يوم الفرح",
         links: [
+          { href: "/about", label: "من نحن" },
+          { href: "/contact", label: "تواصل معنا" },
           { href: "/join", label: "انضم كمقدم خدمة" },
           { href: "/login", label: "تسجيل الدخول" },
         ],
       },
-      social: {
-        title: "تابعينا",
-        instagramLabel: "إنستجرام",
-        facebookLabel: "فيسبوك",
-        whatsappLabel: "واتساب",
-      },
-    },
+    ],
     bottom: {
       privacy: "الخصوصية",
-      terms: "الشروط",
+      terms: "الشروط والأحكام",
       copyright: "يوم الفرح",
     },
   },

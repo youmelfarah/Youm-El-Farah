@@ -48,7 +48,7 @@ function LacePhoto({ image, size, className }: { image: JourneyImageConfig; size
           <circle key={i} cx={s.x} cy={s.y} r="4.9" fill="#FFFFFF" />
         ))}
         {SCALLOPS.map((s, i) => (
-          <circle key={i} cx={s.x} cy={s.y} r="1.7" fill="var(--journey-line)" fillOpacity="0.45" />
+          <circle key={i} cx={s.x} cy={s.y} r="1.7" fill="var(--journey-orb)" />
         ))}
       </svg>
       <div className="absolute inset-[9%] overflow-hidden rounded-full">
@@ -193,7 +193,7 @@ export function BrideJourney({ content, counts, weddingDate }: BrideJourneyProps
   return (
     <section
       aria-labelledby="journey-heading"
-      className={cn("journey-section relative w-full pb-20 pt-16 lg:pb-32 lg:pt-28", `journey-tone-${active}`)}
+      className={cn("journey-section relative w-full overflow-x-clip pb-20 pt-16 lg:pb-32 lg:pt-28", `journey-tone-${active}`)}
     >
       {/* Sky: sun, moon and stars stay on screen while the day passes */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">

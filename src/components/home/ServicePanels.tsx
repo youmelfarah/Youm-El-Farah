@@ -36,7 +36,7 @@ export function ServicePanels({ counts, weddingDate }: ServicePanelsProps) {
           {/* Dark scrim for legibility */}
           <span
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-l from-[#1B3A34]/80 to-[#1B3A34]/5 lg:bg-gradient-to-t lg:from-[#1B3A34]/85 lg:via-[#1B3A34]/25 lg:to-transparent"
+            className="absolute inset-0 bg-gradient-to-l from-[#33211C]/80 to-[#33211C]/5 lg:bg-gradient-to-t lg:from-[#33211C]/85 lg:via-[#33211C]/20 lg:to-transparent"
           />
           <span className="absolute inset-0 flex flex-col justify-center p-5 lg:justify-end lg:p-6">
             <span className="font-invite text-3xl font-bold leading-normal lg:text-[2rem]">
