@@ -9,7 +9,7 @@ export default function PublicLayout({
 }) {
   return (
     <SmoothScroll>
-      <div className="flex min-h-screen flex-col bg-surface text-text">
+      <div className="bridal flex min-h-screen flex-col bg-surface text-text">
         <main className="flex-1">{children}</main>
         <PublicFooter />
       </div>

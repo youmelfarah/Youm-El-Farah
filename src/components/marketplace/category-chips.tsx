@@ -120,9 +120,9 @@ export function CategoryChips({
           <Link
             href={buildHref()}
             className={cn(
-              "min-h-[44px] shrink-0 snap-start inline-flex items-center justify-center rounded-full px-5 text-xs sm:text-sm font-medium transition-colors border",
+              "min-h-[44px] shrink-0 snap-start inline-flex items-center justify-center rounded-[4px] px-5 text-sm sm:text-base font-medium transition-colors border",
               isAllActive
-                ? "bg-text text-text-inverse border-text shadow-xs"
+                ? "bg-text text-text-inverse border-text"
                 : "bg-surface-raised text-text border-border hover:bg-surface-muted hover:border-border-strong"
             )}
           >
@@ -137,9 +137,9 @@ export function CategoryChips({
                 key={cat.id}
                 href={buildHref(cat.slug)}
                 className={cn(
-                  "min-h-[44px] shrink-0 snap-start inline-flex items-center justify-center rounded-full px-5 text-xs sm:text-sm font-medium transition-colors border",
+                  "min-h-[44px] shrink-0 snap-start inline-flex items-center justify-center rounded-[4px] px-5 text-sm sm:text-base font-medium transition-colors border",
                   isActive
-                    ? "bg-text text-text-inverse border-text shadow-xs"
+                    ? "bg-text text-text-inverse border-text"
                     : "bg-surface-raised text-text border-border hover:bg-surface-muted hover:border-border-strong"
                 )}
               >

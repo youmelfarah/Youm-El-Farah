@@ -61,6 +61,8 @@ export function PublicHeader({
     return () => window.removeEventListener("scroll", handleScroll);
   }, [variant]);
 
+  const overHero = variant === "transparent" && !isScrolled;
+
   const user = session?.user as
     | { name?: string | null; email?: string | null; role?: string | null }
     | undefined;
@@ -80,22 +82,23 @@ export function PublicHeader({
 
   return (
     <header
-      data-theme="light"
+      data-theme={overHero ? "dark" : "light"}
+      style={overHero ? { backgroundColor: "transparent" } : undefined}
       className={cn(
-        "sticky top-0 z-40 w-full border-b border-border text-text transition-colors duration-200",
-        isScrolled ? "bg-surface/95 backdrop-blur-xs" : "bg-surface"
+        "bridal sticky top-0 z-40 w-full border-b text-text transition-colors duration-200",
+        overHero ? "border-transparent" : "border-border bg-surface"
       )}
     >
       <Container className="flex h-16 items-center justify-between gap-3">
         {/* Logo */}
         <div className="shrink-0">
-          <Logo href="/" variant="horizontal" size="sm" />
+          <Logo href="/" variant="mark-less" size="md" />
         </div>
 
         {/* Desktop Nav Links */}
         <nav
           aria-label="القائمة الرئيسية"
-          className="hidden md:flex items-center gap-6 text-sm"
+          className="hidden md:flex items-center gap-8 text-base"
         >
           {navLinks.map((link) => {
             const active = isLinkActive(link.href);
@@ -104,7 +107,7 @@ export function PublicHeader({
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "min-h-[44px] inline-flex items-center text-sm transition-colors relative py-1",
+                  "min-h-[44px] inline-flex items-center transition-colors relative py-1",
                   active
                     ? "text-primary font-semibold border-b-2 border-primary"
                     : "text-text-muted hover:text-text"
@@ -124,7 +127,7 @@ export function PublicHeader({
             asChild
             variant="secondary"
             size="sm"
-            className="hidden sm:inline-flex text-xs min-h-[44px]"
+            className="hidden sm:inline-flex text-sm min-h-[44px]"
           >
             <Link href="/join">{navigationContent.header.actions.join}</Link>
           </Button>
@@ -234,7 +237,7 @@ export function PublicHeader({
                 asChild
                 variant="ghost"
                 size="sm"
-                className="text-xs min-h-[44px]"
+                className="text-sm min-h-[44px]"
               >
                 <Link href="/login">{navigationContent.header.actions.login}</Link>
               </Button>

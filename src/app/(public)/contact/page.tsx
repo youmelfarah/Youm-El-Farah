@@ -57,9 +57,6 @@ export default async function ContactPage() {
         <Container size="narrow">
           <Reveal>
             <div className="border-b border-border pb-10 sm:pb-12">
-              <span className="font-latin text-xs font-semibold tracking-[0.18em] text-accent-text uppercase">
-                {contactContent.hero.eyebrow}
-              </span>
               <h1 className="mt-4 font-display text-3xl sm:text-5xl font-bold text-text leading-tight">
                 {contactContent.hero.title}
               </h1>

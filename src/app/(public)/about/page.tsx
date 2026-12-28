@@ -49,9 +49,6 @@ export default async function AboutPage() {
       <section className="w-full border-b border-border bg-tint-blush text-text py-16 sm:py-24">
         <Container size="narrow">
           <Reveal>
-            <span className="font-latin text-xs font-semibold tracking-[0.18em] text-accent-text uppercase">
-              {aboutContent.hero.eyebrow}
-            </span>
             <h1 className="mt-4 font-display text-3xl sm:text-5xl font-bold text-text leading-tight">
               {aboutContent.hero.title}
             </h1>
@@ -88,7 +85,6 @@ export default async function AboutPage() {
               <Reveal delay={0.08}>
                 <div className="pt-8 border-t border-border">
                   <SectionHeading
-                    eyebrow={aboutContent.team.eyebrow}
                     title={aboutContent.team.title}
                   />
 

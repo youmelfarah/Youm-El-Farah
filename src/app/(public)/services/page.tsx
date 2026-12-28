@@ -162,7 +162,6 @@ export default async function ServicesPage({ searchParams }: ServicesPageProps) 
         <Container>
           <SectionHeading
             as="h1"
-            eyebrow="BENI SUEF WEDDING MARKETPLACE"
             title="خدمات وتجهيزات الأفراح في بني سويف"
             description="تصفحي وقارني بين نخبة مزودي خدمات الزفاف في جميع مراكز بني سويف، مع أسعار معلنة وتأكيد فوري لتوافر المواعيد."
           />

@@ -53,9 +53,6 @@ export default async function JoinPage() {
       <section className="w-full border-b border-border bg-tint-blush text-text py-16 sm:py-24">
         <Container size="narrow">
           <Reveal>
-            <span className="font-latin text-xs font-semibold tracking-[0.18em] text-accent-text uppercase">
-              {joinContent.hero.eyebrow}
-            </span>
             <h1 className="mt-4 font-display text-3xl sm:text-5xl font-bold text-text leading-tight">
               {joinContent.hero.title}
             </h1>
@@ -71,7 +68,6 @@ export default async function JoinPage() {
         <Container size="narrow">
           <Reveal>
             <SectionHeading
-              eyebrow={joinContent.benefits.eyebrow}
               title={joinContent.benefits.title}
             />
           </Reveal>
@@ -96,7 +92,6 @@ export default async function JoinPage() {
         <Container size="narrow">
           <Reveal>
             <SectionHeading
-              eyebrow={joinContent.steps.eyebrow}
               title={joinContent.steps.title}
             />
           </Reveal>
@@ -126,9 +121,6 @@ export default async function JoinPage() {
         <Container size="narrow">
           <Reveal>
             <div className="rounded-[4px] border border-border bg-surface-raised p-8 sm:p-12 text-center">
-              <span className="font-latin text-xs font-semibold tracking-[0.18em] text-accent-text uppercase">
-                {joinContent.pricing.eyebrow}
-              </span>
               <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-text">
                 {joinContent.pricing.title}
               </h2>

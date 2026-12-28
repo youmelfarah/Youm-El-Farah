@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { El_Messiri, IBM_Plex_Sans_Arabic, Cormorant_Garamond } from "next/font/google";
+import { Aref_Ruqaa, El_Messiri, IBM_Plex_Sans_Arabic, Cormorant_Garamond } from "next/font/google";
 import { Toaster } from "@/components/ui/toast";
 import { getBaseAppUrl } from "@/lib/seo";
 import "./globals.css";
@@ -26,6 +26,15 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
   preload: true,
   variable: "--font-display-latin",
+});
+
+/** Ruqaa hand of Egyptian wedding invitations: public-site headings only (see .bridal in globals.css) */
+const arefRuqaa = Aref_Ruqaa({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "700"],
+  display: "swap",
+  preload: true,
+  variable: "--font-invite",
 });
 
 export const viewport: Viewport = {
@@ -60,7 +69,7 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" data-theme="light" suppressHydrationWarning>
       <body
-        className={`${elMessiri.variable} ${ibmPlexArabic.variable} ${cormorant.variable} min-h-screen bg-surface font-body text-text antialiased`}
+        className={`${elMessiri.variable} ${ibmPlexArabic.variable} ${cormorant.variable} ${arefRuqaa.variable} min-h-screen bg-surface font-body text-text antialiased`}
         suppressHydrationWarning
       >
         {children}

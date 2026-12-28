@@ -258,9 +258,53 @@ h6 {
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* ─── Public site voice: wedding-invitation headings ──────────────────────── */
+/* Ruqaa needs size to stay legible: large headings only. Small ones keep El Messiri. */
+.bridal {
+  --font-display: var(--font-display-ar), serif;
+}
+
+.bridal :is(h1, h2),
+.font-invite {
+  font-family: var(--font-invite), var(--font-display-ar), serif;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.bridal h1:not([style]) {
+  font-size: clamp(2.375rem, 4.4vw, 3.75rem);
+}
+
+.bridal h2:not([style]) {
+  font-size: clamp(1.875rem, 2.8vw, 2.625rem);
+}
+
+/* Service photo panels: a row that opens on hover/focus, stacked bands on phones */
+.service-panel {
+  flex: 1 1 0%;
+  min-width: 0;
+  transition: flex-grow 0.7s var(--ease-editorial);
+}
+
+.service-panel img {
+  transition: transform 1.2s var(--ease-editorial);
+}
+
+@media (min-width: 1024px) {
+  .service-panels:not(:hover, :focus-within) .service-panel:first-child,
+  .service-panel:hover,
+  .service-panel:focus-visible {
+    flex-grow: 2.6;
+  }
+}
+
+.service-panel:hover img {
+  transform: scale(1.03);
+}
+
 /* ─── Bride's Journey Section Tone Palette & Tokens ───────────────────────── */
 .journey-tone-0 {
-  --journey-bg: #FBD9DF;
+  --journey-bg: #F8E3E5;
   --journey-text: #2B1633;
   --journey-line: #B23A5A;
   --journey-muted: #6E5B73;
@@ -284,7 +328,7 @@ h6 {
 }
 
 .journey-tone-3 {
-  --journey-bg: #FFD29A;
+  --journey-bg: #F7D3A6;
   --journey-text: #2B1633;
   --journey-line: #8A3B2A;
   --journey-muted: #5A3A2A;
@@ -292,7 +336,7 @@ h6 {
 }
 
 .journey-tone-4 {
-  --journey-bg: #5A2D6E;
+  --journey-bg: #4A2459;
   --journey-text: #FFFBF8;
   --journey-line: #F2B84B;
   --journey-muted: #E9D9EE;
@@ -352,7 +396,7 @@ h6 {
   border: 1px dashed var(--journey-line);
   color: var(--journey-muted);
   background-color: transparent;
-  opacity: 0.68;
+  opacity: 0.85;
   font-family: var(--font-body);
   font-size: 1.05rem;
   line-height: 1.5;

@@ -22,7 +22,7 @@ export function Logo({
       gap: "gap-0.5",
     },
     md: {
-      ar: "text-xl sm:text-2xl",
+      ar: "text-[1.75rem] sm:text-3xl",
       en: "text-[10px] sm:text-[11px] tracking-[0.18em]",
       gap: "gap-0.5 sm:gap-1",
     },
@@ -48,7 +48,7 @@ export function Logo({
       <span
         style={{ whiteSpace: "nowrap" }}
         className={cn(
-          "font-display font-semibold text-text transition-colors whitespace-nowrap",
+          "font-invite font-bold text-text transition-colors whitespace-nowrap",
           sizeClasses.ar
         )}
       >

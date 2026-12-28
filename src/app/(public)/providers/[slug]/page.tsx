@@ -783,7 +783,6 @@ export default async function ProviderProfilePage({
             <Container>
               <div className="max-w-3xl space-y-6">
                 <SectionHeading
-                  eyebrow="ABOUT PROVIDER"
                   title="نبذة عن مقدم الخدمة"
                 />
                 {provider.highlights.length > 0 && (
@@ -806,7 +805,6 @@ export default async function ProviderProfilePage({
           <Section spacing="sm" className={cn("border-t border-border", nextSectionBg())}>
             <Container>
               <SectionHeading
-                eyebrow="AVAILABLE PACKAGES"
                 title="العروض والباقات المتاحة"
                 description="قائمة بالباقات والخدمات التي يقدمها مقدم الخدمة مع تفاصيل الأسعار المعلنة."
               />
@@ -879,7 +877,6 @@ export default async function ProviderProfilePage({
         <Section spacing="sm" className={cn("border-t border-border", nextSectionBg())}>
           <Container>
             <SectionHeading
-              eyebrow="PORTFOLIO & WORK"
               title="معرض الأعمال والمناسبات"
               description="أبرز الصور والفيديوهات من واقع حفلات ومناسبات سابقة نُفّذت للعرائس."
             />
@@ -895,7 +892,6 @@ export default async function ProviderProfilePage({
           <Container>
             <div className="max-w-2xl">
               <SectionHeading
-                eyebrow="AVAILABILITY CALENDAR"
                 title="جدول التوافر والمواعيد"
                 description="استعرضي المواعيد المحجوزة والمتاحة خلال الأشهر الـ 12 القادمة. انقري على يوم فرحكِ للتأكد من التوافر وبدء التواصل."
               />
@@ -919,7 +915,6 @@ export default async function ProviderProfilePage({
             <Container>
               <div className="max-w-xl">
                 <SectionHeading
-                  eyebrow="OPENING HOURS"
                   title="مواعيد العمل"
                   description="أوقات الاستقبال والتواصل الأسبوعية لمقدم الخدمة."
                 />
@@ -964,7 +959,6 @@ export default async function ProviderProfilePage({
             <Container>
               <div className="max-w-3xl space-y-6">
                 <SectionHeading
-                  eyebrow="FREQUENTLY ASKED QUESTIONS"
                   title="الأسئلة الشائعة"
                   description="أبرز الإجابات حول تفاصيل الخدمة والحجز."
                 />
@@ -1006,7 +1000,6 @@ export default async function ProviderProfilePage({
           <Section spacing="sm" className={cn("border-t border-border", nextSectionBg())}>
             <Container>
               <SectionHeading
-                eyebrow="RECOMMENDED PROVIDERS"
                 title="مقدمو خدمة مشابهون"
                 description={`مقدمو خدمات آخرون في تصنيف ${primaryCategory ? primaryCategory.nameAr : "نفس المجال"} في محافظة بني سويف.`}
               />
