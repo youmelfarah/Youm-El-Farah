@@ -237,7 +237,7 @@ export default async function HomePage(props: HomePageProps = {}) {
                 <Link
                   key={c.id}
                   href={`/services/${c.slug}`}
-                  className="inline-flex min-h-11 items-center font-invite text-2xl text-text underline decoration-border-strong decoration-1 underline-offset-8 transition-colors hover:text-primary hover:decoration-primary"
+                  className="inline-flex min-h-11 items-center font-display text-xl font-semibold text-text underline decoration-border-strong decoration-1 underline-offset-8 transition-colors hover:text-primary hover:decoration-primary"
                 >
                   {c.nameAr}
                 </Link>
@@ -265,7 +265,7 @@ export default async function HomePage(props: HomePageProps = {}) {
           <ol className="mt-8 flex list-none flex-col gap-8 p-0 lg:mt-12 lg:gap-11">
             {homeContent.howItWorks.steps.map((step) => (
               <li key={step.number}>
-                <h3 className="font-invite text-3xl font-bold text-primary lg:text-4xl">{step.title}</h3>
+                <h3 className="font-display text-2xl font-semibold text-primary lg:text-3xl">{step.title}</h3>
                 <p className="mt-1 max-w-[32em] text-lg text-text-muted">{step.description}</p>
               </li>
             ))}

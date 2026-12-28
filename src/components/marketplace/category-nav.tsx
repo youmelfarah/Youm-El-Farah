@@ -69,7 +69,7 @@ export function CategoryNav({ categories, activeCategorySlug, searchParams = {} 
             >
               <span
                 className={cn(
-                  "font-invite text-2xl underline-offset-8",
+                  "font-display text-xl font-semibold underline-offset-8",
                   item.active && "underline decoration-primary decoration-2"
                 )}
               >{item.label}</span>

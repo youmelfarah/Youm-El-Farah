@@ -273,23 +273,24 @@ h6 {
 }
 
 /* ─── Public site voice: wedding-invitation headings ──────────────────────── */
-/* Ruqaa needs size to stay legible: large headings only. Small ones keep El Messiri. */
+/* Ruqaa needs size to stay legible: large headings only. An h1/h2 that asks for a small
+   size (text-base/lg/xl: cards, dialogs, legal clauses) keeps it and stays in El Messiri. */
 .bridal {
   --font-display: var(--font-display-ar), serif;
 }
 
-.bridal :is(h1, h2),
+.bridal :is(h1, h2):not(.text-base, .text-lg, .text-xl),
 .font-invite {
   font-family: var(--font-invite), var(--font-display-ar), serif;
   line-height: 1.45;
   text-wrap: balance;
 }
 
-.bridal h1:not([style]) {
+.bridal h1:not([style], .text-base, .text-lg, .text-xl) {
   font-size: clamp(2.375rem, 3.4vw, 3.75rem);
 }
 
-.bridal h2:not([style]) {
+.bridal h2:not([style], .text-base, .text-lg, .text-xl) {
   font-size: clamp(1.875rem, 2.3vw, 2.625rem);
 }
 

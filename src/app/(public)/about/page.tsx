@@ -74,7 +74,7 @@ export default async function AboutPage() {
           <dl className="mt-7 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:mt-10 lg:gap-y-10">
             {profile.items.map((item) => (
               <div key={item.title}>
-                <dt className="font-invite text-3xl font-bold text-primary">{item.title}</dt>
+                <dt className="font-display text-2xl font-semibold text-primary">{item.title}</dt>
                 <dd className="mt-1 text-lg">{item.body}</dd>
               </div>
             ))}
@@ -120,7 +120,7 @@ export default async function AboutPage() {
               <li key={district.value}>
                 <Link
                   href={`/services?district=${district.value}`}
-                  className="inline-flex min-h-11 items-center font-invite text-3xl underline decoration-border-strong decoration-1 underline-offset-8 transition-colors hover:text-primary hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                  className="inline-flex min-h-11 items-center font-display text-2xl font-semibold underline decoration-border-strong decoration-1 underline-offset-8 transition-colors hover:text-primary hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                 >
                   {district.label}
                 </Link>
