@@ -69,7 +69,7 @@ export default async function AboutPage() {
             className="object-cover object-[50%_36%]"
           />
         </div>
-        <div className="px-5 py-12 sm:px-8 lg:py-24 lg:ps-20 lg:pe-[max(2.5rem,calc((100vw-1280px)/2+2.5rem))]">
+        <div className="px-5 py-12 sm:px-8 lg:py-24 lg:ps-20 lg:pe-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
           <h2 className="font-bold">{profile.title}</h2>
           <dl className="mt-7 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:mt-10 lg:gap-y-10">
             {profile.items.map((item) => (

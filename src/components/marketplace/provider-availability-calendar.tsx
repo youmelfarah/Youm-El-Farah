@@ -99,7 +99,7 @@ export function ProviderAvailabilityCalendar({
           onClick={() => setMonthOffset((m) => Math.max(0, m - 1))}
           disabled={!canGoPrev}
           aria-label="الشهر السابق"
-          className="h-11 w-11 min-h-[44px] min-w-[44px]"
+          className="h-11 w-11 min-h-11 min-w-11"
         >
           <CaretRight className="h-4 w-4" weight="bold" />
         </Button>
@@ -115,7 +115,7 @@ export function ProviderAvailabilityCalendar({
           onClick={() => setMonthOffset((m) => Math.min(11, m + 1))}
           disabled={!canGoNext}
           aria-label="الشهر التالي"
-          className="h-11 w-11 min-h-[44px] min-w-[44px]"
+          className="h-11 w-11 min-h-11 min-w-11"
         >
           <CaretLeft className="h-4 w-4" weight="bold" />
         </Button>
@@ -133,7 +133,7 @@ export function ProviderAvailabilityCalendar({
       {/* Day Cells Grid */}
       <div className="grid grid-cols-7 gap-1.5" role="grid" aria-label="تقويم التوافر">
         {Array.from({ length: leadingOffset }).map((_, i) => (
-          <div key={`empty-${i}`} className="min-h-[44px] min-w-[44px]" aria-hidden="true" />
+          <div key={`empty-${i}`} className="min-h-11 min-w-11" aria-hidden="true" />
         ))}
 
         {Array.from({ length: totalDays }).map((_, i) => {
@@ -158,7 +158,7 @@ export function ProviderAvailabilityCalendar({
               }`}
               aria-selected={isSelected}
               className={cn(
-                "min-h-[44px] min-w-[44px] flex flex-col items-center justify-center rounded-[4px] font-latin text-sm transition-colors relative",
+                "min-h-11 min-w-11 flex flex-col items-center justify-center rounded-[4px] font-latin text-sm transition-colors relative",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 isDisabled && "text-text-muted/30 opacity-40 cursor-not-allowed",
                 !isDisabled && isBlocked && "bg-surface-muted text-text-muted line-through hover:bg-surface-muted/80",
@@ -212,7 +212,7 @@ export function ProviderAvailabilityCalendar({
               variant="primary"
               size="sm"
               onClick={handleWhatsAppClick}
-              className="gap-2 shrink-0 min-h-[44px]"
+              className="gap-2 shrink-0 min-h-11"
             >
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                 <WhatsappLogo className="h-4 w-4" weight="fill" />

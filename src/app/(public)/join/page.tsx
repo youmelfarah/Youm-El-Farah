@@ -131,7 +131,7 @@ export default async function JoinPage() {
               {/* Action Buttons */}
               <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                 {whatsappUrl ? (
-                  <Button asChild variant="primary" size="lg" className="min-h-[44px] gap-2">
+                  <Button asChild variant="primary" size="lg" className="min-h-11 gap-2">
                     <a
                       href={whatsappUrl}
                       target="_blank"
@@ -145,7 +145,7 @@ export default async function JoinPage() {
                   <BrandConfigHint field="whatsapp" />
                 )}
 
-                <Button asChild variant="secondary" size="lg" className="min-h-[44px]">
+                <Button asChild variant="secondary" size="lg" className="min-h-11">
                   <Link href={joinContent.actions.loginHref}>
                     {joinContent.actions.loginPrompt}
                   </Link>

@@ -314,7 +314,7 @@ export function OfferInquiryButton({
         variant="ghost"
         size="sm"
         onClick={handleClick}
-        className="text-xs text-accent-text hover:text-accent-contrast min-h-[44px]"
+        className="text-xs text-accent-text hover:text-accent-contrast min-h-11"
       >
         اسألي عن هذا العرض
       </Button>

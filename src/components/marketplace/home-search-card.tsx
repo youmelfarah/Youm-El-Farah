@@ -58,7 +58,7 @@ export function HomeSearchCard({
           <Select value={category} onValueChange={setCategory}>
             <SelectTrigger
               id="hero-category-select"
-              className="h-12 w-full whitespace-nowrap px-2.5 text-sm sm:text-base bg-surface-raised text-text min-h-[44px]"
+              className="h-12 w-full whitespace-nowrap px-2.5 text-sm sm:text-base bg-surface-raised text-text min-h-11"
             >
               <SelectValue placeholder={cardContent.categoryPlaceholder} />
             </SelectTrigger>
@@ -84,7 +84,7 @@ export function HomeSearchCard({
             onClearDate={() => setDate(null)}
             variant="solid"
             dateOnly
-            className="w-full justify-between whitespace-nowrap h-12 gap-1.5 px-2.5 text-sm sm:text-base [&_svg]:shrink-0 min-h-[44px]"
+            className="w-full justify-between whitespace-nowrap h-12 gap-1.5 px-2.5 text-sm sm:text-base [&_svg]:shrink-0 min-h-11"
           />
         </div>
 
@@ -94,7 +94,7 @@ export function HomeSearchCard({
             type="submit"
             variant="primary"
             size="lg"
-            className="w-full h-12 min-h-[44px] text-base font-semibold gap-2"
+            className="w-full h-12 min-h-11 text-base font-semibold gap-2"
           >
             <MagnifyingGlass className="h-4 w-4 shrink-0" weight="bold" />
             <span>{cardContent.submitButton}</span>

@@ -24,7 +24,7 @@ export function ListingHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative flex flex-col overflow-hidden pb-1 lg:grid lg:min-h-[340px] lg:grid-cols-[1fr_46vw]">
+    <section className="relative flex flex-col overflow-hidden pb-1 lg:grid lg:min-h-[21.25rem] lg:grid-cols-[1fr_46vw]">
       <div className="relative h-44 sm:h-60 lg:order-2 lg:h-auto">
         <Image
           src={intro.image}
@@ -38,11 +38,11 @@ export function ListingHero({
       </div>
       <div
         className={cn(
-          "flex flex-col justify-center px-5 pb-12 pt-6 sm:px-8 lg:py-12 lg:pe-14 lg:ps-[max(2.5rem,calc((100vw-1280px)/2+2.5rem))]",
+          "flex flex-col justify-center px-5 pb-12 pt-6 sm:px-8 lg:py-12 lg:pe-14 lg:ps-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]",
           TINTS[intro.tint]
         )}
       >
-        <h1 className="font-bold text-text" style={{ fontSize: "clamp(2.375rem, 4.8vw, 4.5rem)" }}>
+        <h1 className="font-bold text-text" style={{ fontSize: "clamp(2.375rem, 3.8vw, 4.5rem)" }}>
           {title}
         </h1>
         <p className="mt-2 max-w-[30em] text-lg text-text lg:mt-3">{intro.description}</p>

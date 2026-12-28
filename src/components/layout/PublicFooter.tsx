@@ -21,7 +21,7 @@ export function PublicFooter() {
           <div>
             <p
               className="font-invite font-bold text-primary"
-              style={{ fontSize: "clamp(3.5rem, 8vw, 7rem)", lineHeight: 1.6 }}
+              style={{ fontSize: "clamp(3.5rem, 5.8vw, 7rem)", lineHeight: 1.6 }}
             >
               {brand.name.ar}
             </p>

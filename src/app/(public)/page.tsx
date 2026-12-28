@@ -18,7 +18,7 @@ import { HomeHero } from "@/components/home/HomeHero";
 import { ServicePanels } from "@/components/home/ServicePanels";
 import { JourneySection } from "@/components/home/JourneySection";
 
-const H2_STYLE = { fontSize: "clamp(2.25rem, 4.6vw, 4.25rem)" };
+const H2_STYLE = { fontSize: "clamp(2.25rem, 3.4vw, 4.25rem)" };
 
 function daysUntil(date: string): number {
   const ms =
@@ -226,7 +226,7 @@ export default async function HomePage(props: HomePageProps = {}) {
             {homeContent.servicesIndex.title}
           </h2>
         </Container>
-        <div className="mx-auto max-w-[1600px] lg:px-10">
+        <div className="mx-auto max-w-[100rem] lg:px-10">
           <ServicePanels counts={providerCountsBySlug} weddingDate={weddingDate} />
         </div>
         {moreCategories.length > 0 && (
@@ -258,7 +258,7 @@ export default async function HomePage(props: HomePageProps = {}) {
             className="object-cover object-[60%_50%]"
           />
         </div>
-        <div className="px-5 py-14 sm:px-8 lg:py-28 lg:ps-20 lg:pe-[max(2.5rem,calc((100vw-1280px)/2+2.5rem))]">
+        <div className="px-5 py-14 sm:px-8 lg:py-28 lg:ps-20 lg:pe-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
           <h2 className="font-bold" style={H2_STYLE}>
             {homeContent.howItWorks.title}
           </h2>

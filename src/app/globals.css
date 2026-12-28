@@ -40,6 +40,11 @@
   --color-warning: var(--warning);
   --color-warning-muted: var(--warning-muted);
 
+  /* Small text keeps a readable floor when the desktop root size shrinks */
+  --text-xs: max(0.75rem, 12px);
+  --text-sm: max(0.875rem, 13px);
+  --text-base: max(1rem, 15px);
+
   --radius-sm: 2px;
   --radius-md: 4px;
   --radius-lg: 8px;
@@ -174,7 +179,16 @@ html {
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
+/* Desktop scale: 14px root on laptop-width screens, growing to 16px at 1920px.
+   Every rem size follows it. Touch devices keep 16px so tap targets stay 44px. */
+@media (min-width: 1024px) and (pointer: fine) {
+  html {
+    font-size: clamp(87.5%, 37.5% + 0.5208vw, 100%);
+  }
+}
+
 body {
+  font-size: var(--text-base);
   line-height: 1.85;
   color: var(--text);
   background-color: var(--surface);
@@ -228,23 +242,23 @@ h6 {
 }
 
 .text-body {
-  font-size: 1rem;
+  font-size: var(--text-base);
   line-height: 1.85;
 }
 
 .text-small {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   line-height: 1.6;
 }
 
 .text-caption {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   line-height: 1.5;
 }
 
 .eyebrow {
   font-family: var(--font-display-latin), serif;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   line-height: 1.1;
@@ -272,11 +286,11 @@ h6 {
 }
 
 .bridal h1:not([style]) {
-  font-size: clamp(2.375rem, 4.4vw, 3.75rem);
+  font-size: clamp(2.375rem, 3.4vw, 3.75rem);
 }
 
 .bridal h2:not([style]) {
-  font-size: clamp(1.875rem, 2.8vw, 2.625rem);
+  font-size: clamp(1.875rem, 2.3vw, 2.625rem);
 }
 
 /* Service photo panels: a row that opens on hover/focus, stacked bands on phones */
@@ -388,7 +402,7 @@ h6 {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 44px;
+  min-height: 2.75rem;
   padding: 0.5rem 1.125rem;
   border-radius: 4px;
   border: 1px solid var(--journey-line);
@@ -415,7 +429,7 @@ h6 {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 44px;
+  min-height: 2.75rem;
   padding: 0.5rem 1.125rem;
   border-radius: 4px;
   border: 1px dashed var(--journey-line);

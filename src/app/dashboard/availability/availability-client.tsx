@@ -248,7 +248,7 @@ export function AvailabilityClient({
                   setError("");
                 }}
                 className={cn(
-                  "min-h-[36px] rounded-[2px] px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                  "min-h-9 rounded-[2px] px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
                   mode === "single"
                     ? "bg-text text-text-inverse font-semibold"
                     : "text-text-muted hover:text-text"
@@ -266,7 +266,7 @@ export function AvailabilityClient({
                   setError("");
                 }}
                 className={cn(
-                  "min-h-[36px] rounded-[2px] px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                  "min-h-9 rounded-[2px] px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
                   mode === "range"
                     ? "bg-text text-text-inverse font-semibold"
                     : "text-text-muted hover:text-text"
@@ -337,7 +337,7 @@ export function AvailabilityClient({
           <div className="mt-2 grid grid-cols-7 gap-1.5">
             {calendarCells.map((cell) => {
               if (!cell.day || !cell.dateStr) {
-                return <div key={cell.key} className="h-11 min-h-[44px]" />;
+                return <div key={cell.key} className="h-11 min-h-11" />;
               }
 
               const dateStr = cell.dateStr;
@@ -378,7 +378,7 @@ export function AvailabilityClient({
                   aria-pressed={isBooked}
                   aria-label={`${formatArabicDateString(dateStr)}${isBooked ? " - محجوز" : ""}`}
                   className={cn(
-                    "relative flex h-11 min-h-[44px] flex-col items-center justify-center rounded-[4px] border text-sm transition-colors cursor-pointer disabled:cursor-not-allowed select-none",
+                    "relative flex h-11 min-h-11 flex-col items-center justify-center rounded-[4px] border text-sm transition-colors cursor-pointer disabled:cursor-not-allowed select-none",
                     cellClass,
                     isToday && "ring-2 ring-ring ring-offset-2 ring-offset-surface"
                   )}

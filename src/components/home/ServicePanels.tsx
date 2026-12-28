@@ -12,7 +12,7 @@ export function ServicePanels({ counts, weddingDate }: ServicePanelsProps) {
   const query = weddingDate ? `?date=${encodeURIComponent(weddingDate)}` : "";
 
   return (
-    <div className="service-panels flex flex-col gap-1.5 lg:h-[min(72vh,620px)] lg:flex-row lg:gap-2">
+    <div className="service-panels flex flex-col gap-1.5 lg:h-[min(68vh,38.75rem)] lg:flex-row lg:gap-2">
       {FEATURED_CATEGORIES.map((category) => (
         <Link
           key={category.slug}

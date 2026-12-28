@@ -214,7 +214,7 @@ export function BrideJourney({ content, counts, weddingDate }: BrideJourneyProps
           <h2
             id="journey-heading"
             className="font-bold"
-            style={{ fontSize: "clamp(2.25rem, 4.6vw, 4.25rem)" }}
+            style={{ fontSize: "clamp(2.25rem, 3.4vw, 4.25rem)" }}
           >
             {content.title}
           </h2>
@@ -261,21 +261,21 @@ export function BrideJourney({ content, counts, weddingDate }: BrideJourneyProps
                   >
                     {stop.dualImages ? (
                       <>
-                        <LacePhoto image={stop.dualImages[0]} size="clamp(150px, 22vw, 290px)" className="z-10" />
+                        <LacePhoto image={stop.dualImages[0]} size="clamp(150px, 22vw, 18.125rem)" className="z-10" />
                         <LacePhoto
                           image={stop.dualImages[1]}
-                          size="clamp(150px, 22vw, 290px)"
+                          size="clamp(150px, 22vw, 18.125rem)"
                           className="-ms-9 mt-10 lg:-ms-20 lg:mt-28"
                         />
                       </>
                     ) : stop.image ? (
-                      <LacePhoto image={stop.image} size="clamp(260px, 33vw, 440px)" />
+                      <LacePhoto image={stop.image} size="clamp(260px, 33vw, 27.5rem)" />
                     ) : null}
                   </div>
                 </div>
 
                 <div className={cn(photoFirst ? "" : "md:order-1")}>
-                  <h3 className="font-invite font-bold" style={{ fontSize: "clamp(2rem, 3.6vw, 3.25rem)" }}>
+                  <h3 className="font-invite font-bold" style={{ fontSize: "clamp(2rem, 2.9vw, 3.25rem)" }}>
                     {stop.title}
                   </h3>
                   <p className="mt-1 max-w-[26em] text-lg">{stop.text}</p>

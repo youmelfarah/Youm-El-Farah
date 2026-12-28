@@ -313,7 +313,7 @@ export function ProviderReviewsSection({
               type="button"
               variant={viewer.existingReview ? "secondary" : "primary"}
               onClick={handleOpenReview}
-              className="min-h-[44px] gap-2"
+              className="min-h-11 gap-2"
             >
               {viewer.existingReview ? (
                 <>
@@ -389,7 +389,7 @@ export function ProviderReviewsSection({
                     key={opt.value}
                     href={buildPageHref(1, opt.value)}
                     className={cn(
-                      "inline-flex min-h-[36px] items-center rounded-[2px] px-3 py-1.5 text-xs font-medium transition-colors",
+                      "inline-flex min-h-9 items-center rounded-[2px] px-3 py-1.5 text-xs font-medium transition-colors",
                       active
                         ? "bg-text text-text-inverse"
                         : "text-text-muted hover:text-text hover:bg-surface-muted"
@@ -448,7 +448,7 @@ export function ProviderReviewsSection({
                         variant="ghost"
                         size="sm"
                         onClick={() => handleOpenReport(rev.id)}
-                        className="text-xs text-text-muted hover:text-danger gap-1 px-2 min-h-[36px]"
+                        className="text-xs text-text-muted hover:text-danger gap-1 px-2 min-h-9"
                         aria-label="إبلاغ عن التقييم"
                       >
                         <Flag className="h-3.5 w-3.5" weight="light" />

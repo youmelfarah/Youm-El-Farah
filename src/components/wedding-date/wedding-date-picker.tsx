@@ -102,7 +102,7 @@ export function WeddingDatePicker({
     <Button
       variant={variant === "transparent" ? "secondary" : "outline"}
       size="sm"
-      className={cn("min-h-[44px] gap-2 text-xs", className)}
+      className={cn("min-h-11 gap-2 text-xs", className)}
     >
       <CalendarHeart className="h-4 w-4" weight="light" />
       <span>اختاري يوم فرحك</span>
@@ -173,7 +173,7 @@ export function WeddingDatePicker({
                   variant="ghost"
                   size="sm"
                   onClick={handleClear}
-                  className="mt-4 text-xs text-danger hover:text-danger min-h-[44px]"
+                  className="mt-4 text-xs text-danger hover:text-danger min-h-11"
                 >
                   مسح التاريخ المحدد
                 </Button>

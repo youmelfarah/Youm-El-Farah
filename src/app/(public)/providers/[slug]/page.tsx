@@ -733,7 +733,7 @@ export default async function ProviderProfilePage({
                 asChild
                 variant="secondary"
                 size="sm"
-                className="min-h-[40px] gap-1.5"
+                className="min-h-10 gap-1.5"
               >
                 <a
                   href={provider.mapsUrl}
@@ -857,7 +857,7 @@ export default async function ProviderProfilePage({
                             asChild
                             variant="ghost"
                             size="sm"
-                            className="text-xs text-text-muted hover:text-text min-h-[44px]"
+                            className="text-xs text-text-muted hover:text-text min-h-11"
                           >
                             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                               واتساب

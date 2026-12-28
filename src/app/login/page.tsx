@@ -36,12 +36,12 @@ export default function LoginPage() {
         </div>
 
         <div className="flex flex-col justify-center px-5 pb-10 pt-4 sm:px-8 lg:min-h-[calc(100svh-4rem)] lg:py-8">
-          <div className="mx-auto w-full max-w-[480px]">
+          <div className="mx-auto w-full max-w-[30rem]">
             <h1 className="font-bold">{bride.title}</h1>
             <p className="mt-1 text-base text-text sm:text-lg">{bride.text}</p>
 
             <div className="mt-5">
-              <Suspense fallback={<div className="h-[52px]" />}>
+              <Suspense fallback={<div className="h-13" />}>
                 <GoogleSignIn />
               </Suspense>
             </div>
@@ -59,7 +59,7 @@ export default function LoginPage() {
                 {provider.joinPrompt}{" "}
                 <Link
                   href="/join"
-                  className="inline-flex min-h-[44px] items-center rounded-sm font-medium text-primary underline underline-offset-4 hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex min-h-11 items-center rounded-sm font-medium text-primary underline underline-offset-4 hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {provider.joinLink}
                 </Link>
@@ -67,10 +67,10 @@ export default function LoginPage() {
             </section>
 
             <div className="mt-3 flex justify-center gap-6 text-sm text-text-muted">
-              <Link href="/privacy" className="inline-flex min-h-[44px] items-center hover:text-text">
+              <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-text">
                 سياسة الخصوصية
               </Link>
-              <Link href="/terms" className="inline-flex min-h-[44px] items-center hover:text-text">
+              <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-text">
                 شروط الاستخدام
               </Link>
             </div>

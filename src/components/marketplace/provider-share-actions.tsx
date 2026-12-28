@@ -52,7 +52,7 @@ export function ProviderShareActions({
         asChild
         variant="ghost"
         size="sm"
-        className="text-xs gap-1.5 min-h-[40px]"
+        className="text-xs gap-1.5 min-h-10"
       >
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
           <WhatsappLogo className="h-4 w-4 text-success" weight="fill" />
@@ -65,7 +65,7 @@ export function ProviderShareActions({
         variant="ghost"
         size="sm"
         onClick={() => void handleCopy()}
-        className="text-xs gap-1.5 min-h-[40px]"
+        className="text-xs gap-1.5 min-h-10"
       >
         <Copy className="h-4 w-4 text-text-muted" weight="light" />
         <span>نسخ الرابط</span>
@@ -77,7 +77,7 @@ export function ProviderShareActions({
           variant="ghost"
           size="sm"
           onClick={() => void handleNativeShare()}
-          className="text-xs gap-1.5 min-h-[40px]"
+          className="text-xs gap-1.5 min-h-10"
         >
           <ShareNetwork className="h-4 w-4 text-accent-text" weight="light" />
           <span>مشاركة</span>

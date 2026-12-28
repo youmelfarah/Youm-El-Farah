@@ -60,6 +60,7 @@
   - التسميات العلوية اللاتينية (Eyebrows): تتبع واسع `tracking-[0.18em]` بالأحرف الكبيرة (Uppercase) فقط.
 
 ### مقياس الأحجام السلس (Fluid Type Scale with `clamp`):
+- **مقاس الديسكتوب:** من عرض 1024px مع ماوس، `1rem` = 14px وبيكبر لحد 16px عند عرض 1920px (في `globals.css`). اكتبي المقاسات بـ `rem` مش `px` عشان تتبعه.
 - **Display:** `clamp(2.75rem, 6vw, 5.5rem)`
 - **Heading 1:** `clamp(2.25rem, 4.5vw, 3.75rem)`
 - **Heading 2:** `clamp(1.75rem, 3.5vw, 2.75rem)`

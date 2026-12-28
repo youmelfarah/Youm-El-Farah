@@ -73,7 +73,7 @@ export function ProviderContactActions({
             variant="primary"
             size="lg"
             onClick={handleWhatsApp}
-            className="min-h-[44px] gap-2"
+            className="min-h-11 gap-2"
           >
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
               <WhatsappLogo className="h-5 w-5" weight="fill" />
@@ -87,7 +87,7 @@ export function ProviderContactActions({
           variant="secondary"
           size="lg"
           onClick={handleOpenLead}
-          className="min-h-[44px] gap-2"
+          className="min-h-11 gap-2"
         >
           <PaperPlaneTilt className="h-5 w-5" weight="light" />
           <span>اطلبي عرض سعر</span>
@@ -99,7 +99,7 @@ export function ProviderContactActions({
             variant="secondary"
             size="lg"
             onClick={handleCall}
-            className="min-h-[44px] gap-2"
+            className="min-h-11 gap-2"
           >
             <a href={`tel:${phoneDigits}`}>
               <PhoneCall className="h-5 w-5" weight="regular" />
@@ -117,7 +117,7 @@ export function ProviderContactActions({
               asChild
               variant="primary"
               onClick={handleWhatsApp}
-              className="flex-1 min-h-[44px] gap-1.5 text-xs"
+              className="flex-1 min-h-11 gap-1.5 text-xs"
             >
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                 <WhatsappLogo className="h-4 w-4" weight="fill" />
@@ -130,7 +130,7 @@ export function ProviderContactActions({
             type="button"
             variant="secondary"
             onClick={handleOpenLead}
-            className="flex-1 min-h-[44px] gap-1.5 text-xs"
+            className="flex-1 min-h-11 gap-1.5 text-xs"
           >
             <PaperPlaneTilt className="h-4 w-4" weight="light" />
             <span>اطلبي عرض سعر</span>
@@ -141,7 +141,7 @@ export function ProviderContactActions({
               asChild
               variant="secondary"
               onClick={handleCall}
-              className="min-h-[44px] gap-1.5 text-xs px-3"
+              className="min-h-11 gap-1.5 text-xs px-3"
               aria-label="اتصال هاتفي"
             >
               <a href={`tel:${phoneDigits}`}>

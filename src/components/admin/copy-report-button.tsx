@@ -39,7 +39,7 @@ export function CopyReportButton({
       variant="outline"
       size="sm"
       onClick={handleCopy}
-      className="min-h-[44px] gap-2 text-xs"
+      className="min-h-11 gap-2 text-xs"
     >
       {copied ? (
         <Check className="h-4 w-4 text-success" weight="bold" />

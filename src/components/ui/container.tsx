@@ -12,7 +12,7 @@ export function Container({
 }: ContainerProps) {
   const sizeClasses = {
     narrow: "max-w-4xl",
-    default: "max-w-[1280px]",
+    default: "max-w-[80rem]",
     wide: "max-w-7xl",
     full: "max-w-none",
   }[size];

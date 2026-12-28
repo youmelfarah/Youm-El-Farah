@@ -8,7 +8,7 @@ export const Switch = React.forwardRef<
   React.ElementRef<typeof SwitchPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof SwitchPrimitive.Root>
 >(({ className, ...props }, ref) => (
-  <span className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center">
+  <span className="inline-flex min-h-11 min-w-11 items-center justify-center">
     <SwitchPrimitive.Root
       className={cn(
         "peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border border-border bg-surface-muted transition-colors",
