@@ -25,8 +25,8 @@ export function HomeHero({ categories, weddingDate, daysLeft }: HomeHeroProps) {
 
   return (
     <section
-      data-theme="dark"
-      className="relative -mt-16 w-full overflow-hidden lg:min-h-[max(100svh,680px)] lg:grid lg:grid-cols-[1fr_42vw]"
+      data-theme="light"
+      className="relative bg-[#FDE4DA] -mt-16 w-full overflow-hidden lg:min-h-[max(100svh,680px)] lg:grid lg:grid-cols-[1fr_42vw]"
     >
       {/* Photo: top band on phones, full-height left side on desktop, clear of the header */}
       <div className="relative mt-16 h-[38svh] min-h-[260px] w-full lg:order-2 lg:h-auto">

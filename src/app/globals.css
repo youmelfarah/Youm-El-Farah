@@ -28,7 +28,7 @@
   --color-tint-blush: var(--tint-blush);
   --color-tint-peach: var(--tint-peach);
   --color-tint-mint: var(--tint-mint);
-  --color-tint-lilac: var(--tint-lilac);
+  --color-tint-sky: var(--tint-sky);
   --color-tint-butter: var(--tint-butter);
 
   --color-ring: var(--ring);
@@ -47,42 +47,42 @@
 
 :root,
 [data-theme="light"] {
-  --surface: #FFFBF8;
+  --surface: #FFFCF9;
   --surface-raised: #FFFFFF;
-  --surface-muted: #FDEBEE;
+  --surface-muted: #FDF0E9;
 
-  --border: #EAD9DE;
-  --border-strong: #9A7C86;
+  --border: #EEDFD5;
+  --border-strong: #8F7F75;
 
-  --text: #2B1633;
-  --text-muted: #6E5B73;
-  --text-inverse: #FFFBF8;
+  --text: #23352F;
+  --text-muted: #58675F;
+  --text-inverse: #FFFCF9;
 
-  --primary: #B23A5A;
-  --primary-hover: #96304C;
+  --primary: #B93555;
+  --primary-hover: #9B2944;
   --on-primary: #FFFFFF;
 
   --accent: #E0A526;
   --accent-text: #8A5F0A;
-  --accent-contrast: #2B1633;
+  --accent-contrast: #23352F;
   --accent-hover: #C8901A;
 
-  --tint-blush: #FDEBEE;
-  --tint-peach: #FFE9DB;
-  --tint-mint: #DDF1E8;
-  --tint-lilac: #ECE5F8;
-  --tint-butter: #FFF0C2;
+  --tint-blush: #FDE6E3;
+  --tint-peach: #FFE3D3;
+  --tint-mint: #DFF0E4;
+  --tint-sky: #DDEFF1;
+  --tint-butter: #FFF0C9;
 
-  --ring: #B23A5A;
+  --ring: #B93555;
 
   --danger: #A4372D;
-  --danger-muted: #FDEBEE;
-  --success: #3F7D6B;
-  --success-muted: #DDF1E8;
+  --danger-muted: #FDE6E3;
+  --success: #2F6B58;
+  --success-muted: #DFF0E4;
   --warning: #B7832F;
-  --warning-muted: #FFF0C2;
+  --warning-muted: #FFF0C9;
 
-  --shadow-popover: 0 4px 20px -2px rgba(43, 22, 51, 0.08), 0 2px 6px -1px rgba(43, 22, 51, 0.04);
+  --shadow-popover: 0 4px 20px -2px rgba(35, 53, 47, 0.08), 0 2px 6px -1px rgba(35, 53, 47, 0.04);
   color-scheme: light;
 
   --color-surface: var(--surface);
@@ -110,36 +110,36 @@
 }
 
 [data-theme="dark"] {
-  --surface: #2B1633;
-  --surface-raised: #3A2045;
-  --surface-muted: #3A2045;
+  --surface: #1F4A42;
+  --surface-raised: #2A5A51;
+  --surface-muted: #2A5A51;
 
-  --border: #5A3A66;
-  --border-strong: #8C6C98;
+  --border: #3F6F65;
+  --border-strong: #7FA79D;
 
-  --text: #FFFBF8;
-  --text-muted: #E9D9EE;
-  --text-inverse: #2B1633;
+  --text: #FFFCF9;
+  --text-muted: #D6E6DF;
+  --text-inverse: #1F4A42;
 
-  --primary: #FFFBF8;
-  --primary-hover: #FDEBEE;
-  --on-primary: #2B1633;
+  --primary: #FFFCF9;
+  --primary-hover: #FDE6E3;
+  --on-primary: #1F4A42;
 
-  --accent: #F2B84B;
-  --accent-text: #F2B84B;
-  --accent-contrast: #2B1633;
-  --accent-hover: #F6C86E;
+  --accent: #F5C76B;
+  --accent-text: #F5C76B;
+  --accent-contrast: #1F4A42;
+  --accent-hover: #F8D68F;
 
-  --ring: #F2B84B;
+  --ring: #F5C76B;
 
-  --danger: #F59E96;
-  --danger-muted: #4E2334;
-  --success: #8CD4B8;
-  --success-muted: #24453E;
+  --danger: #FFB8AE;
+  --danger-muted: #5A3A35;
+  --success: #A5E3C8;
+  --success-muted: #285F4E;
   --warning: #F5C76B;
-  --warning-muted: #4A3828;
+  --warning-muted: #5A4A25;
 
-  --shadow-popover: 0 4px 20px -2px rgba(18, 8, 24, 0.4), 0 2px 6px -1px rgba(18, 8, 24, 0.2);
+  --shadow-popover: 0 4px 20px -2px rgba(10, 28, 24, 0.4), 0 2px 6px -1px rgba(10, 28, 24, 0.2);
   color-scheme: dark;
   background-color: var(--surface);
   color: var(--text);
@@ -303,52 +303,49 @@ h6 {
 }
 
 /* ─── Bride's Journey Section Tone Palette & Tokens ───────────────────────── */
+/* dawn */
 .journey-tone-0 {
-  --journey-bg: #F8E3E5;
-  --journey-text: #2B1633;
-  --journey-line: #B23A5A;
-  --journey-muted: #6E5B73;
-  --journey-orb: #F2896B;
+  --journey-bg: #FDE4DA;
+  --journey-text: #23352F;
+  --journey-line: #B93555;
+  --journey-muted: #58503F;
+  --journey-orb: #F58E73;
 }
 
+/* daylight */
 .journey-tone-1 {
-  --journey-bg: #FFE9DB;
-  --journey-text: #2B1633;
-  --journey-line: #B23A5A;
-  --journey-muted: #6E5B73;
-  --journey-orb: #F2B84B;
+  --journey-bg: #DDEFF1;
+  --journey-text: #23352F;
+  --journey-line: #B93555;
+  --journey-muted: #4C605D;
+  --journey-orb: #FFC94F;
 }
 
+/* golden hour */
 .journey-tone-2 {
-  --journey-bg: #FFFBF8;
-  --journey-text: #2B1633;
-  --journey-line: #B23A5A;
-  --journey-muted: #6E5B73;
-  --journey-orb: #F2B84B;
+  --journey-bg: #FFE3A6;
+  --journey-text: #23352F;
+  --journey-line: #A83A45;
+  --journey-muted: #5C5236;
+  --journey-orb: #F79A4B;
 }
 
+/* sunset */
 .journey-tone-3 {
-  --journey-bg: #F7D3A6;
-  --journey-text: #2B1633;
-  --journey-line: #8A3B2A;
-  --journey-muted: #5A3A2A;
-  --journey-orb: #F2896B;
+  --journey-bg: #F8B7A0;
+  --journey-text: #23352F;
+  --journey-line: #8C2A42;
+  --journey-muted: #4F3A33;
+  --journey-orb: #EF6F57;
 }
 
+/* night */
 .journey-tone-4 {
-  --journey-bg: #4A2459;
-  --journey-text: #FFFBF8;
-  --journey-line: #F2B84B;
-  --journey-muted: #E9D9EE;
-  --journey-orb: #F2B84B;
-}
-
-.journey-tone-5 {
-  --journey-bg: #1F1030;
-  --journey-text: #FFFBF8;
-  --journey-line: #F2B84B;
-  --journey-muted: #E9D9EE;
-  --journey-orb: #FFFBF8;
+  --journey-bg: #1D4654;
+  --journey-text: #FFFCF9;
+  --journey-line: #F5C76B;
+  --journey-muted: #D5E5E8;
+  --journey-orb: #FFF3D0;
 }
 
 .journey-section {
@@ -403,15 +400,50 @@ h6 {
   cursor: default;
 }
 
-.journey-photo-grade img {
-  filter: saturate(0.92) contrast(1.03) sepia(0.1);
+.journey-orb {
+  position: absolute;
+  left: clamp(-34px, 2.5vw, 44px);
+  width: clamp(72px, 9vw, 132px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--journey-orb);
+  transition: top 1.6s var(--ease-editorial), background-color 1.4s var(--ease-editorial);
+}
+
+.journey-road {
+  stroke-width: 26px;
+}
+
+@media (min-width: 768px) {
+  .journey-road {
+    stroke-width: 52px;
+  }
+}
+
+.journey-stop-photo {
+  transform: scale(0.94);
+  transition: transform 0.9s var(--ease-editorial);
+}
+
+.journey-stop-photo.is-active {
+  transform: none;
+}
+
+.journey-lace {
+  transform: rotate(-24deg);
+  transition: transform 1.8s var(--ease-editorial);
+}
+
+.is-active .journey-lace {
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
 
   .journey-section,
   .journey-chip,
-  .journey-circle-box {
+  .journey-stop-photo,
+  .journey-lace {
     transition: none !important;
     transform: none !important;
   }

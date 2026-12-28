@@ -128,7 +128,7 @@ const lightColorTokens = [
   { name: "tint-blush", value: "var(--tint-blush)", desc: "تظليل وردي ناعم للأقسام" },
   { name: "tint-peach", value: "var(--tint-peach)", desc: "تظليل خوخي دافئ للأقسام" },
   { name: "tint-mint", value: "var(--tint-mint)", desc: "تظليل نعناعي لشارات التوفر" },
-  { name: "tint-lilac", value: "var(--tint-lilac)", desc: "تظليل لافندر ناعم للشارات" },
+  { name: "tint-sky", value: "var(--tint-sky)", desc: "تظليل سماوي هادي للشارات" },
   { name: "tint-butter", value: "var(--tint-butter)", desc: "تظليل زبدي دافئ" },
 ];
 

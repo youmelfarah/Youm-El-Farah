@@ -58,7 +58,7 @@ void main() {
   float lace = max(max(flower * 0.9, border), inner * 0.7);
   alpha = mix(alpha, max(0.18 + 0.12 * net, lace), band);
 
-  vec3 shade = mix(vec3(0.80, 0.71, 0.77), vec3(1.0, 0.985, 0.965), clamp(fold * 1.3 + 0.25 + lace * band, 0.0, 1.0));
+  vec3 shade = mix(vec3(0.93, 0.80, 0.76), vec3(1.0, 0.985, 0.965), clamp(fold * 1.3 + 0.25 + lace * band, 0.0, 1.0));
   alpha = clamp(alpha, 0.0, 0.94);
   gl_FragColor = vec4(shade * alpha, alpha);
 }`;

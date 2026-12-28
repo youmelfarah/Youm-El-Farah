@@ -46,7 +46,7 @@ export function HomeSearchCard({
     <form
       onSubmit={handleSubmit}
       data-theme="light"
-      className="w-full rounded-[4px] bg-surface p-4 text-text sm:p-5"
+      className="w-full rounded-[4px] bg-surface-raised p-4 text-text sm:p-5"
       aria-label="البحث عن خدمات ومقدمي الأفراح"
     >
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-12 sm:items-end">

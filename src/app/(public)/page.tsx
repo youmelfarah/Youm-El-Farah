@@ -204,7 +204,7 @@ export default async function HomePage(props: HomePageProps = {}) {
         dangerouslySetInnerHTML={{ __html: safeJsonLdString(jsonLd) }}
       />
 
-      <PublicHeader variant="transparent" initialWeddingDate={weddingDate} />
+      <PublicHeader variant="transparent" over="light" initialWeddingDate={weddingDate} />
 
       <HomeHero
         categories={categoriesWithProviders.map((c) => ({
@@ -215,6 +215,9 @@ export default async function HomePage(props: HomePageProps = {}) {
         weddingDate={weddingDate}
         daysLeft={weddingDate ? daysUntil(weddingDate) : null}
       />
+
+      {/* The wedding day, dawn to night */}
+      <JourneySection weddingDate={weddingDate} />
 
       {/* Services */}
       <section className="py-16 lg:py-28">
@@ -325,9 +328,6 @@ export default async function HomePage(props: HomePageProps = {}) {
         </Container>
       </section>
 
-      {/* The wedding day, dawn to night */}
-      <JourneySection weddingDate={weddingDate} />
-
       {/* Service providers */}
       <section data-theme="dark" className="relative overflow-hidden">
         <Image
@@ -337,7 +337,7 @@ export default async function HomePage(props: HomePageProps = {}) {
           sizes="100vw"
           className="object-cover object-[50%_70%]"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-[#2B1633]/80" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[#1B3A34]/75" />
         <Container className="relative py-20 lg:py-36">
           <h2 className="max-w-[14em] font-bold" style={H2_STYLE}>
             {homeContent.forProviders.title}

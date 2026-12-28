@@ -38,7 +38,7 @@ const arefRuqaa = Aref_Ruqaa({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#FFFBF8",
+  themeColor: "#FFFCF9",
   width: "device-width",
   initialScale: 1,
 };

@@ -38,11 +38,14 @@ import { cn } from "@/lib/cn";
 export interface PublicHeaderProps {
   variant?: "solid" | "transparent";
   initialWeddingDate?: string | null;
+  /** What the transparent header sits on before scrolling */
+  over?: "light" | "dark";
 }
 
 export function PublicHeader({
   variant = "solid",
   initialWeddingDate: _initialWeddingDate,
+  over = "dark",
 }: PublicHeaderProps) {
   const pathname = usePathname();
   const router = useRouter();
@@ -82,7 +85,7 @@ export function PublicHeader({
 
   return (
     <header
-      data-theme={overHero ? "dark" : "light"}
+      data-theme={overHero ? over : "light"}
       style={overHero ? { backgroundColor: "transparent" } : undefined}
       className={cn(
         "bridal sticky top-0 z-40 w-full border-b text-text transition-colors duration-200",
