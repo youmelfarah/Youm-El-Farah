@@ -813,7 +813,14 @@ export default async function ProviderProfilePage({
                 description="الباقات والأسعار زي ما صاحب الخدمة كاتبها."
               />
 
-              <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div
+                className={cn(
+                  "mt-8 grid grid-cols-1 gap-6",
+                  provider.offers.length === 1 && "max-w-xl",
+                  provider.offers.length === 2 && "md:grid-cols-2",
+                  provider.offers.length > 2 && "md:grid-cols-2 lg:grid-cols-3"
+                )}
+              >
                 {provider.offers.map((offer) => (
                   <div
                     key={offer.id}
@@ -828,7 +835,7 @@ export default async function ProviderProfilePage({
                       </div>
 
                       {offer.description && (
-                        <p className="mt-2 text-xs text-text-muted leading-relaxed whitespace-pre-line">
+                        <p className="mt-2 text-sm text-text-muted leading-relaxed whitespace-pre-line">
                           {offer.description}
                         </p>
                       )}

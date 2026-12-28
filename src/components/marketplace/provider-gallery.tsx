@@ -45,9 +45,33 @@ function isFacebookUrl(url: string): boolean {
   return /facebook\.com|fb\.watch/i.test(url);
 }
 
+const MAX_TILES = 5;
+
+/**
+ * Mosaic tile spans on a 4x2 grid (2 columns on phones). Every count fills the
+ * grid: 5 = large + 4 squares, 4 = large + wide + 2 squares, 3 = large + 2 wide,
+ * 2 = two large, 1 = a single landscape photo.
+ */
+function tileClass(index: number, total: number): string {
+  if (total === 1) return "aspect-[3/2]";
+  const large = "md:col-span-2 md:row-span-2 md:aspect-auto";
+  const wide = "aspect-square md:col-span-2 md:aspect-auto";
+  const square = "aspect-square md:aspect-auto";
+
+  if (index === 0) {
+    // An odd total needs a full-width first photo on phones to leave no gap
+    return cn(large, total % 2 === 1 ? "col-span-2 aspect-[4/3]" : "aspect-square");
+  }
+  if (total === 2) return cn("aspect-square", large);
+  if (total === 3 || (total === 4 && index === 1)) return wide;
+  return square;
+}
+
 export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
   const images = React.useMemo(() => media.filter((m) => m.type === "IMAGE"), [media]);
   const videos = React.useMemo(() => media.filter((m) => m.type === "VIDEO"), [media]);
+
+  const shown = images.slice(0, MAX_TILES);
 
   // Lightbox state
   const [activeImageIndex, setActiveImageIndex] = React.useState<number | null>(null);
@@ -128,49 +152,66 @@ export function ProviderGallery({ media, providerName }: ProviderGalleryProps) {
 
   return (
     <div className="flex flex-col gap-10">
-      {/* 1. EDITORIAL PHOTOS GRID */}
+      {/* 1. PHOTO MOSAIC */}
       {images.length > 0 && (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-          {images.map((item, idx) => {
-            // Asymmetric editorial spans: first item spans 2 on tablet+
-            const isFeatured = idx === 0 || idx === 7;
+        <div>
+          <div
+            className={cn(
+              "grid gap-2 sm:gap-3",
+              shown.length === 1
+                ? "max-w-3xl grid-cols-1"
+                : "grid-cols-2 md:aspect-[2/1] md:grid-cols-4 md:grid-rows-2"
+            )}
+          >
+            {shown.map((item, idx) => {
+              const isLarge = idx === 0 || shown.length === 2;
 
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => handleOpenLightbox(idx)}
-                className={cn(
-                  "group relative block w-full overflow-hidden rounded-[2px] bg-surface-muted text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer",
-                  isFeatured
-                    ? "col-span-2 row-span-2 aspect-square"
-                    : "aspect-[4/5]"
-                )}
-                aria-label={`عرض الصورة ${idx + 1} من ${images.length}: ${item.caption || providerName}`}
-              >
-                <CloudinaryImage
-                  publicId={item.cloudinaryPublicId}
-                  src={item.url}
-                  alt={item.caption || `${providerName} - صورة ${idx + 1}`}
-                  aspectRatio="auto"
-                  containerClassName="absolute inset-0 h-full w-full"
-                  sizes={
-                    isFeatured
-                      ? "(max-width: 768px) 100vw, 50vw"
-                      : "(max-width: 768px) 50vw, 25vw"
-                  }
-                  className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transform-none"
-                />
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleOpenLightbox(idx)}
+                  className={cn(
+                    "group relative block w-full overflow-hidden rounded-[2px] bg-surface-muted text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer",
+                    tileClass(idx, shown.length)
+                  )}
+                  aria-label={`عرض الصورة ${idx + 1} من ${images.length}: ${item.caption || providerName}`}
+                >
+                  <CloudinaryImage
+                    publicId={item.cloudinaryPublicId}
+                    src={item.url}
+                    alt={item.caption || `${providerName} - صورة ${idx + 1}`}
+                    aspectRatio="auto"
+                    containerClassName="absolute inset-0 h-full w-full"
+                    sizes={
+                      isLarge
+                        ? "(max-width: 768px) 100vw, 50vw"
+                        : "(max-width: 768px) 50vw, 25vw"
+                    }
+                    className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transform-none"
+                  />
 
-                {/* Subtle Hover Gradient & Caption */}
-                <div className="absolute inset-0 bg-gradient-to-t from-text/75 via-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100 flex items-end p-3">
-                  <span className="text-xs text-text-inverse truncate drop-shadow-xs">
-                    {item.caption || "تكبير الصورة"}
-                  </span>
-                </div>
-              </button>
-            );
-          })}
+                  {/* Subtle Hover Gradient & Caption */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-text/75 via-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100 flex items-end p-3">
+                    <span className="text-xs text-text-inverse truncate drop-shadow-xs">
+                      {item.caption || "تكبير الصورة"}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+          {images.length > MAX_TILES && (
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => handleOpenLightbox(0)}
+              className="mt-4 gap-2"
+            >
+              <Images className="h-5 w-5" weight="light" aria-hidden="true" />
+              عرض كل الصور ({images.length})
+            </Button>
+          )}
         </div>
       )}
 
