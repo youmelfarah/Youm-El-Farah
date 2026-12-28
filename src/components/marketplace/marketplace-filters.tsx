@@ -221,7 +221,8 @@ export function MarketplaceFilters({
       <div className="mt-6 hidden rounded-[4px] bg-surface-muted p-5 lg:block">
         {renderForm(
           "bar",
-          "grid grid-cols-[1.25fr_1fr_1.35fr_1.15fr_auto] items-end gap-3"
+          // Row 1: name, district, date. Row 2: price range, submit
+          "grid grid-cols-3 items-end gap-x-3 gap-y-4 [&>fieldset]:col-span-2"
         )}
       </div>
 

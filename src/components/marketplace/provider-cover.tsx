@@ -43,9 +43,9 @@ const CATEGORY_ICONS: Record<string, Icon> = {
 
 const TONES = 5;
 const LAYOUTS = [
-  { name: "items-end justify-start text-start", icon: "-top-[8%] -left-[6%] h-[82%] -rotate-6", lace: false },
-  { name: "items-start justify-start pt-16 text-start", icon: "-bottom-[14%] -left-[4%] h-[92%] rotate-6", lace: false },
-  { name: "items-center justify-start text-start", icon: "bottom-[8%] left-[13%] h-[52%]", lace: true },
+  { icon: "h-[68%] -rotate-6", lace: false },
+  { icon: "h-[68%] rotate-6", lace: false },
+  { icon: "h-[56%]", lace: true },
 ] as const;
 
 function hash(value: string): number {
@@ -56,18 +56,17 @@ function hash(value: string): number {
 
 export interface ProviderCoverProps {
   slug: string;
-  name: string;
   categorySlug?: string | null;
   /** Position in a short list, so neighbours never share a colour or layout */
   index?: number;
 }
 
 /**
- * Stand-in for a provider with no cover photo: their name set like a printed
- * card. The trade picks the drawing; colour and layout come from the list
+ * Stand-in for a provider with no cover photo: a drawing of their trade on a
+ * flat tint (the card prints the name underneath). The category picks the drawing; colour and layout come from the list
  * position when given, otherwise from the provider's slug.
  */
-export function ProviderCover({ slug, name, categorySlug, index }: ProviderCoverProps) {
+export function ProviderCover({ slug, categorySlug, index }: ProviderCoverProps) {
   const h = hash(slug);
   const tone = (index ?? h) % TONES;
   const layout =
@@ -77,13 +76,10 @@ export function ProviderCover({ slug, name, categorySlug, index }: ProviderCover
   return (
     <div
       aria-hidden="true"
-      className={cn("provider-cover absolute inset-0 flex select-none overflow-hidden p-6", `cover-tone-${tone}`, layout.name)}
+      className={cn("provider-cover absolute inset-0 flex select-none items-center justify-center overflow-hidden", `cover-tone-${tone}`)}
     >
       {layout.lace && <LaceEdge className="absolute inset-y-0 left-0 text-surface-raised" />}
-      <Drawing weight="fill" className={cn("provider-cover-drawing absolute aspect-square w-auto", layout.icon)} />
-      <span className="relative line-clamp-3 max-w-[62%] font-invite text-[2rem] font-bold leading-snug">
-        {name}
-      </span>
+      <Drawing weight="fill" className={cn("provider-cover-drawing relative aspect-square w-auto", layout.icon)} />
     </div>
   );
 }
