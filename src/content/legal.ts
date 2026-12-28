@@ -10,7 +10,7 @@ export const legalNotice = "مسودة أولية — يجب مراجعتها ق
 export const privacyContent = {
   lastUpdated: "26 نوفمبر 2026",
   seo: {
-    title: "سياسة الخصوصية | يوم الفرح",
+    title: "سياسة الخصوصية",
     description: "سياسة الخصوصية لمنصة يوم الفرح، توضح بوضوح ما نجمعه من بيانات وكيفية حمايتها وعدم مشاركتها مع أي طرف ثالث.",
   },
   hero: {
@@ -64,7 +64,7 @@ export const privacyContent = {
 export const termsContent = {
   lastUpdated: "16 نوفمبر 2026",
   seo: {
-    title: "شروط الاستخدام | يوم الفرح",
+    title: "شروط الاستخدام",
     description: "شروط الاستخدام لمنصة يوم الفرح، تحدد العلاقة بين المنصة ومقدمي الخدمات والزوار بكل شفافية ووضوح.",
   },
   hero: {

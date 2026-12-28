@@ -35,21 +35,21 @@ export const FEATURED_CATEGORIES: readonly FeaturedCategory[] = [
   },
   {
     slug: "photographer",
-    label: "المصورين",
+    label: "مصور فوتوغرافي",
     subtitle: "توثيق أجمل لحظات فرحك بعدسة محترفة",
     image: "/images/hero-wheel/photographers.webp",
     focus: "45% 50%",
   },
   {
     slug: "makeup-artist",
-    label: "الميكب أرتيست",
+    label: "ميك أب أرتيست",
     subtitle: "إطلالة عروسة ساحرة ومميزة في يومك",
     image: "/images/home/makeup.webp",
     focus: "50% 40%",
   },
   {
     slug: "decorations",
-    label: "ديكوريشنز",
+    label: "الديكورات",
     subtitle: "كوشة وزهور وتنسيق قاعات بذوق رفيع",
     image: "/images/home/kosha-white.webp",
     focus: "50% 50%",
@@ -58,7 +58,8 @@ export const FEATURED_CATEGORIES: readonly FeaturedCategory[] = [
 
 export const homeContent = {
   seo: {
-    title: "يوم الفرح | دليل خدمات الأفراح في بني سويف",
+    // The root layout adds "| يوم الفرح"
+    title: "دليل خدمات الأفراح في بني سويف",
     description:
       "قاعات وتصوير وميك أب وتجهيزات، كلها من بني سويف. شوفي المتاح في يوم فرحك، وقارني الأعمال والأسعار، وكلمي مقدم الخدمة مباشرة على واتساب.",
   },

@@ -806,7 +806,7 @@ export default async function ProviderProfilePage({
             <Container>
               <SectionHeading
                 title="العروض والباقات المتاحة"
-                description="قائمة بالباقات والخدمات التي يقدمها مقدم الخدمة مع تفاصيل الأسعار المعلنة."
+                description="الباقات والأسعار زي ما صاحب الخدمة كاتبها."
               />
 
               <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -878,7 +878,7 @@ export default async function ProviderProfilePage({
           <Container>
             <SectionHeading
               title="معرض الأعمال والمناسبات"
-              description="أبرز الصور والفيديوهات من واقع حفلات ومناسبات سابقة نُفّذت للعرائس."
+              description="صور وفيديوهات من شغل حقيقي قبل كده."
             />
 
             <div className="mt-8">
@@ -893,7 +893,7 @@ export default async function ProviderProfilePage({
             <div className="max-w-2xl">
               <SectionHeading
                 title="جدول التوافر والمواعيد"
-                description="استعرضي المواعيد المحجوزة والمتاحة خلال الأشهر الـ 12 القادمة. انقري على يوم فرحكِ للتأكد من التوافر وبدء التواصل."
+                description="اختاري يوم فرحك واعرفي إذا كان فاضي، وبعدين كلميه للتأكيد."
               />
 
               <div className="mt-8">
@@ -916,16 +916,12 @@ export default async function ProviderProfilePage({
               <div className="max-w-xl">
                 <SectionHeading
                   title="مواعيد العمل"
-                  description="أوقات الاستقبال والتواصل الأسبوعية لمقدم الخدمة."
+                  description="المواعيد اللي تقدري تكلميهم فيها."
                 />
                 <div className="mt-6 divide-y divide-border rounded-[4px] border border-border bg-surface-raised">
                   {WEEKDAY_KEYS.map((day) => {
                     const slot = openingHours[day];
-                    let bodySectionIdx = 0;
-  const nextSectionBg = () =>
-    bodySectionIdx++ % 2 === 0 ? "bg-surface" : "bg-tint-blush";
-
-  return (
+                    return (
                       <div
                         key={day}
                         className="flex items-center justify-between gap-4 px-5 py-3 text-sm"
@@ -960,7 +956,7 @@ export default async function ProviderProfilePage({
               <div className="max-w-3xl space-y-6">
                 <SectionHeading
                   title="الأسئلة الشائعة"
-                  description="أبرز الإجابات حول تفاصيل الخدمة والحجز."
+                  description="إجابات على أكتر الأسئلة عن الخدمة والحجز."
                 />
                 <ProviderFaqsAccordion faqs={faqs} />
               </div>

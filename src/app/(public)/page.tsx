@@ -37,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
       canonical: `${baseUrl}/`,
     },
     openGraph: {
-      title: homeContent.seo.title,
+      title: `${brand.name.ar} | ${homeContent.seo.title}`,
       description: homeContent.seo.description,
       url: `${baseUrl}/`,
       siteName: brand.name.ar,
