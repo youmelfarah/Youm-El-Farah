@@ -18,7 +18,7 @@ export function ServicePanels({ counts, weddingDate }: ServicePanelsProps) {
   );
 
   return (
-    <div className="service-panels flex flex-col gap-1.5 lg:h-[min(68vh,38.75rem)] lg:flex-row lg:gap-2">
+    <div className="service-panels grid grid-cols-2 gap-1.5 px-5 sm:px-8 lg:flex lg:px-0 lg:h-[min(68vh,38.75rem)] lg:flex-row lg:gap-2">
       {panels.map((category) => {
         const empty = !counts[category.slug];
         return (
@@ -26,8 +26,8 @@ export function ServicePanels({ counts, weddingDate }: ServicePanelsProps) {
             key={category.slug}
             href={`/services/${category.slug}${query}`}
             className={cn(
-              "service-panel relative block overflow-hidden bg-surface-muted text-white focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-white",
-              empty ? "service-panel-empty min-h-20 sm:min-h-24" : "min-h-[116px] sm:min-h-[150px]"
+              "service-panel relative block overflow-hidden rounded-[4px] bg-surface-muted last:odd:col-span-2 lg:rounded-none text-white focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-white",
+              "h-44 lg:h-auto", empty ? "service-panel-empty lg:min-h-24" : "lg:min-h-[150px]"
             )}
           >
             <Image
@@ -41,18 +41,18 @@ export function ServicePanels({ counts, weddingDate }: ServicePanelsProps) {
             {/* Dark scrim for legibility */}
             <span
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-l from-scrim/80 to-scrim/5 lg:bg-gradient-to-t lg:from-scrim/85 lg:via-scrim/20 lg:to-transparent"
+              className="absolute inset-0 bg-gradient-to-t from-scrim/85 to-scrim/10 lg:from-scrim/85 lg:via-scrim/20 lg:to-transparent"
             />
             <span
               className={cn(
-                "absolute inset-0 flex flex-col justify-center lg:justify-end",
-                empty ? "px-5 py-2 lg:px-3.5 lg:py-6" : "p-5 lg:p-6"
+                "absolute inset-0 flex flex-col justify-end",
+                empty ? "p-3 lg:px-3.5 lg:py-6" : "p-3 lg:p-6"
               )}
             >
               <span
                 className={cn(
                   "font-semibold leading-normal",
-                  empty ? "text-lg" : "text-2xl"
+                  empty ? "text-base lg:text-lg" : "text-base lg:text-2xl"
                 )}
               >
                 {category.label}

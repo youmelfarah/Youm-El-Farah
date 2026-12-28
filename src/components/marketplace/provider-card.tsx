@@ -42,24 +42,24 @@ export function ProviderCard({
             providerId={provider.id}
             initialFavorited={initialFavorited}
             variant="card"
-            className="absolute top-3 start-3 z-10"
+            className="absolute top-1 start-1 z-10 h-8 w-8 after:absolute after:-inset-1.5 sm:top-3 sm:start-3 sm:h-11 sm:w-11"
           />
         </React.Suspense>
       )}
 
       <Link
         href={`/providers/${provider.slug}`}
-        className="flex flex-1 flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-surface"
+        className="flex flex-1 flex-row gap-3 sm:flex-col sm:gap-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-surface"
       >
-      {/* 4:3 Cover Image Frame with Hover Zoom */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-surface-muted">
+      {/* A compact row on phones, a 4:3 cover above the text from sm up */}
+      <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-[4px] bg-surface-muted sm:aspect-[4/3] sm:h-auto sm:w-full sm:rounded-[2px]">
         {hasValidImage ? (
           <Image
             src={provider.coverUrl!}
             alt={provider.name}
             fill
             priority={priority}
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            sizes="(max-width: 640px) 96px, (max-width: 1024px) 50vw, 33vw"
             onError={() => setImgError(true)}
             className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transform-none"
           />
@@ -72,17 +72,17 @@ export function ProviderCard({
         )}
       </div>
 
-      <div className="flex flex-1 flex-col pt-4">
+      <div className="flex min-w-0 flex-1 flex-col justify-center sm:justify-start sm:pt-4">
         <h3
-          className="line-clamp-2 text-xl font-semibold text-text transition-colors group-hover:text-primary"
+          className="line-clamp-2 text-base font-semibold text-text sm:text-xl transition-colors group-hover:text-primary"
         >
           {provider.name}
         </h3>
-        <p className="mt-0.5 text-text-muted">
+        <p className="text-sm text-text-muted sm:mt-0.5 sm:text-base">
           {provider.primaryCategory && `${provider.primaryCategory.nameAr}، `}
           {districtLabel}
         </p>
-        <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-3">
+        <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3 text-sm sm:mt-1.5 sm:text-base">
           <p className="text-text">
             {provider.minPrice !== null ? (
               <>

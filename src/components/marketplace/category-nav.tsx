@@ -62,7 +62,7 @@ export function CategoryNav({ categories, activeCategorySlug, searchParams = {} 
     <nav aria-label="أقسام الخدمات" className="flex items-center gap-x-5 lg:gap-x-9">
       <ul
         ref={stripRef}
-        className="-ms-5 flex min-w-0 list-none gap-x-7 overflow-x-auto py-1 ps-5 [scrollbar-width:none] sm:-ms-8 sm:ps-8 lg:ms-0 lg:gap-x-9 lg:ps-0 [&::-webkit-scrollbar]:hidden"
+        className="-ms-5 flex min-w-0 list-none gap-x-7 overflow-x-auto py-1 ps-5 [scrollbar-width:none] sm:-ms-8 sm:ps-8 max-lg:[mask-image:linear-gradient(to_right,transparent,black_2rem)] lg:ms-0 lg:gap-x-9 lg:ps-0 [&::-webkit-scrollbar]:hidden"
       >
         {items.map((item) => (
           <li key={item.id} className="shrink-0">

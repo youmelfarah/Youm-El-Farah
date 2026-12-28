@@ -315,11 +315,35 @@ h1:not([style], .text-base, .text-lg, .text-xl) {
 
 /* ─── Public site: larger titles ──────────────────────────────────────────── */
 .bridal h1:not([style], .text-base, .text-lg, .text-xl) {
-  font-size: clamp(2.375rem, 3.4vw, 3.75rem);
+  font-size: clamp(1.75rem, 8vw, 2.375rem);
+}
+
+@media (min-width: 640px) {
+  .bridal h1:not([style], .text-base, .text-lg, .text-xl) {
+    font-size: clamp(2.375rem, 3.4vw, 3.75rem);
+  }
 }
 
 .bridal h2:not([style], .text-base, .text-lg, .text-xl) {
-  font-size: clamp(2.125rem, 2.6vw, 2.75rem);
+  font-size: clamp(1.75rem, 2.6vw + 1rem, 2.75rem);
+}
+
+/* Phones: one step down on the type scale, so a screen holds more than a headline.
+   Unlayered on purpose, to win over the utility classes. */
+@media (max-width: 639px) {
+  .bridal .text-lg {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .bridal .text-xl {
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+
+  .bridal .text-2xl {
+    font-size: 1.25rem;
+  }
 }
 
 /* Service photo panels: a row that opens on hover/focus, stacked bands on phones */
@@ -469,6 +493,7 @@ h1:not([style], .text-base, .text-lg, .text-xl) {
 }
 
 .journey-orb {
+  display: none;
   position: absolute;
   left: clamp(-40px, calc(6vw - 62px), 44px);
   width: clamp(64px, 9vw, 132px);
@@ -479,12 +504,16 @@ h1:not([style], .text-base, .text-lg, .text-xl) {
 }
 
 .journey-road {
-  stroke-width: 26px;
+  stroke-width: 28px;
 }
 
 @media (min-width: 768px) {
   .journey-road {
     stroke-width: 52px;
+  }
+
+  .journey-orb {
+    display: block;
   }
 }
 

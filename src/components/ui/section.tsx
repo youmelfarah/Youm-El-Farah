@@ -19,7 +19,7 @@ export function Section({
 }: SectionProps) {
   const resolvedTheme = (props["data-theme"] as "light" | "dark" | undefined) ?? theme;
   const spacingClasses = {
-    default: "py-16 sm:py-24 lg:py-36",
+    default: "py-10 sm:py-24 lg:py-36",
     sm: "py-10 sm:py-14 lg:py-20",
     lg: "py-20 sm:py-32 lg:py-44",
     none: "py-0",

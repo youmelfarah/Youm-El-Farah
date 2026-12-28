@@ -821,8 +821,8 @@ function SingleImageUploader({
             />
           )
         ) : (
-          <div className="flex h-36 items-center justify-center tabular-nums text-xs text-text-muted/60 uppercase">
-            NO IMAGE UPLOADED
+          <div className="flex h-36 items-center justify-center text-xs text-text-muted">
+            لسه مفيش صورة
           </div>
         )}
       </div>

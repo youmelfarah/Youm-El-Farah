@@ -166,7 +166,7 @@ export default async function AdminSubscriptionsPage(props: {
 
       {/* Filter Bar */}
       <AdminCard className="p-4">
-        <form method="GET" className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5">
+        <form method="GET" className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-5">
           <div>
             <label className="block text-xs font-medium text-text mb-1">حالة الاشتراك</label>
             <select
@@ -218,7 +218,7 @@ export default async function AdminSubscriptionsPage(props: {
             />
           </div>
 
-          <div className="flex items-end gap-2 sm:col-span-2 md:col-span-4 lg:col-span-1">
+          <div className="col-span-2 flex items-end gap-2 md:col-span-4 lg:col-span-1">
             <button
               type="submit"
               className="w-full rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-on-primary hover:bg-primary-hover cursor-pointer"

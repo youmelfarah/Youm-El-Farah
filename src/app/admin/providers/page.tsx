@@ -275,10 +275,10 @@ export default async function AdminProvidersListPage(props: {
         <form
           method="GET"
           action="/admin/providers"
-          className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6"
+          className="grid grid-cols-2 gap-3 lg:grid-cols-6"
         >
           {/* Search */}
-          <div className="lg:col-span-2">
+          <div className="col-span-2">
             <label className="block text-xs font-medium text-text mb-1">
               بحث (الاسم، البريد، الهاتف)
             </label>

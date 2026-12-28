@@ -290,17 +290,18 @@ export function AvailabilityClient({
               size="sm"
               disabled={monthIndex <= 0}
               onClick={() => setMonthIndex((i) => Math.max(0, i - 1))}
-              className="gap-1"
+              aria-label="الشهر السابق"
+              className="min-h-11 min-w-11 gap-1"
             >
               <CaretRight className="h-4 w-4" weight="bold" />
-              <span>الشهر السابق</span>
+              <span className="hidden sm:inline">الشهر السابق</span>
             </Button>
 
             <select
               aria-label="اختيار الشهر"
               value={monthIndex}
               onChange={(e) => setMonthIndex(Number(e.target.value))}
-              className="h-10 rounded-[4px] border border-border bg-surface-raised px-4 py-1.5 text-sm font-semibold text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-11 min-w-0 rounded-[4px] border border-border bg-surface-raised px-4 py-1.5 text-sm font-semibold text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {monthOptions.map((opt, idx) => (
                 <option key={`${opt.year}-${opt.month}`} value={idx}>
@@ -317,9 +318,10 @@ export function AvailabilityClient({
               onClick={() =>
                 setMonthIndex((i) => Math.min(monthOptions.length - 1, i + 1))
               }
-              className="gap-1"
+              aria-label="الشهر التالي"
+              className="min-h-11 min-w-11 gap-1"
             >
-              <span>الشهر التالي</span>
+              <span className="hidden sm:inline">الشهر التالي</span>
               <CaretLeft className="h-4 w-4" weight="bold" />
             </Button>
           </div>

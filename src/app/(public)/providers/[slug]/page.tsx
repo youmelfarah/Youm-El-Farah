@@ -580,9 +580,9 @@ export default async function ProviderProfilePage({
       {/* VISIBLE BREADCRUMBS */}
       <nav
         aria-label="مسار التنقل"
-        className="border-b border-border bg-surface py-3 text-xs text-text-muted"
+        className="border-b border-border bg-surface text-xs text-text-muted"
       >
-        <Container className="flex items-center gap-1.5 whitespace-nowrap">
+        <Container className="flex items-center gap-1.5 whitespace-nowrap [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
           <Link href="/" className="shrink-0 hover:text-text transition-colors">
             الرئيسية
           </Link>
@@ -610,7 +610,7 @@ export default async function ProviderProfilePage({
       <div
         className={cn(
           "relative w-full overflow-hidden bg-tint-blush",
-          coverImage ? "h-52 lg:h-80" : "h-40 lg:h-56"
+          coverImage ? "h-44 sm:h-52 lg:h-80" : "h-28 sm:h-40 lg:h-56"
         )}
       >
         {coverImage ? (
@@ -629,7 +629,7 @@ export default async function ProviderProfilePage({
         <ScallopEdge className="absolute inset-x-0 -bottom-px text-surface" />
       </div>
 
-      <section className="bg-surface pb-8 text-text lg:pb-10">
+      <section className="bg-surface pb-4 text-text sm:pb-8 lg:pb-10">
         <Container>
         <div className="flex flex-col items-start gap-4 md:flex-row md:gap-8">
           {/* Logo Avatar */}
@@ -706,7 +706,7 @@ export default async function ProviderProfilePage({
       </section>
 
       {/* (2) CONTACT ACTIONS & VIEW TRACKING */}
-      <section className="border-b border-border bg-surface-raised py-6">
+      <section className="border-b border-border bg-surface-raised py-2 sm:py-6">
         <Container className="flex flex-wrap items-center justify-between gap-4">
           <div className="contents md:flex md:items-center md:gap-3">
             <span className="hidden text-sm text-text-muted lg:inline">
@@ -764,7 +764,7 @@ export default async function ProviderProfilePage({
                 href={provider.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-text-muted hover:text-text transition-colors"
+                className="flex min-h-11 items-center gap-1.5 text-text-muted hover:text-text transition-colors"
               >
                 <InstagramLogo className="h-4 w-4 text-accent-text" />
                 <span>إنستغرام</span>
@@ -775,7 +775,7 @@ export default async function ProviderProfilePage({
                 href={provider.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-text-muted hover:text-text transition-colors"
+                className="flex min-h-11 items-center gap-1.5 text-text-muted hover:text-text transition-colors"
               >
                 <FacebookLogo className="h-4 w-4 text-accent-text" />
                 <span>فيسبوك</span>
@@ -825,7 +825,7 @@ export default async function ProviderProfilePage({
 
               <div
                 className={cn(
-                  "mt-8 grid grid-cols-1 gap-6",
+                  "mt-5 grid grid-cols-1 gap-3 sm:mt-8 sm:gap-6",
                   provider.offers.length === 1 && "max-w-xl",
                   provider.offers.length === 2 && "md:grid-cols-2",
                   provider.offers.length > 2 && "md:grid-cols-2 lg:grid-cols-3"
@@ -834,7 +834,7 @@ export default async function ProviderProfilePage({
                 {provider.offers.map((offer) => (
                   <div
                     key={offer.id}
-                    className="flex flex-col justify-between rounded-[4px] border border-border bg-surface-raised p-6 transition-colors hover:border-border-strong"
+                    className="flex flex-col justify-between rounded-[4px] border border-border bg-surface-raised p-4 sm:p-6 transition-colors hover:border-border-strong"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
@@ -851,7 +851,7 @@ export default async function ProviderProfilePage({
                       )}
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-border flex flex-wrap items-center justify-between gap-2">
+                    <div className="mt-3 pt-3 sm:mt-6 sm:pt-4 border-t border-border flex flex-wrap items-center justify-between gap-2">
                       <span className="text-lg font-bold tabular-nums text-text">
                         {offer.price !== null
                           ? formatMoney(offer.price)
@@ -878,7 +878,7 @@ export default async function ProviderProfilePage({
                             asChild
                             variant="ghost"
                             size="sm"
-                            className="text-xs text-text-muted hover:text-text min-h-11"
+                            className="text-sm text-text-muted hover:text-text min-h-11"
                           >
                             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                               واتساب
@@ -902,7 +902,7 @@ export default async function ProviderProfilePage({
               description="صور وفيديوهات من شغل حقيقي قبل كده."
             />
 
-            <div className="mt-8">
+            <div className="mt-5 sm:mt-8">
               <ProviderGallery media={provider.media} providerName={provider.name} />
             </div>
           </Container>
@@ -917,7 +917,7 @@ export default async function ProviderProfilePage({
                 description="اختاري يوم فرحك واعرفي إذا كان فاضي، وبعدين كلميه للتأكيد."
               />
 
-              <div className="mt-8">
+              <div className="mt-5 sm:mt-8">
                 <ProviderAvailabilityCalendar
                   providerId={provider.id}
                   blockedDates={blockedDatesStrings}
@@ -1021,7 +1021,7 @@ export default async function ProviderProfilePage({
                 description={`مقدمو خدمات آخرون في تصنيف ${primaryCategory ? primaryCategory.nameAr : "نفس المجال"} في محافظة بني سويف.`}
               />
 
-              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="mt-5 grid grid-cols-1 sm:mt-8 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
                 {similarProvidersCards.map((p) => (
                   <ProviderCard
                     key={p.id}

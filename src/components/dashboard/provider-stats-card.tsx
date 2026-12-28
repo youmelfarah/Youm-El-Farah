@@ -34,41 +34,41 @@ export function ProviderStatsCard({
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Key Metrics Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4">
           {/* Views */}
-          <div className="rounded-[4px] border border-border bg-surface-raised p-4">
+          <div className="rounded-[4px] border border-border bg-surface-raised p-3 sm:p-4">
             <div className="flex items-center justify-between">
               <span className="text-xs text-text-muted">زيارات الملف</span>
-              <Eye className="h-4 w-4 text-accent-text" weight="light" />
+              <Eye className="hidden h-4 w-4 text-accent-text sm:block" weight="light" />
             </div>
             <p className="mt-2 tabular-nums text-2xl font-bold text-text">
               {last30Days.views}
             </p>
-            <span className="text-xs text-text-muted">خلال آخر 30 يوماً</span>
+            <span className="hidden text-xs text-text-muted sm:inline">خلال آخر 30 يوماً</span>
           </div>
 
           {/* WhatsApp */}
-          <div className="rounded-[4px] border border-border bg-surface-raised p-4">
+          <div className="rounded-[4px] border border-border bg-surface-raised p-3 sm:p-4">
             <div className="flex items-center justify-between">
               <span className="text-xs text-text-muted">نقرات واتساب</span>
-              <WhatsappLogo className="h-4 w-4 text-success" weight="fill" />
+              <WhatsappLogo className="hidden h-4 w-4 text-success sm:block" weight="fill" />
             </div>
             <p className="mt-2 tabular-nums text-2xl font-bold text-text">
               {last30Days.whatsappClicks}
             </p>
-            <span className="text-xs text-text-muted">طلب تواصل عبر واتساب</span>
+            <span className="hidden text-xs text-text-muted sm:inline">طلب تواصل عبر واتساب</span>
           </div>
 
           {/* Calls */}
-          <div className="rounded-[4px] border border-border bg-surface-raised p-4">
+          <div className="rounded-[4px] border border-border bg-surface-raised p-3 sm:p-4">
             <div className="flex items-center justify-between">
               <span className="text-xs text-text-muted">نقرات الاتصال</span>
-              <PhoneCall className="h-4 w-4 text-accent-text" weight="regular" />
+              <PhoneCall className="hidden h-4 w-4 text-accent-text sm:block" weight="regular" />
             </div>
             <p className="mt-2 tabular-nums text-2xl font-bold text-text">
               {last30Days.callClicks}
             </p>
-            <span className="text-xs text-text-muted">مكالمات هاتفية مباشرة</span>
+            <span className="hidden text-xs text-text-muted sm:inline">مكالمات هاتفية مباشرة</span>
           </div>
         </div>
 

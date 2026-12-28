@@ -12,7 +12,7 @@ export default function NotFound() {
     <div className="bridal flex min-h-screen flex-col bg-surface text-text">
       <PublicHeader variant="solid" />
       <main className="flex flex-1 items-center">
-        <Container className="py-20 lg:py-28">
+        <Container className="py-12 lg:py-28">
           <h1 className="font-bold">الصفحة دي مش موجودة</h1>
           <p className="mt-2 max-w-[30em] text-lg text-text-muted">
             ممكن اللينك قديم أو مكتوب غلط. ارجعي للرئيسية أو دوري في الخدمات.

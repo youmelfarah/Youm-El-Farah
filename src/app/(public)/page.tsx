@@ -18,7 +18,7 @@ import { HomeHero } from "@/components/home/HomeHero";
 import { ServicePanels } from "@/components/home/ServicePanels";
 import { JourneySection } from "@/components/home/JourneySection";
 
-const H2_STYLE = { fontSize: "clamp(2.25rem, 3.4vw, 4.25rem)" };
+const H2_STYLE = { fontSize: "clamp(1.75rem, 3.4vw + 0.95rem, 4.25rem)" };
 
 function daysUntil(date: string): number {
   const ms =
@@ -220,9 +220,9 @@ export default async function HomePage(props: HomePageProps = {}) {
       <JourneySection weddingDate={weddingDate} />
 
       {/* Services */}
-      <section className="py-16 lg:py-28">
+      <section className="py-10 lg:py-28">
         <Container>
-          <h2 className="mb-6 font-bold lg:mb-10" style={H2_STYLE}>
+          <h2 className="mb-4 font-bold lg:mb-10" style={H2_STYLE}>
             {homeContent.servicesIndex.title}
           </h2>
         </Container>
@@ -230,14 +230,14 @@ export default async function HomePage(props: HomePageProps = {}) {
           <ServicePanels counts={providerCountsBySlug} weddingDate={weddingDate} />
         </div>
         {moreCategories.length > 0 && (
-          <Container className="mt-8 lg:mt-10">
+          <Container className="mt-4 lg:mt-10">
             <p className="flex flex-wrap items-baseline gap-x-7 gap-y-1">
               <span className="text-text-muted">{homeContent.servicesIndex.more}</span>
               {moreCategories.map((c) => (
                 <Link
                   key={c.id}
                   href={`/services/${c.slug}`}
-                  className="inline-flex min-h-11 items-center text-xl font-semibold text-text underline decoration-border-strong decoration-1 underline-offset-8 transition-colors hover:text-primary hover:decoration-primary"
+                  className="inline-flex min-h-11 items-center text-base font-semibold text-text underline sm:text-xl decoration-border-strong decoration-1 underline-offset-8 transition-colors hover:text-primary hover:decoration-primary"
                 >
                   {c.nameAr}
                 </Link>
@@ -249,7 +249,7 @@ export default async function HomePage(props: HomePageProps = {}) {
 
       {/* How it works */}
       <section className="bg-tint-petal lg:grid lg:grid-cols-[42vw_1fr]">
-        <div className="relative h-[52svh] lg:h-auto">
+        <div className="relative h-40 sm:h-80 lg:h-auto">
           <Image
             src="/images/home/dancing-couple.webp"
             alt="عريس بيلفّ عروسته وهي بتضحك وماسكة بوكيه ورد أبيض"
@@ -258,19 +258,19 @@ export default async function HomePage(props: HomePageProps = {}) {
             className="object-cover object-[60%_50%]"
           />
         </div>
-        <div className="px-5 py-14 sm:px-8 lg:py-28 lg:ps-20 lg:pe-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
+        <div className="px-5 py-7 sm:px-8 sm:py-10 lg:py-28 lg:ps-20 lg:pe-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
           <h2 className="font-bold" style={H2_STYLE}>
             {homeContent.howItWorks.title}
           </h2>
-          <ol className="mt-8 flex list-none flex-col gap-8 p-0 lg:mt-12 lg:gap-11">
+          <ol className="mt-3 flex list-none flex-col gap-3 p-0 sm:mt-5 sm:gap-5 lg:mt-12 lg:gap-11">
             {homeContent.howItWorks.steps.map((step) => (
               <li key={step.number}>
-                <h3 className="text-2xl font-semibold text-primary">{step.title}</h3>
-                <p className="mt-1 max-w-[32em] text-lg text-text-muted">{step.description}</p>
+                <h3 className="text-base font-semibold text-primary sm:text-2xl">{step.title}</h3>
+                <p className="max-w-[32em] text-sm text-text-muted sm:mt-1 sm:text-lg">{step.description}</p>
               </li>
             ))}
           </ol>
-          <Button asChild size="lg" className="mt-10 lg:mt-14">
+          <Button asChild size="lg" className="mt-5 w-full sm:mt-7 sm:w-auto lg:mt-14">
             <Link href="/services">{homeContent.latestProviders.viewAll}</Link>
           </Button>
         </div>
@@ -278,9 +278,9 @@ export default async function HomePage(props: HomePageProps = {}) {
 
       {/* Providers */}
       {providers.length > 0 && (
-        <section className="py-16 lg:py-28">
+        <section className="py-10 lg:py-28">
           <Container>
-            <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 lg:mb-12">
+            <div className="mb-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 lg:mb-12">
               <h2 className="font-bold" style={H2_STYLE}>
                 {hasApprovedReview
                   ? homeContent.latestProviders.titleTopRated
@@ -293,7 +293,7 @@ export default async function HomePage(props: HomePageProps = {}) {
                 {homeContent.latestProviders.viewAll}
               </Link>
             </div>
-            <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-14">
+            <div className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3 lg:gap-y-14">
               {providers.map((p, i) => (
                 <ProviderCard key={p.id} provider={p} coverIndex={i} />
               ))}
@@ -303,8 +303,8 @@ export default async function HomePage(props: HomePageProps = {}) {
       )}
 
       {/* Shareable favorites list */}
-      <section className="pb-16 lg:pb-28">
-        <Container className="flex flex-col-reverse gap-8 lg:grid lg:grid-cols-[1fr_1.35fr] lg:items-center lg:gap-16">
+      <section className="pb-10 lg:pb-28">
+        <Container className="flex flex-col-reverse gap-5 lg:grid lg:grid-cols-[1fr_1.35fr] lg:items-center lg:gap-16">
           <div>
             <h2 className="font-bold" style={H2_STYLE}>
               {homeContent.shareList.title}
@@ -316,7 +316,7 @@ export default async function HomePage(props: HomePageProps = {}) {
               <Link href="/account/favorites">{homeContent.shareList.button}</Link>
             </Button>
           </div>
-          <div className="relative aspect-[4/3] w-full">
+          <div className="relative aspect-[16/9] w-full lg:aspect-[4/3]">
             <Image
               src="/images/hero-wheel/decorations.webp"
               alt={homeContent.shareList.imageAlt}
@@ -338,7 +338,7 @@ export default async function HomePage(props: HomePageProps = {}) {
           className="object-cover object-[50%_45%]"
         />
         <div aria-hidden="true" className="absolute inset-0 bg-scrim/70" />
-        <Container className="relative py-20 lg:py-36">
+        <Container className="relative py-12 lg:py-36">
           <h2 className="max-w-[14em] font-bold" style={H2_STYLE}>
             {homeContent.forProviders.title}
           </h2>

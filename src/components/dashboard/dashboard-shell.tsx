@@ -153,7 +153,7 @@ export function DashboardShell({
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "relative flex min-h-13 flex-col items-center justify-center gap-1 py-1 text-xs font-medium transition-colors",
+                    "relative flex min-h-13 min-w-0 flex-col items-center justify-center gap-1 whitespace-nowrap py-1 text-[0.6875rem] font-medium transition-colors",
                     active
                       ? "text-text font-semibold bg-surface-muted"
                       : "text-text-muted hover:text-text"

@@ -18,7 +18,7 @@ export function ListingHero({ title, intro, scallop = true, children }: ListingH
 
   const text = (
     <>
-      <h1 className="font-bold text-text" style={{ fontSize: "clamp(2.375rem, 3.8vw, 4.5rem)" }}>
+      <h1 className="font-bold text-text" style={{ fontSize: "clamp(1.875rem, 3.8vw + 0.9rem, 4.5rem)" }}>
         {title}
       </h1>
       <p className="mt-2 max-w-[30em] text-lg text-text lg:mt-3">{intro.description}</p>
@@ -36,7 +36,7 @@ export function ListingHero({ title, intro, scallop = true, children }: ListingH
         scallop && "pb-1"
       )}
     >
-      <div className="relative h-44 sm:h-60 lg:order-2 lg:h-auto">
+      <div className="relative h-32 sm:h-60 lg:order-2 lg:h-auto">
         <Image
           src={intro.image}
           alt={intro.imageAlt}
@@ -48,7 +48,7 @@ export function ListingHero({ title, intro, scallop = true, children }: ListingH
         />
       </div>
       <div
-        className="bg-tint-blush flex flex-col justify-center px-5 pb-12 pt-6 sm:px-8 lg:py-12 lg:pe-14 lg:ps-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]"
+        className="bg-tint-blush flex flex-col justify-center px-5 pb-8 pt-3 sm:px-8 sm:pb-12 sm:pt-6 lg:py-12 lg:pe-14 lg:ps-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]"
       >
         {text}
       </div>

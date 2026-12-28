@@ -17,7 +17,7 @@ const TEXT_LINK =
   "inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-8 hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 const TOPIC_ROW =
-  "group grid gap-x-10 gap-y-1 py-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring md:grid-cols-[1fr_1.35fr_auto] md:items-center lg:py-7";
+  "group grid gap-x-10 gap-y-1 py-4 sm:py-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring md:grid-cols-[1fr_1.35fr_auto] md:items-center lg:py-7";
 
 function TopicText({ title, body, action }: { title: string; body: string; action: string }) {
   return (
@@ -98,7 +98,7 @@ export default async function ContactPage() {
       </ListingHero>
 
       {/* Pick a topic: opens WhatsApp with the message started */}
-      <section className="py-14 lg:py-24">
+      <section className="py-10 lg:py-24">
         <Container>
           <h2 className="font-bold">{topics.title}</h2>
           {waDigits && <p className="mt-2 text-lg text-text-muted">{topics.lead}</p>}
@@ -143,10 +143,10 @@ export default async function ContactPage() {
       </section>
 
       {/* Questions that need no message */}
-      <section className="bg-tint-petal pb-20 pt-14 lg:pb-32 lg:pt-24">
+      <section className="bg-tint-petal pb-12 pt-10 lg:pb-32 lg:pt-24">
         <Container>
           <h2 className="font-bold">{answers.title}</h2>
-          <dl className="mt-8 grid gap-x-16 gap-y-9 md:grid-cols-2 lg:mt-10 lg:gap-y-12">
+          <dl className="mt-5 grid gap-x-16 gap-y-6 sm:mt-8 sm:gap-y-9 md:grid-cols-2 lg:mt-10 lg:gap-y-12">
             {answers.items.map((item) => (
               <div key={item.question}>
                 <dt className="text-xl font-semibold ">{item.question}</dt>
