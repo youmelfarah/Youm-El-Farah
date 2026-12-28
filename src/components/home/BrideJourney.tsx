@@ -106,12 +106,13 @@ export function BrideJourney({ content, counts, weddingDate }: BrideJourneyProps
         const r = el.getBoundingClientRect();
         const side = i % 2 === 0 ? -1 : 1;
         return [{
-          x: wide ? box.width / 2 + side * 44 : box.width - 20 + side * 6,
+          x: wide ? box.width / 2 + side * 44 : box.width - 14,
           y: r.top - box.top + r.height / 2,
         }];
       });
       if (points.length === 0) return;
-      let d = `M ${points[0].x} 0 L ${points[0].x} ${points[0].y}`;
+      // Desktop leads in from above; on phones the car waits at the first stop
+      let d = `M ${points[0].x} ${wide ? 0 : points[0].y} L ${points[0].x} ${points[0].y}`;
       for (let i = 1; i < points.length; i++) {
         const a = points[i - 1];
         const b = points[i];
@@ -142,6 +143,7 @@ export function BrideJourney({ content, counts, weddingDate }: BrideJourneyProps
     const update = () => {
       frame = 0;
       const focal = window.innerHeight * FOCAL_LINE;
+      // Road points are measured from the list top; the road may start below it
       const target = focal - list.getBoundingClientRect().top;
 
       // The road only ever goes down, so its length can be searched by y
@@ -159,7 +161,7 @@ export function BrideJourney({ content, counts, weddingDate }: BrideJourneyProps
       path.style.strokeDashoffset = String(total - lo);
       car.setAttribute(
         "transform",
-        `translate(${at.x.toFixed(1)} ${at.y.toFixed(1)}) rotate(${angle.toFixed(1)}) scale(${wide ? 1.15 : 0.72})`
+        `translate(${at.x.toFixed(1)} ${at.y.toFixed(1)}) rotate(${angle.toFixed(1)}) scale(${wide ? 1.15 : 0.76})`
       );
 
       let nearest = 0;
@@ -193,7 +195,7 @@ export function BrideJourney({ content, counts, weddingDate }: BrideJourneyProps
   return (
     <section
       aria-labelledby="journey-heading"
-      className={cn("journey-section relative w-full overflow-x-clip pb-20 pt-16 lg:pb-32 lg:pt-28", `journey-tone-${active}`)}
+      className={cn("journey-section relative w-full overflow-x-clip pb-12 pt-10 md:pb-20 md:pt-16 lg:pb-32 lg:pt-28", `journey-tone-${active}`)}
     >
       {/* Sky: sun, moon and stars stay on screen while the day passes */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -210,22 +212,22 @@ export function BrideJourney({ content, counts, weddingDate }: BrideJourneyProps
       </div>
 
       <Container className="relative">
-        <div className="mx-auto mb-14 max-w-3xl text-center lg:mb-24">
+        <div className="mx-auto mb-8 max-w-3xl text-center md:mb-14 lg:mb-24">
           <h2
             id="journey-heading"
             className="font-bold"
-            style={{ fontSize: "clamp(2.25rem, 3.4vw, 4.25rem)" }}
+            style={{ fontSize: "clamp(1.75rem, 3.4vw + 0.95rem, 4.25rem)" }}
           >
             {content.title}
           </h2>
-          <p className="mx-auto mt-3 max-w-[36em] text-base lg:text-lg" style={{ color: "var(--journey-muted)" }}>
+          <p className="mx-auto mt-2 max-w-[36em] text-sm sm:mt-3 sm:text-base lg:text-lg" style={{ color: "var(--journey-muted)" }}>
             {content.paragraph}
           </p>
         </div>
 
         <ol
           ref={listRef}
-          className="relative m-0 flex list-none flex-col gap-20 p-0 md:gap-28 lg:gap-36"
+          className="relative m-0 flex list-none flex-col gap-12 p-0 md:gap-28 lg:gap-36"
         >
           <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
             {road && (
@@ -247,7 +249,7 @@ export function BrideJourney({ content, counts, weddingDate }: BrideJourneyProps
             return (
               <li
                 key={stop.id}
-                className="relative grid grid-cols-1 items-center gap-7 ps-14 md:grid-cols-2 md:gap-52 md:ps-0"
+                className="relative grid grid-cols-1 items-center gap-4 pe-0 ps-10 md:grid-cols-2 md:gap-52 md:ps-0"
               >
                 <div
                   className={cn(
@@ -263,26 +265,26 @@ export function BrideJourney({ content, counts, weddingDate }: BrideJourneyProps
                   >
                     {stop.dualImages ? (
                       <>
-                        <LacePhoto image={stop.dualImages[0]} size="clamp(150px, 22vw, 18.125rem)" className="z-10" />
+                        <LacePhoto image={stop.dualImages[0]} size="min(max(min(34vw, 9.375rem), 22vw), 18.125rem)" className="z-10" />
                         <LacePhoto
                           image={stop.dualImages[1]}
-                          size="clamp(150px, 22vw, 18.125rem)"
+                          size="min(max(min(34vw, 9.375rem), 22vw), 18.125rem)"
                           className="-ms-9 mt-10 lg:-ms-20 lg:mt-28"
                         />
                       </>
                     ) : stop.image ? (
-                      <LacePhoto image={stop.image} size="clamp(260px, 33vw, 27.5rem)" />
+                      <LacePhoto image={stop.image} size="min(max(min(52vw, 16.25rem), 33vw), 27.5rem)" />
                     ) : null}
                   </div>
                 </div>
 
-                <div className={cn(photoFirst ? "" : "md:order-1")}>
-                  <h3 className="font-heading font-bold" style={{ fontSize: "clamp(2rem, 2.9vw, 3.25rem)" }}>
+                <div className={cn("text-center md:text-start", photoFirst ? "" : "md:order-1")}>
+                  <h3 className="font-heading font-bold" style={{ fontSize: "clamp(1.625rem, 2.9vw + 0.95rem, 3.25rem)" }}>
                     {stop.title}
                   </h3>
-                  <p className="mt-1 max-w-[26em] text-lg">{stop.text}</p>
+                  <p className="mx-auto mt-1 max-w-[26em] text-base md:mx-0 md:text-lg">{stop.text}</p>
                   {available.length > 0 && (
-                    <ul className="mt-5 flex list-none flex-wrap gap-2.5 p-0">
+                    <ul className="mt-3 flex list-none flex-wrap justify-center gap-2 p-0 md:mt-5 md:justify-start md:gap-2.5">
                       {available.map((chip) => (
                         <li key={chip.slug}>
                           <Link href={`/services/${chip.slug}${query}`} className="journey-chip">
@@ -294,7 +296,7 @@ export function BrideJourney({ content, counts, weddingDate }: BrideJourneyProps
                     </ul>
                   )}
                   {soon.length > 0 && (
-                    <p className="mt-4 max-w-[30em] text-base" style={{ color: "var(--journey-muted)" }}>
+                    <p className="mx-auto mt-2 max-w-[30em] text-sm md:mx-0 md:mt-4 md:text-base" style={{ color: "var(--journey-muted)" }}>
                       قريباً: {soon.map((chip) => chip.label).join("، ")}
                     </p>
                   )}

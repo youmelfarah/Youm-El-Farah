@@ -94,7 +94,7 @@ export function PublicHeader({
     >
       <Container className="flex h-16 items-center justify-between gap-3">
         {/* Logo */}
-        <div className="shrink-0">
+        <div className="flex min-h-11 shrink-0 items-center">
           <Logo href="/" variant="mark-less" size="md" />
         </div>
 
@@ -269,7 +269,7 @@ export function PublicHeader({
               {/* Navigation Links */}
               <nav
                 aria-label="روابط القائمة للجوال"
-                className="flex flex-col gap-1 text-sm border-t border-border pt-3"
+                className="flex flex-col gap-1"
               >
                 {navLinks.map((link) => {
                   const active = isLinkActive(link.href);
@@ -279,7 +279,7 @@ export function PublicHeader({
                       href={link.href}
                       onClick={() => setIsOpen(false)}
                       className={cn(
-                        "flex min-h-11 items-center border-b border-border/50 text-sm transition-colors",
+                        "flex min-h-12 items-center border-b border-border/50 text-base transition-colors",
                         active
                           ? "text-primary font-semibold ps-2 border-primary/60"
                           : "text-text hover:text-primary"

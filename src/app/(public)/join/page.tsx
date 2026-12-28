@@ -53,7 +53,7 @@ export default async function JoinPage() {
       />
 
       {/* What the provider gets */}
-      <section className="py-14 lg:py-16">
+      <section className="py-10 lg:py-16">
         <Container className="grid gap-5 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
           <h2 className="font-bold">{joinContent.benefits.title}</h2>
           <ul className="list-none divide-y divide-border p-0">
@@ -67,13 +67,13 @@ export default async function JoinPage() {
       </section>
 
       {/* How to start */}
-      <section className="bg-tint-petal py-14 lg:py-16">
+      <section className="bg-tint-petal py-10 lg:py-16">
         <Container>
           <h2 className="font-bold">{joinContent.steps.title}</h2>
-          <ol className="mt-8 grid list-none gap-8 p-0 md:grid-cols-3 md:gap-10 lg:mt-10">
+          <ol className="mt-5 grid list-none gap-5 p-0 sm:mt-8 md:grid-cols-3 md:gap-10 lg:mt-10">
             {joinContent.steps.list.map((step) => (
-              <li key={step.number}>
-                <span aria-hidden="true" className="text-3xl font-bold tabular-nums text-primary">
+              <li key={step.number} className="grid grid-cols-[2.75rem_1fr] content-start gap-x-3 md:block">
+                <span aria-hidden="true" className="row-span-2 text-3xl font-bold tabular-nums text-primary">
                   {step.number}
                 </span>
                 <h3 className="mt-1 text-xl font-semibold">{step.title}</h3>
@@ -85,7 +85,7 @@ export default async function JoinPage() {
       </section>
 
       {/* Subscription and contact (no prices in the UI) */}
-      <section className="pb-20 pt-14 lg:pb-24 lg:pt-16">
+      <section className="pb-12 pt-10 lg:pb-24 lg:pt-16">
         <Container>
           <h2 className="font-bold">{joinContent.pricing.title}</h2>
           <p className="mt-2 max-w-[36em] text-lg text-text-muted">{joinContent.pricing.text}</p>

@@ -602,7 +602,7 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
           )}
 
           {/* Profile Summary (Read-only) */}
-          <AdminCard>
+          <AdminCard className="p-4 sm:p-5">
             <AdminCardHeader title="الملف التعريفي" subtitle="بيانات النشاط ووسائل التواصل" />
             <div className="space-y-4 text-xs">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -766,7 +766,7 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
           </AdminCard>
 
           {/* Subscriptions Section */}
-          <AdminCard>
+          <AdminCard className="p-4 sm:p-5">
             <AdminCardHeader
               title="الاشتراكات والظهور"
               subtitle="إدارة اشتراك هذا المقدم وتسجيل المدفوعات"
@@ -933,7 +933,7 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
               {/* Subscriptions History Table */}
               <div className="space-y-2">
                 <h4 className="text-xs font-bold text-text">سجل الاشتراكات السابقة</h4>
-                <AdminTable>
+                <AdminTable className="whitespace-nowrap">
                   <AdminTableHead>
                     <tr>
                       <AdminTh>البدء</AdminTh>
@@ -977,7 +977,7 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
         {/* Right Column: Limits, Admin Notes, Linked Account, Activity */}
         <div className="space-y-6">
           {/* Limits Editor */}
-          <AdminCard>
+          <AdminCard className="p-4 sm:p-5">
             <AdminCardHeader
               title="حدود الحساب"
               subtitle="الحد الأقصى للعروض والصور والفيديوهات"
@@ -1045,7 +1045,7 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
           </AdminCard>
 
           {/* Admin Notes Editor */}
-          <AdminCard>
+          <AdminCard className="p-4 sm:p-5">
             <AdminCardHeader
               title="ملاحظات الإدارة"
               subtitle="ملاحظات سرية خاصة بالإدارة فقط (لن تظهر للمقدم أو الزوار)"
@@ -1078,7 +1078,7 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
           </AdminCard>
 
           {/* Linked Account Section */}
-          <AdminCard>
+          <AdminCard className="p-4 sm:p-5">
             <AdminCardHeader
               title="حساب المستخدم المرتبط"
               subtitle="إدارة حساب تسجيل الدخول الخاص بالمقدم"
@@ -1151,7 +1151,7 @@ export function ProviderDetailClient({ provider }: ProviderDetailProps) {
           </AdminCard>
 
           {/* Activity Log (Last 20) */}
-          <AdminCard>
+          <AdminCard className="p-4 sm:p-5">
             <AdminCardHeader
               title="سجل نشاط هذا المقدم"
               subtitle="آخر 20 إجراء تم تنفيذه على هذا الملف"

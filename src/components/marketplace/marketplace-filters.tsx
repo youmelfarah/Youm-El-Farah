@@ -243,7 +243,7 @@ export function MarketplaceFilters({
                 {activeCount > 0 ? `الفلاتر (${activeCount})` : "الفلاتر"}
               </Button>
             </SheetTrigger>
-            <SheetContent side="bottom" className="max-h-[90vh] overflow-y-auto rounded-t-[8px] p-5">
+            <SheetContent side="bottom" onOpenAutoFocus={(e) => e.preventDefault()} className="max-h-[90vh] overflow-y-auto rounded-t-[8px] p-5">
               <SheetHeader className="pb-2">
                 <SheetTitle className="text-xl font-bold text-text">الفلاتر</SheetTitle>
               </SheetHeader>

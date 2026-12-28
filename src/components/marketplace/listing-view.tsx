@@ -57,7 +57,7 @@ export async function ListingView({
     <>
       <ListingHero title={title} intro={intro} />
 
-      <Container className="pb-20 pt-5 lg:pb-32 lg:pt-8">
+      <Container className="pb-12 pt-3 sm:pt-5 lg:pb-32 lg:pt-8">
         <CategoryNav
           categories={categories.map(({ _count, ...c }) => ({ ...c, count: _count.providers }))}
           activeCategorySlug={categorySlug}
@@ -68,7 +68,7 @@ export async function ListingView({
           {providers.length > 0 ? (
             <>
               <h2 className="sr-only">مقدمين الخدمة</h2>
-              <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-14">
+              <div className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3 lg:gap-y-14">
                 {providers.map((p, i) => (
                   <ProviderCard
                     key={p.id}

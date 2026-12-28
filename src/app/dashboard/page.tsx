@@ -5,6 +5,8 @@ import { requireProviderPage } from "@/lib/provider-dashboard";
 import { getProviderLimits } from "@/lib/limits";
 import { DISTRICT_LABELS } from "@/lib/districts";
 import { getProviderStatsSummary } from "@/lib/provider-stats";
+import { formatArabicDateString } from "@/lib/calendar-dates";
+import { getLastCoveredDateString } from "@/lib/cairo-time";
 import { OnboardingForm } from "./onboarding-form";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -209,20 +211,20 @@ export default async function DashboardPage() {
           </div>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="rounded-[4px] border border-border bg-surface-raised p-4">
+          <div className="grid grid-cols-3 gap-2 sm:gap-3">
+            <div className="rounded-[4px] border border-border bg-surface-raised p-3 sm:p-4">
               <span className="text-xs text-text-muted">إجمالي الطلبات</span>
               <p className="mt-1 tabular-nums text-2xl font-bold text-text">
                 {leadsTotalCount}
               </p>
             </div>
-            <div className="rounded-[4px] border border-border bg-surface-raised p-4">
+            <div className="rounded-[4px] border border-border bg-surface-raised p-3 sm:p-4">
               <span className="text-xs text-text-muted">طلبات جديدة (NEW)</span>
               <p className="mt-1 tabular-nums text-2xl font-bold text-accent-text">
                 {leadsNewCount}
               </p>
             </div>
-            <div className="rounded-[4px] border border-border bg-surface-raised p-4">
+            <div className="rounded-[4px] border border-border bg-surface-raised p-3 sm:p-4">
               <span className="text-xs text-text-muted">تم الحجز (BOOKED)</span>
               <p className="mt-1 tabular-nums text-2xl font-bold text-success">
                 {leadsBookedCount}
@@ -244,12 +246,7 @@ export default async function DashboardPage() {
               <p>
                 الاشتراك فعّال حتى:{" "}
                 <strong className="tabular-nums text-sm text-text">
-                  {activeSubscription.endsAt.toLocaleDateString("en-US", {
-                    timeZone: "Africa/Cairo",
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
+                  {formatArabicDateString(getLastCoveredDateString(activeSubscription.endsAt))}
                 </strong>
               </p>
               {activeSubscription.planName && (
@@ -278,10 +275,10 @@ export default async function DashboardPage() {
           <CardDescription>السعة المسموحة حسب باقة الاشتراك الحالية</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-3 gap-2 sm:gap-3">
             <Link
               href="/dashboard/offers"
-              className="rounded-[4px] border border-border bg-surface-raised p-4 transition-colors hover:border-border-strong hover:bg-surface-muted"
+              className="rounded-[4px] border border-border bg-surface-raised p-3 sm:p-4 transition-colors hover:border-border-strong hover:bg-surface-muted"
             >
               <span className="text-xs text-text-muted">العروض والباقات</span>
               <p className="mt-1 tabular-nums text-lg font-semibold text-text">
@@ -290,7 +287,7 @@ export default async function DashboardPage() {
             </Link>
             <Link
               href="/dashboard/gallery"
-              className="rounded-[4px] border border-border bg-surface-raised p-4 transition-colors hover:border-border-strong hover:bg-surface-muted"
+              className="rounded-[4px] border border-border bg-surface-raised p-3 sm:p-4 transition-colors hover:border-border-strong hover:bg-surface-muted"
             >
               <span className="text-xs text-text-muted">معرض الصور</span>
               <p className="mt-1 tabular-nums text-lg font-semibold text-text">
@@ -299,7 +296,7 @@ export default async function DashboardPage() {
             </Link>
             <Link
               href="/dashboard/gallery"
-              className="rounded-[4px] border border-border bg-surface-raised p-4 transition-colors hover:border-border-strong hover:bg-surface-muted"
+              className="rounded-[4px] border border-border bg-surface-raised p-3 sm:p-4 transition-colors hover:border-border-strong hover:bg-surface-muted"
             >
               <span className="text-xs text-text-muted">مقاطع الفيديو</span>
               <p className="mt-1 tabular-nums text-lg font-semibold text-text">
