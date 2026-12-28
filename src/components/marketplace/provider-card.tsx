@@ -66,7 +66,6 @@ export function ProviderCard({
         ) : (
           <ProviderCover
             slug={provider.slug}
-            name={provider.name}
             categorySlug={provider.primaryCategory?.slug}
             index={coverIndex}
           />
@@ -74,36 +73,36 @@ export function ProviderCard({
       </div>
 
       <div className="flex flex-1 flex-col pt-4">
-        <div className="flex items-start justify-between gap-3">
-          <h3
-            style={{ fontFamily: "inherit" }}
-            className="line-clamp-2 text-xl font-semibold text-text transition-colors group-hover:text-primary"
-          >
-            {provider.name}
-          </h3>
+        <h3
+          style={{ fontFamily: "inherit" }}
+          className="line-clamp-2 text-xl font-semibold text-text transition-colors group-hover:text-primary"
+        >
+          {provider.name}
+        </h3>
+        <p className="mt-0.5 text-text-muted">
+          {provider.primaryCategory && `${provider.primaryCategory.nameAr}، `}
+          {districtLabel}
+        </p>
+        <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-3">
+          <p className="text-text">
+            {provider.minPrice !== null ? (
+              <>
+                يبدأ من <span className="whitespace-nowrap font-semibold">{formatMoney(provider.minPrice)}</span>
+              </>
+            ) : (
+              <span className="text-text-muted">تواصلي لمعرفة السعر</span>
+            )}
+          </p>
           {provider.reviewCount > 0 ? (
-            <span className="inline-flex shrink-0 items-center gap-1 pt-0.5" dir="ltr">
+            <span className="inline-flex shrink-0 items-center gap-1" dir="ltr">
               <Star className="h-4 w-4 shrink-0 fill-accent text-accent" aria-hidden="true" />
               <span className="font-semibold">{provider.averageRating.toFixed(1)}</span>
               <span className="text-sm text-text-muted">({provider.reviewCount})</span>
             </span>
           ) : (
-            <span className="shrink-0 pt-0.5 text-text-muted">جديد</span>
+            <span className="shrink-0 text-text-muted">جديد</span>
           )}
         </div>
-        <p className="mt-0.5 text-text-muted">
-          {provider.primaryCategory && `${provider.primaryCategory.nameAr}، `}
-          {districtLabel}
-        </p>
-        <p className="mt-1.5 text-text">
-          {provider.minPrice !== null ? (
-            <>
-              يبدأ من <span className="whitespace-nowrap font-semibold">{formatMoney(provider.minPrice)}</span>
-            </>
-          ) : (
-            <span className="text-text-muted">تواصلي لمعرفة السعر</span>
-          )}
-        </p>
         {activeDate && (
           <p className="mt-1.5 flex items-center gap-2 font-medium text-success">
             <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-success" />

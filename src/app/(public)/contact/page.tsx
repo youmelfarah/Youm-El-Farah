@@ -74,7 +74,7 @@ export default async function ContactPage() {
     <>
       <PublicHeader variant="solid" initialWeddingDate={weddingDate} />
 
-      <ListingHero title={hero.title} intro={hero.intro}>
+      <ListingHero variant="plain" title={hero.title} intro={hero.intro}>
         {waDigits ? (
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Button asChild size="lg">

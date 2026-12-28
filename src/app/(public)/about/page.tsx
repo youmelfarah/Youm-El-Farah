@@ -44,10 +44,10 @@ export default async function AboutPage() {
     <>
       <PublicHeader variant="solid" initialWeddingDate={weddingDate} />
 
-      <ListingHero title={hero.title} intro={hero.intro} />
+      <ListingHero title={hero.title} intro={hero.intro} scallop={false} />
 
       {/* Why the site exists */}
-      <section className="py-14 lg:py-24">
+      <section className="py-14 lg:py-16">
         <Container className="grid gap-5 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
           <h2 className="font-bold">{idea.title}</h2>
           <div className="flex max-w-[36em] flex-col gap-4 text-lg lg:text-xl lg:leading-[1.85]">
@@ -69,12 +69,12 @@ export default async function AboutPage() {
             className="object-cover object-[50%_36%]"
           />
         </div>
-        <div className="px-5 py-12 sm:px-8 lg:py-24 lg:ps-20 lg:pe-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
+        <div className="px-5 py-12 sm:px-8 lg:py-16 lg:ps-20 lg:pe-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
           <h2 className="font-bold">{profile.title}</h2>
           <dl className="mt-7 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:mt-10 lg:gap-y-10">
             {profile.items.map((item) => (
               <div key={item.title}>
-                <dt className="font-invite text-3xl font-bold text-primary">{item.title}</dt>
+                <dt className="font-display text-2xl font-semibold text-primary">{item.title}</dt>
                 <dd className="mt-1 text-lg">{item.body}</dd>
               </div>
             ))}
@@ -86,7 +86,7 @@ export default async function AboutPage() {
       </section>
 
       {/* Who is responsible for what, and who pays */}
-      <section className="py-14 lg:py-24">
+      <section className="py-14 lg:py-16">
         <Container>
           <h2 className="font-bold">{roles.title}</h2>
           <div className="mt-8 grid gap-10 md:grid-cols-2 md:gap-16 lg:mt-10">
@@ -111,7 +111,7 @@ export default async function AboutPage() {
       </section>
 
       {/* Coverage */}
-      <section className="bg-tint-sky py-14 lg:py-20">
+      <section className="bg-tint-sky py-14 lg:py-16">
         <Container>
           <h2 className="font-bold">{districts.title}</h2>
           <p className="mt-2 max-w-[36em] text-lg">{districts.body}</p>
@@ -120,7 +120,7 @@ export default async function AboutPage() {
               <li key={district.value}>
                 <Link
                   href={`/services?district=${district.value}`}
-                  className="inline-flex min-h-11 items-center font-invite text-3xl underline decoration-border-strong decoration-1 underline-offset-8 transition-colors hover:text-primary hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                  className="inline-flex min-h-11 items-center font-display text-2xl font-semibold underline decoration-border-strong decoration-1 underline-offset-8 transition-colors hover:text-primary hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                 >
                   {district.label}
                 </Link>
@@ -132,7 +132,7 @@ export default async function AboutPage() {
 
       {/* Team: only when brand.team is filled in */}
       {members.length > 0 && (
-        <section className="pt-14 lg:pt-24">
+        <section className="pt-14 lg:pt-16">
           <Container>
             <h2 className="font-bold">{team.title}</h2>
             <ul className="mt-8 flex list-none flex-wrap gap-x-12 gap-y-8 p-0">
@@ -166,7 +166,7 @@ export default async function AboutPage() {
       )}
 
       {/* Next step for each reader */}
-      <section className="pb-20 pt-14 lg:pb-32 lg:pt-24">
+      <section className="pb-20 pt-14 lg:pb-24 lg:pt-16">
         <Container className="grid gap-12 md:grid-cols-2 md:gap-16">
           {[cta.bride, cta.provider].map((item, i) => (
             <div key={item.href}>

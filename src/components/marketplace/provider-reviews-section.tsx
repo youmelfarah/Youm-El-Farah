@@ -289,7 +289,6 @@ export function ProviderReviewsSection({
       <Container>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <SectionHeading
-            eyebrow="CLIENT REVIEWS"
             title="تقييمات العرائس"
             description={`تجارب حقيقية وآراء موثقة حول ${providerName}.`}
           />

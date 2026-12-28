@@ -31,9 +31,9 @@ export const navigationContent = {
         links: [
           { href: "/services", label: "كل الخدمات" },
           { href: "/services/venues", label: "القاعات" },
-          { href: "/services/photographer", label: "المصورين" },
-          { href: "/services/makeup-artist", label: "الميك أب" },
-          { href: "/services/atelier", label: "الأتيليهات" },
+          { href: "/services/photographer", label: "مصور فوتوغرافي" },
+          { href: "/services/makeup-artist", label: "ميك أب أرتيست" },
+          { href: "/services/atelier", label: "الأتيليه" },
         ],
       },
       {

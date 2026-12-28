@@ -54,11 +54,11 @@ export const journeyContent: JourneyContent = {
       title: "أوضتها في الفندق",
       text: "هنا بيتجمع فريق التجهيز: الشعر والميك أب والفستان والديكور.",
       chips: [
-        { slug: "makeup-artist", label: "ميك أب ارتيست" },
+        { slug: "makeup-artist", label: "ميك أب أرتيست" },
         { slug: "hair-artist", label: "هير ستايلست" },
         { slug: "atelier", label: "الأتيليه" },
         { slug: "dress-accessories", label: "إكسسوارات الفستان" },
-        { slug: "decorations", label: "الديكور" },
+        { slug: "decorations", label: "الديكورات" },
         { slug: "media-coverage", label: "تغطية إعلامية" },
       ],
       image: {

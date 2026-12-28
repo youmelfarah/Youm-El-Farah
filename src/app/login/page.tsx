@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { CaretDown } from "@phosphor-icons/react/dist/ssr";
 import { PublicHeader } from "@/components/layout/PublicHeader";
 import { LaceEdge } from "@/components/ui/lace-edge";
 import { ScallopEdge } from "@/components/ui/scallop-edge";
@@ -46,25 +47,28 @@ export default function LoginPage() {
               </Suspense>
             </div>
 
-            <section
-              aria-labelledby="provider-login"
-              className="mt-8 rounded-[4px] bg-surface-raised p-5 sm:p-6"
-            >
-              <h2 id="provider-login" className="font-bold" style={{ fontSize: "1.625rem" }}>
+            <details className="group mt-6 rounded-[4px] border border-border-strong">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-[4px] px-4 font-medium transition-colors hover:bg-surface-raised/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
                 {provider.title}
-              </h2>
-              <p className="text-base text-text-muted">{provider.text}</p>
-              <ProviderSignIn />
-              <p className="mt-3 text-center text-sm text-text-muted">
-                {provider.joinPrompt}{" "}
-                <Link
-                  href="/join"
-                  className="inline-flex min-h-11 items-center rounded-sm font-medium text-primary underline underline-offset-4 hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  {provider.joinLink}
-                </Link>
-              </p>
-            </section>
+                <CaretDown
+                  className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180"
+                  aria-hidden="true"
+                />
+              </summary>
+              <div className="px-4 pb-4 pt-1 sm:px-5 sm:pb-5">
+                <p className="text-base text-text-muted">{provider.text}</p>
+                <ProviderSignIn />
+                <p className="mt-3 text-center text-sm text-text-muted">
+                  {provider.joinPrompt}{" "}
+                  <Link
+                    href="/join"
+                    className="inline-flex min-h-11 items-center rounded-sm font-medium text-primary underline underline-offset-4 hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {provider.joinLink}
+                  </Link>
+                </p>
+              </div>
+            </details>
 
             <div className="mt-3 flex justify-center gap-6 text-sm text-text-muted">
               <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-text">

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { WhatsappLogo, CheckCircle } from "@phosphor-icons/react/dist/ssr";
+import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
 import { getWeddingDateFromCookie } from "@/lib/wedding-date";
 import { getBaseAppUrl } from "@/lib/seo";
 import { brand, isBrandConfigured } from "@/lib/brand";
@@ -8,11 +8,9 @@ import { joinContent } from "@/content/join";
 import { normalizeWhatsAppDigits } from "@/lib/whatsapp";
 
 import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
-import { Reveal } from "@/components/ui/reveal";
 import { PublicHeader } from "@/components/layout/PublicHeader";
+import { ListingHero } from "@/components/marketplace/listing-hero";
 import { BrandConfigHint } from "@/components/brand/brand-config-hint";
 
 export const revalidate = 300;
@@ -49,112 +47,67 @@ export default async function JoinPage() {
     <>
       <PublicHeader variant="solid" initialWeddingDate={weddingDate} />
 
-      {/* 1. Light Blush Hero Band */}
-      <section className="w-full border-b border-border bg-tint-blush text-text py-16 sm:py-24">
-        <Container size="narrow">
-          <Reveal>
-            <h1 className="mt-4 font-display text-3xl sm:text-5xl font-bold text-text leading-tight">
-              {joinContent.hero.title}
-            </h1>
-            <p className="mt-6 text-base sm:text-lg text-text-muted leading-[1.85]">
-              {joinContent.hero.lead}
-            </p>
-          </Reveal>
+      <ListingHero
+        variant="plain"
+        scallop={false}
+        title={joinContent.hero.title}
+        intro={{ description: joinContent.hero.lead, tint: "blush" }}
+      />
+
+      {/* What the provider gets */}
+      <section className="py-14 lg:py-16">
+        <Container className="grid gap-5 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+          <h2 className="font-bold">{joinContent.benefits.title}</h2>
+          <ul className="list-none divide-y divide-border p-0">
+            {joinContent.benefits.items.map((item) => (
+              <li key={item} className="py-4 text-lg first:pt-0 last:pb-0 lg:first:pt-2">
+                {item}
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
-      {/* 2. Benefits (إيه اللي هتاخده) */}
-      <Section spacing="default" className="border-b border-border bg-surface">
-        <Container size="narrow">
-          <Reveal>
-            <SectionHeading
-              title={joinContent.benefits.title}
-            />
-          </Reveal>
-
-          <div className="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {joinContent.benefits.items.map((item, idx) => (
-              <Reveal key={idx} delay={idx * 0.04}>
-                <div className="flex items-start gap-4 p-6 rounded-[4px] border border-border bg-surface-raised">
-                  <CheckCircle className="h-5 w-5 text-accent-text shrink-0 mt-0.5" weight="fill" />
-                  <p className="font-display font-medium text-base text-text leading-snug">
-                    {item}
-                  </p>
-                </div>
-              </Reveal>
+      {/* How to start */}
+      <section className="bg-tint-peach py-14 lg:py-16">
+        <Container>
+          <h2 className="font-bold">{joinContent.steps.title}</h2>
+          <ol className="mt-8 grid list-none gap-8 p-0 md:grid-cols-3 md:gap-10 lg:mt-10">
+            {joinContent.steps.list.map((step) => (
+              <li key={step.number}>
+                <span aria-hidden="true" className="font-latin text-4xl font-medium text-accent-text">
+                  {step.number}
+                </span>
+                <h3 className="mt-2 font-display text-2xl font-semibold text-primary">{step.title}</h3>
+                <p className="mt-1 text-lg">{step.description}</p>
+              </li>
             ))}
+          </ol>
+        </Container>
+      </section>
+
+      {/* Subscription and contact (no prices in the UI) */}
+      <section className="pb-20 pt-14 lg:pb-24 lg:pt-16">
+        <Container>
+          <h2 className="font-bold">{joinContent.pricing.title}</h2>
+          <p className="mt-2 max-w-[36em] text-lg text-text-muted">{joinContent.pricing.text}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            {whatsappUrl ? (
+              <Button asChild size="lg">
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  <WhatsappLogo className="h-5 w-5" weight="fill" aria-hidden="true" />
+                  <span>{joinContent.actions.whatsappButton}</span>
+                </a>
+              </Button>
+            ) : (
+              <BrandConfigHint field="whatsapp" />
+            )}
+            <Button asChild variant="secondary" size="lg">
+              <Link href={joinContent.actions.loginHref}>{joinContent.actions.loginPrompt}</Link>
+            </Button>
           </div>
         </Container>
-      </Section>
-
-      {/* 3. Steps (إزاي تبدأ) */}
-      <Section spacing="default" className="border-b border-border bg-surface-raised">
-        <Container size="narrow">
-          <Reveal>
-            <SectionHeading
-              title={joinContent.steps.title}
-            />
-          </Reveal>
-
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-8">
-            {joinContent.steps.list.map((step, idx) => (
-              <Reveal key={step.number} delay={idx * 0.04}>
-                <div className="flex flex-col gap-3 p-6 rounded-[4px] border border-border bg-surface">
-                  <span className="font-latin text-3xl sm:text-4xl font-medium text-accent-text">
-                    {step.number}
-                  </span>
-                  <h3 className="font-display text-lg font-bold text-text">
-                    {step.title}
-                  </h3>
-                  <p className="text-sm text-text-muted leading-[1.85]">
-                    {step.description}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      {/* 4. Pricing & Final Action CTA (NO prices in UI) */}
-      <Section spacing="default" className="bg-surface">
-        <Container size="narrow">
-          <Reveal>
-            <div className="rounded-[4px] border border-border bg-surface-raised p-8 sm:p-12 text-center">
-              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-text">
-                {joinContent.pricing.title}
-              </h2>
-              <p className="mt-4 text-base text-text-muted max-w-xl mx-auto leading-relaxed">
-                {joinContent.pricing.text}
-              </p>
-
-              {/* Action Buttons */}
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                {whatsappUrl ? (
-                  <Button asChild variant="primary" size="lg" className="min-h-11 gap-2">
-                    <a
-                      href={whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <WhatsappLogo className="h-5 w-5" weight="fill" />
-                      <span>{joinContent.actions.whatsappButton}</span>
-                    </a>
-                  </Button>
-                ) : (
-                  <BrandConfigHint field="whatsapp" />
-                )}
-
-                <Button asChild variant="secondary" size="lg" className="min-h-11">
-                  <Link href={joinContent.actions.loginHref}>
-                    {joinContent.actions.loginPrompt}
-                  </Link>
-                </Button>
-              </div>
-            </div>
-          </Reveal>
-        </Container>
-      </Section>
+      </section>
     </>
   );
 }

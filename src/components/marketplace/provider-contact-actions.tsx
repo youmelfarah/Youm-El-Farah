@@ -65,8 +65,8 @@ export function ProviderContactActions({
 
   return (
     <>
-      {/* Desktop/In-Page Buttons */}
-      <div className="flex flex-wrap items-center gap-3">
+      {/* In-page buttons: tablets and up, phones use the sticky bar */}
+      <div className="hidden flex-wrap items-center gap-3 md:flex">
         {whatsappUrl && (
           <Button
             asChild
@@ -110,7 +110,7 @@ export function ProviderContactActions({
       </div>
 
       {/* Mobile Sticky Bottom Bar (hidden on md+) */}
-      <div className="fixed bottom-0 inset-x-0 z-40 border-t border-border bg-surface-raised/95 p-3 backdrop-blur-xs md:hidden shadow-lg">
+      <div className="mobile-contact-bar fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface-raised px-3 pt-3 md:hidden">
         <div className="flex items-center gap-2 max-w-md mx-auto">
           {whatsappUrl && (
             <Button

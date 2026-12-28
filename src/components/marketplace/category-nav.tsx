@@ -2,6 +2,13 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { CaretDown } from "@phosphor-icons/react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/cn";
 
 export interface CategoryNavItem {
@@ -17,7 +24,7 @@ export interface CategoryNavProps {
   searchParams?: Record<string, string | string[] | undefined>;
 }
 
-/** Every category in view on desktop; one swipeable line on smaller screens */
+/** One line of categories that have providers; the empty ones wait in a menu at its end */
 export function CategoryNav({ categories, activeCategorySlug, searchParams = {} }: CategoryNavProps) {
   const stripRef = React.useRef<HTMLUListElement>(null);
 
@@ -37,9 +44,12 @@ export function CategoryNav({ categories, activeCategorySlug, searchParams = {} 
   }
   const query = sp.size > 0 ? `?${sp}` : "";
 
+  const isInline = (c: CategoryNavItem) => c.count > 0 || c.slug === activeCategorySlug;
+  const more = categories.filter((c) => !isInline(c));
+
   const items = [
     { id: "all", href: `/services${query}`, label: "الكل", count: null, active: !activeCategorySlug },
-    ...categories.map((c) => ({
+    ...categories.filter(isInline).map((c) => ({
       id: c.id,
       href: `/services/${c.slug}${query}`,
       label: c.nameAr,
@@ -49,10 +59,10 @@ export function CategoryNav({ categories, activeCategorySlug, searchParams = {} 
   ];
 
   return (
-    <nav aria-label="أقسام الخدمات">
+    <nav aria-label="أقسام الخدمات" className="flex items-center gap-x-5 lg:gap-x-9">
       <ul
         ref={stripRef}
-        className="-mx-5 flex list-none gap-x-7 overflow-x-auto px-5 py-1 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-wrap lg:gap-x-9 lg:gap-y-1 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
+        className="-ms-5 flex min-w-0 list-none gap-x-7 overflow-x-auto py-1 ps-5 [scrollbar-width:none] sm:-ms-8 sm:ps-8 lg:ms-0 lg:gap-x-9 lg:ps-0 [&::-webkit-scrollbar]:hidden"
       >
         {items.map((item) => (
           <li key={item.id} className="shrink-0">
@@ -69,7 +79,7 @@ export function CategoryNav({ categories, activeCategorySlug, searchParams = {} 
             >
               <span
                 className={cn(
-                  "font-invite text-2xl underline-offset-8",
+                  "font-display text-xl font-semibold underline-offset-8",
                   item.active && "underline decoration-primary decoration-2"
                 )}
               >{item.label}</span>
@@ -78,6 +88,24 @@ export function CategoryNav({ categories, activeCategorySlug, searchParams = {} 
           </li>
         ))}
       </ul>
+      {more.length > 0 && (
+        <DropdownMenu dir="rtl" modal={false}>
+          <DropdownMenuTrigger className="group inline-flex min-h-12 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap font-display text-xl font-semibold text-text-muted transition-colors hover:text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-[state=open]:text-primary">
+            المزيد
+            <CaretDown
+              className="h-4 w-4 transition-transform group-data-[state=open]:rotate-180"
+              aria-hidden="true"
+            />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="max-h-[min(17rem,var(--radix-dropdown-menu-content-available-height))] min-w-52 overflow-y-auto">
+            {more.map((c) => (
+              <DropdownMenuItem key={c.id} asChild className="min-h-11 text-base">
+                <Link href={`/services/${c.slug}${query}`}>{c.nameAr}</Link>
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
     </nav>
   );
 }
