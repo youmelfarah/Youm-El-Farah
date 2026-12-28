@@ -71,16 +71,6 @@ export function ProviderCard({
             index={coverIndex}
           />
         )}
-
-        {/* Badges Over Cover */}
-        <div className="absolute bottom-3 start-3 pointer-events-none">
-          {activeDate && (
-            <span className="inline-flex items-center gap-1.5 rounded-[2px] bg-tint-mint text-text px-2.5 py-1 text-sm font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-success" />
-              <span>متاح يوم {formatArabicDateString(activeDate)}</span>
-            </span>
-          )}
-        </div>
       </div>
 
       <div className="flex flex-1 flex-col pt-4">
@@ -114,6 +104,12 @@ export function ProviderCard({
             <span className="text-text-muted">تواصلي لمعرفة السعر</span>
           )}
         </p>
+        {activeDate && (
+          <p className="mt-1.5 flex items-center gap-2 font-medium text-success">
+            <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-success" />
+            متاح يوم {formatArabicDateString(activeDate)}
+          </p>
+        )}
       </div>
     </Link>
     </div>

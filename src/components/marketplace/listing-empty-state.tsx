@@ -1,57 +1,53 @@
 import * as React from "react";
 import Link from "next/link";
-import { CalendarX, MagnifyingGlass, Funnel } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "@/components/ui/button";
+import { ClearDateButton } from "@/components/marketplace/clear-date-button";
 import { formatArabicDateString } from "@/lib/calendar-dates";
 
 export interface ListingEmptyStateProps {
-  isDateExclusion: boolean;
+  /** date: everyone is booked that day; filters: nothing matches; empty: nobody has joined yet */
+  reason: "date" | "filters" | "empty";
   activeDate?: string | null;
   resetUrl: string;
 }
 
-export function ListingEmptyState({
-  isDateExclusion,
-  activeDate,
-  resetUrl,
-}: ListingEmptyStateProps) {
-  if (isDateExclusion && activeDate) {
-    return (
-      <div className="flex flex-col items-center justify-center rounded-[8px] border border-border border-dashed bg-surface-raised p-8 sm:p-12 text-center">
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-surface-muted text-accent-text mb-4">
-          <CalendarX className="h-7 w-7" weight="light" />
-        </div>
-        <h3 className="font-display font-bold text-lg text-text">
-          مفيش متاح يوم {formatArabicDateString(activeDate)}
-        </h3>
-        <p className="mt-2 text-sm text-text-muted max-w-md leading-relaxed">
-          جربي اختيار تاريخ زفاف تاني، أو تصفحي قائمة مقدمي الخدمات من غير تحديد تاريخ.
-        </p>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <Button asChild variant="primary" size="md">
-            <Link href={resetUrl}>تصفحي من غير تاريخ</Link>
-          </Button>
-        </div>
-      </div>
+export function ListingEmptyState({ reason, activeDate, resetUrl }: ListingEmptyStateProps) {
+  let title: string;
+  let text: string;
+  let action: React.ReactNode;
+
+  if (reason === "date" && activeDate) {
+    title = `مفيش حد فاضي يوم ${formatArabicDateString(activeDate)}`;
+    text = "جربي يوم تاني من فوق، أو شوفي كل مقدمين الخدمة من غير تاريخ.";
+    action = <ClearDateButton href={resetUrl}>شوفي الكل من غير تاريخ</ClearDateButton>;
+  } else if (reason === "empty") {
+    title = "لسه محدش انضم للقسم ده";
+    text = "شوفي باقي الأقسام. ولو دي خدمتك، ممكن تكون أول واحد هنا.";
+    action = (
+      <>
+        <Button asChild size="lg">
+          <Link href="/services">شوفي كل الخدمات</Link>
+        </Button>
+        <Button asChild size="lg" variant="secondary">
+          <Link href="/join">انضم كمقدم خدمة</Link>
+        </Button>
+      </>
+    );
+  } else {
+    title = "مفيش نتايج بالاختيارات دي";
+    text = "جربي اسم تاني، أو وسّعي السعر أو المركز شوية.";
+    action = (
+      <Button asChild size="lg">
+        <Link href={resetUrl}>امسحي الفلاتر</Link>
+      </Button>
     );
   }
 
   return (
-    <div className="flex flex-col items-center justify-center rounded-[8px] border border-border border-dashed bg-surface-raised p-8 sm:p-12 text-center">
-      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-surface-muted text-text-muted mb-4">
-        <MagnifyingGlass className="h-7 w-7" weight="light" />
-      </div>
-      <h3 className="font-display font-bold text-lg text-text">
-        لم نجد نتائج مطابقة لبحثكِ
-      </h3>
-      <p className="mt-2 text-sm text-text-muted max-w-md leading-relaxed">
-        جربي تغيير كلمات البحث أو تخفيف الفلاتر المحددة (مثل المركز أو نطاق السعر).
-      </p>
-      <div className="mt-6 flex items-center justify-center">
-        <Button asChild variant="secondary" size="md">
-          <Link href={resetUrl}>مسح الفلاتر والبدء من جديد</Link>
-        </Button>
-      </div>
+    <div className="py-10 lg:py-16">
+      <h2 className="max-w-[16em] font-bold">{title}</h2>
+      <p className="mt-2 max-w-[32em] text-lg text-text-muted">{text}</p>
+      <div className="mt-7 flex flex-wrap gap-3">{action}</div>
     </div>
   );
 }

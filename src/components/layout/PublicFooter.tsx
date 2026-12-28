@@ -4,13 +4,7 @@ import { Container } from "@/components/ui/container";
 import { ScallopEdge } from "@/components/ui/scallop-edge";
 import { navigationContent } from "@/content/navigation";
 import { brand, isBrandConfigured } from "@/lib/brand";
-import { normalizeWhatsAppDigits } from "@/lib/whatsapp";
-
-/** "201275729927" → "0127 572 9927", the way it is written locally */
-function localPhone(digits: string): string {
-  const local = digits.replace(/^20/, "0");
-  return local.replace(/^(\d{4})(\d{3})(\d{4})$/, "$1 $2 $3");
-}
+import { formatLocalPhone, normalizeWhatsAppDigits } from "@/lib/whatsapp";
 
 export function PublicFooter() {
   const { footer } = navigationContent;
@@ -46,7 +40,7 @@ export function PublicFooter() {
                   dir="ltr"
                   className="whitespace-nowrap font-semibold tabular-nums underline decoration-primary decoration-1 underline-offset-8 transition-colors group-hover:text-primary"
                 >
-                  {localPhone(waDigits)}
+                  {formatLocalPhone(waDigits)}
                 </bdi>
               </a>
             )}

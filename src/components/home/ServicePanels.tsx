@@ -1,17 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FEATURED_CATEGORIES } from "@/content/home";
+import { providerCountText } from "@/lib/provider-count";
 
 export interface ServicePanelsProps {
   counts: Record<string, number>;
   weddingDate: string | null;
-}
-
-function providerCountText(count: number): string {
-  if (count === 0) return "قريباً";
-  if (count === 1) return "مقدم خدمة واحد";
-  if (count === 2) return "اتنين مقدمين خدمة";
-  return `${count} ${count <= 10 ? "مقدمين خدمة" : "مقدم خدمة"}`;
 }
 
 export function ServicePanels({ counts, weddingDate }: ServicePanelsProps) {

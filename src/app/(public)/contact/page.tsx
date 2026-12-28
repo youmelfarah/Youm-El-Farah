@@ -1,17 +1,37 @@
 import type { Metadata } from "next";
-import { ArrowUpLeft, WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
+import Link from "next/link";
+import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
 import { getWeddingDateFromCookie } from "@/lib/wedding-date";
 import { getBaseAppUrl } from "@/lib/seo";
 import { brand, isBrandConfigured } from "@/lib/brand";
 import { contactContent } from "@/content/contact";
-import { normalizeWhatsAppDigits } from "@/lib/whatsapp";
+import { formatLocalPhone, normalizeWhatsAppDigits } from "@/lib/whatsapp";
 
 import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
-import { Reveal } from "@/components/ui/reveal";
 import { PublicHeader } from "@/components/layout/PublicHeader";
+import { ListingHero } from "@/components/marketplace/listing-hero";
 import { BrandConfigHint } from "@/components/brand/brand-config-hint";
+
+const TEXT_LINK =
+  "inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-8 hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
+const TOPIC_ROW =
+  "group grid gap-x-10 gap-y-1 py-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring md:grid-cols-[1fr_1.35fr_auto] md:items-center lg:py-7";
+
+function TopicText({ title, body, action }: { title: string; body: string; action: string }) {
+  return (
+    <>
+      <h3 className="font-display text-2xl font-semibold transition-colors group-hover:text-primary">
+        {title}
+      </h3>
+      <p className="text-lg text-text-muted">{body}</p>
+      <span className="inline-flex min-h-11 items-center gap-2 font-medium text-primary underline-offset-8 group-hover:underline md:w-40">
+        {action}
+      </span>
+    </>
+  );
+}
 
 export const revalidate = 300;
 
@@ -36,162 +56,115 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ContactPage() {
   const weddingDate = await getWeddingDateFromCookie();
+  const { hero, topics, answers, otherChannels, fallback } = contactContent;
 
-  const hasWhatsApp = isBrandConfigured(brand.whatsapp);
-  const waDigits = hasWhatsApp ? normalizeWhatsAppDigits(brand.whatsapp) : null;
-  const hasInstagram = isBrandConfigured(brand.instagramUrl);
-  const hasFacebook = isBrandConfigured(brand.facebookUrl);
-  const hasEmail = isBrandConfigured(brand.contactEmail);
-
-  const hasAnyChannel = Boolean(waDigits || hasInstagram || hasFacebook || hasEmail);
-
-  const whatsappUrl = waDigits
-    ? `https://wa.me/${waDigits}?text=${encodeURIComponent(contactContent.channels.whatsapp.prefilledText)}`
+  const waDigits = isBrandConfigured(brand.whatsapp)
+    ? normalizeWhatsAppDigits(brand.whatsapp)
     : null;
+  const whatsappUrl = (message: string) =>
+    `https://wa.me/${waDigits}?text=${encodeURIComponent(message)}`;
+
+  const channels = [
+    { label: otherChannels.instagram, value: brand.instagramUrl, href: brand.instagramUrl },
+    { label: otherChannels.facebook, value: brand.facebookUrl, href: brand.facebookUrl },
+    { label: otherChannels.email, value: brand.contactEmail, href: `mailto:${brand.contactEmail}` },
+  ].filter((channel) => isBrandConfigured(channel.value));
 
   return (
     <>
       <PublicHeader variant="solid" initialWeddingDate={weddingDate} />
 
-      <Section spacing="default" className="bg-surface">
-        <Container size="narrow">
-          <Reveal>
-            <div className="border-b border-border pb-10 sm:pb-12">
-              <h1 className="mt-4 font-display text-3xl sm:text-5xl font-bold text-text leading-tight">
-                {contactContent.hero.title}
-              </h1>
-              <p className="mt-6 text-base sm:text-lg text-text-muted leading-[1.85] max-w-2xl">
-                {contactContent.hero.paragraph}
-              </p>
-            </div>
-          </Reveal>
-
-          {/* Contact Channels List */}
-          <div className="mt-6">
-            {hasAnyChannel ? (
-              <div className="border-b border-border">
-                {/* 1. WhatsApp (Primary channel) */}
-                {whatsappUrl && (
-                  <Reveal delay={0.02}>
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-border py-8">
-                      <div className="flex flex-col gap-1">
-                        <div className="flex items-center gap-2">
-                          <h2 className="font-display text-xl font-bold text-text">
-                            {contactContent.channels.whatsapp.title}
-                          </h2>
-                          <span className="rounded-[2px] bg-success-muted px-2 py-0.5 text-[11px] font-semibold text-success border border-success/30">
-                            مباشر وسريع
-                          </span>
-                        </div>
-                        <p className="text-sm text-text-muted">
-                          {contactContent.channels.whatsapp.subtitle}
-                        </p>
-                      </div>
-
-                      <Button asChild variant="primary" size="lg" className="min-h-[44px] gap-2">
-                        <a
-                          href={whatsappUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <WhatsappLogo className="h-5 w-5" weight="fill" />
-                          <span>{contactContent.channels.whatsapp.buttonText}</span>
-                        </a>
-                      </Button>
-                    </div>
-                  </Reveal>
-                )}
-
-                {/* 2. Instagram */}
-                {hasInstagram && (
-                  <Reveal delay={0.05}>
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-border py-8">
-                      <div className="flex flex-col gap-1">
-                        <h2 className="font-display text-xl font-bold text-text">
-                          {contactContent.channels.instagram.title}
-                        </h2>
-                        <p className="text-sm text-text-muted">
-                          {contactContent.channels.instagram.subtitle}
-                        </p>
-                      </div>
-
-                      <Button asChild variant="secondary" size="md" className="min-h-[44px] gap-2">
-                        <a
-                          href={brand.instagramUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <span>{contactContent.channels.instagram.actionText}</span>
-                          <ArrowUpLeft className="h-4 w-4" weight="light" />
-                        </a>
-                      </Button>
-                    </div>
-                  </Reveal>
-                )}
-
-                {/* 3. Facebook */}
-                {hasFacebook && (
-                  <Reveal delay={0.08}>
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-border py-8">
-                      <div className="flex flex-col gap-1">
-                        <h2 className="font-display text-xl font-bold text-text">
-                          {contactContent.channels.facebook.title}
-                        </h2>
-                        <p className="text-sm text-text-muted">
-                          {contactContent.channels.facebook.subtitle}
-                        </p>
-                      </div>
-
-                      <Button asChild variant="secondary" size="md" className="min-h-[44px] gap-2">
-                        <a
-                          href={brand.facebookUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <span>{contactContent.channels.facebook.actionText}</span>
-                          <ArrowUpLeft className="h-4 w-4" weight="light" />
-                        </a>
-                      </Button>
-                    </div>
-                  </Reveal>
-                )}
-
-                {/* 4. Email */}
-                {hasEmail && (
-                  <Reveal delay={0.1}>
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-border py-8 last:border-b-0">
-                      <div className="flex flex-col gap-1">
-                        <h2 className="font-display text-xl font-bold text-text">
-                          {contactContent.channels.email.title}
-                        </h2>
-                        <p className="text-sm text-text-muted">
-                          {contactContent.channels.email.subtitle}
-                        </p>
-                      </div>
-
-                      <Button asChild variant="secondary" size="md" className="min-h-[44px] gap-2">
-                        <a href={`mailto:${brand.contactEmail}`}>
-                          <span>{contactContent.channels.email.actionText}</span>
-                          <ArrowUpLeft className="h-4 w-4" weight="light" />
-                        </a>
-                      </Button>
-                    </div>
-                  </Reveal>
-                )}
-              </div>
-            ) : (
-              <div className="py-16 text-center">
-                <p className="text-base text-text-muted">
-                  {contactContent.fallback}
-                </p>
-                <div className="mt-4">
-                  <BrandConfigHint field="contact channels" />
-                </div>
-              </div>
-            )}
+      <ListingHero title={hero.title} intro={hero.intro}>
+        {waDigits ? (
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Button asChild size="lg">
+              <a href={whatsappUrl(hero.prefilledText)} target="_blank" rel="noopener noreferrer">
+                <WhatsappLogo className="h-6 w-6" weight="light" aria-hidden="true" />
+                {hero.button}
+              </a>
+            </Button>
+            <bdi dir="ltr" className="whitespace-nowrap text-xl font-semibold tabular-nums">
+              {formatLocalPhone(waDigits)}
+            </bdi>
           </div>
+        ) : (
+          channels.length === 0 && (
+            <div className="mt-6">
+              <p className="text-lg font-medium">{fallback}</p>
+              <BrandConfigHint field="contact channels" />
+            </div>
+          )
+        )}
+      </ListingHero>
+
+      {/* Pick a topic: opens WhatsApp with the message started */}
+      <section className="py-14 lg:py-24">
+        <Container>
+          <h2 className="font-bold">{topics.title}</h2>
+          {waDigits && <p className="mt-2 text-lg text-text-muted">{topics.lead}</p>}
+          <ul className="mt-5 list-none divide-y divide-border p-0 lg:mt-7">
+            {waDigits &&
+              topics.items.map((topic) => (
+                <li key={topic.title}>
+                  <a
+                    href={whatsappUrl(topic.message)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={TOPIC_ROW}
+                  >
+                    <TopicText {...topic} />
+                  </a>
+                </li>
+              ))}
+            <li>
+              <Link href={topics.provider.href} className={TOPIC_ROW}>
+                <TopicText {...topics.provider} />
+              </Link>
+            </li>
+          </ul>
+
+          {channels.length > 0 && (
+            <p className="mt-8 flex flex-wrap items-center gap-x-6 text-lg">
+              <span className="text-text-muted">{otherChannels.title}</span>
+              {channels.map((channel) => (
+                <a
+                  key={channel.label}
+                  href={channel.href}
+                  target={channel.href?.startsWith("mailto:") ? undefined : "_blank"}
+                  rel="noopener noreferrer"
+                  className={TEXT_LINK}
+                >
+                  {channel.label}
+                </a>
+              ))}
+            </p>
+          )}
         </Container>
-      </Section>
+      </section>
+
+      {/* Questions that need no message */}
+      <section className="bg-tint-butter pb-20 pt-14 lg:pb-32 lg:pt-24">
+        <Container>
+          <h2 className="font-bold">{answers.title}</h2>
+          <dl className="mt-8 grid gap-x-16 gap-y-9 md:grid-cols-2 lg:mt-10 lg:gap-y-12">
+            {answers.items.map((item) => (
+              <div key={item.question}>
+                <dt className="font-display text-xl font-semibold lg:text-2xl">{item.question}</dt>
+                <dd className="mt-2 max-w-[34em] text-lg">
+                  {item.answer}
+                  {"link" in item && (
+                    <span className="block">
+                      <Link href={item.link.href} className={TEXT_LINK}>
+                        {item.link.label}
+                      </Link>
+                    </span>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
+      </section>
     </>
   );
 }

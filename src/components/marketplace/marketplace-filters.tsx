@@ -2,12 +2,13 @@
 
 import * as React from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { MagnifyingGlass, FadersHorizontal, SlidersHorizontal, ArrowsDownUp } from "@phosphor-icons/react";
+import { MagnifyingGlass, SlidersHorizontal } from "@phosphor-icons/react";
 import { DISTRICT_OPTIONS } from "@/lib/districts";
+import { providerCountText } from "@/lib/provider-count";
+import { clearWeddingDate } from "@/lib/wedding-date";
+import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
 import {
   Select,
   SelectContent,
@@ -32,12 +33,37 @@ export interface MarketplaceFiltersProps {
   children?: React.ReactNode;
 }
 
-const SORT_OPTIONS = [
+type Sort = NonNullable<ValidatedListingParams["sort"]>;
+
+const SORT_OPTIONS: { value: Sort; label: string }[] = [
   { value: "rating", label: "الأعلى تقييماً" },
-  { value: "newest", label: "الأحدث انضماماً" },
-  { value: "price_asc", label: "السعر: من الأقل للأعلى" },
-  { value: "price_desc", label: "السعر: من الأعلى للأقل" },
+  { value: "newest", label: "الأحدث" },
+  { value: "price_asc", label: "السعر من الأقل" },
+  { value: "price_desc", label: "السعر من الأعلى" },
 ];
+
+interface FilterValues {
+  q: string;
+  district: string;
+  minPrice: string;
+  maxPrice: string;
+  date: string | null;
+  sort: Sort;
+}
+
+function toValues(params: ValidatedListingParams, cookieDate?: string | null): FilterValues {
+  return {
+    q: params.q ?? "",
+    district: params.district ?? "ALL",
+    minPrice: params.minPrice !== undefined ? String(params.minPrice) : "",
+    maxPrice: params.maxPrice !== undefined ? String(params.maxPrice) : "",
+    date: params.date ?? cookieDate ?? null,
+    sort: params.sort ?? "rating",
+  };
+}
+
+const FIELD = "h-12 text-base";
+const LABEL = "text-sm font-medium text-text";
 
 export function MarketplaceFilters({
   initialParams,
@@ -47,136 +73,84 @@ export function MarketplaceFilters({
 }: MarketplaceFiltersProps) {
   const router = useRouter();
   const pathname = usePathname();
+  const [sheetOpen, setSheetOpen] = React.useState(false);
+  const [values, setValues] = React.useState(() => toValues(initialParams, cookieDate));
 
-  const [mobileSheetOpen, setMobileSheetOpen] = React.useState(false);
-
-  // Local state for filters
-  const [q, setQ] = React.useState(initialParams.q || "");
-  const [district, setDistrict] = React.useState<string>(initialParams.district || "ALL");
-  const [minPrice, setMinPrice] = React.useState<string>(
-    initialParams.minPrice !== undefined ? String(initialParams.minPrice) : ""
-  );
-  const [maxPrice, setMaxPrice] = React.useState<string>(
-    initialParams.maxPrice !== undefined ? String(initialParams.maxPrice) : ""
-  );
-  const [date, setDate] = React.useState<string | null>(initialParams.date || cookieDate || null);
-  const [sort, setSort] = React.useState<"rating" | "newest" | "price_asc" | "price_desc">(
-    initialParams.sort || "rating"
-  );
-
-  // Keep in sync when initialParams changes
+  // Follow the URL on back/forward and after each search
   React.useEffect(() => {
-    setQ(initialParams.q || "");
-    setDistrict(initialParams.district || "ALL");
-    setMinPrice(initialParams.minPrice !== undefined ? String(initialParams.minPrice) : "");
-    setMaxPrice(initialParams.maxPrice !== undefined ? String(initialParams.maxPrice) : "");
-    setDate(initialParams.date || cookieDate || null);
-    setSort(initialParams.sort || "rating");
+    setValues(toValues(initialParams, cookieDate));
   }, [initialParams, cookieDate]);
 
-  // Compute active filters count
-  const activeCount = React.useMemo(() => {
-    let count = 0;
-    if (initialParams.q) count++;
-    if (initialParams.district) count++;
-    if (initialParams.minPrice !== undefined) count++;
-    if (initialParams.maxPrice !== undefined) count++;
-    if (initialParams.date) count++;
-    if (initialParams.sort && initialParams.sort !== "rating") count++;
-    return count;
-  }, [initialParams]);
+  const applied = toValues(initialParams, cookieDate);
+  const activeCount = [
+    applied.q,
+    applied.district !== "ALL",
+    applied.minPrice || applied.maxPrice,
+    applied.date,
+  ].filter(Boolean).length;
 
-  // Navigate with updated search params
-  const applyFilters = (overrides?: Partial<{
-    q: string;
-    district: string;
-    minPrice: string;
-    maxPrice: string;
-    date: string | null;
-    sort: string;
-  }>) => {
+  const update = (patch: Partial<FilterValues>) => setValues((v) => ({ ...v, ...patch }));
+
+  /** Changing any filter goes back to page 1 */
+  const apply = (patch: Partial<FilterValues> = {}) => {
+    const next = { ...values, ...patch };
+    setValues(next);
+
     const sp = new URLSearchParams();
+    if (next.q.trim()) sp.set("q", next.q.trim());
+    if (next.district !== "ALL") sp.set("district", next.district);
+    if (next.minPrice.trim()) sp.set("minPrice", next.minPrice.trim());
+    if (next.maxPrice.trim()) sp.set("maxPrice", next.maxPrice.trim());
+    if (next.date) sp.set("date", next.date);
+    if (next.sort !== "rating") sp.set("sort", next.sort);
 
-    const targetQ = overrides?.q !== undefined ? overrides.q : q;
-    const targetDistrict = overrides?.district !== undefined ? overrides.district : district;
-    const targetMinPrice = overrides?.minPrice !== undefined ? overrides.minPrice : minPrice;
-    const targetMaxPrice = overrides?.maxPrice !== undefined ? overrides.maxPrice : maxPrice;
-    const targetDate = overrides?.date !== undefined ? overrides.date : date;
-    const targetSort = overrides?.sort !== undefined ? overrides.sort : sort;
-
-    if (targetQ.trim()) sp.set("q", targetQ.trim());
-    if (targetDistrict && targetDistrict !== "ALL") sp.set("district", targetDistrict);
-    if (targetMinPrice.trim()) sp.set("minPrice", targetMinPrice.trim());
-    if (targetMaxPrice.trim()) sp.set("maxPrice", targetMaxPrice.trim());
-    if (targetDate) sp.set("date", targetDate);
-    if (targetSort && targetSort !== "rating") sp.set("sort", targetSort);
-
-    // Resets to page 1 on filter change
     const qs = sp.toString();
-    const targetUrl = qs ? `${pathname}?${qs}` : pathname;
-    router.push(targetUrl);
-    setMobileSheetOpen(false);
+    router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    setSheetOpen(false);
   };
 
-  const handleReset = () => {
-    setQ("");
-    setDistrict("ALL");
-    setMinPrice("");
-    setMaxPrice("");
-    setDate(null);
-    setSort("rating");
-    router.push(pathname);
-    setMobileSheetOpen(false);
+  // The date is also saved in a cookie; leaving it there would keep filtering
+  const reset = async () => {
+    setSheetOpen(false);
+    if (applied.date) await clearWeddingDate();
+    router.push(pathname, { scroll: false });
+    router.refresh();
   };
 
-  const handleSortChange = (newSort: string) => {
-    const validSort = (newSort as "rating" | "newest" | "price_asc" | "price_desc") || "rating";
-    setSort(validSort);
-    applyFilters({ sort: validSort });
-  };
-
-  const filterFormContent = (
-    <div className="flex flex-col gap-5">
-      {/* Search by Name */}
-      <div className="flex flex-col gap-1.5">
-        <Label htmlFor="filter-q" className="text-xs font-semibold text-text">
-          البحث بالاسم
-        </Label>
-        <div className="relative">
-          <Input
-            id="filter-q"
-            type="search"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                applyFilters();
-              }
-            }}
-            placeholder="اسم مقدم الخدمة..."
-            className="pe-9"
-          />
-          <MagnifyingGlass className="absolute end-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-muted pointer-events-none" />
-        </div>
+  const renderForm = (id: string, layout: string) => (
+    <form
+      role="search"
+      aria-label="فلترة مقدمين الخدمة"
+      onSubmit={(e) => {
+        e.preventDefault();
+        apply();
+      }}
+      className={layout}
+    >
+      <div className="flex min-w-0 flex-col gap-1.5">
+        <label htmlFor={`${id}-q`} className={LABEL}>
+          الاسم
+        </label>
+        <Input
+          id={`${id}-q`}
+          type="search"
+          value={values.q}
+          onChange={(e) => update({ q: e.target.value })}
+          placeholder="اسم القاعة أو المصور"
+          className={cn(FIELD, "placeholder:text-text-muted")}
+        />
       </div>
 
-      {/* District Select */}
-      <div className="flex flex-col gap-1.5">
-        <Label htmlFor="filter-district" className="text-xs font-semibold text-text">
-          المركز أو المدينة
-        </Label>
-        <Select
-          value={district}
-          onValueChange={(val) => {
-            setDistrict(val);
-            applyFilters({ district: val });
-          }}
-        >
-          <SelectTrigger id="filter-district">
-            <SelectValue placeholder="جميع المراكز" />
+      <div className="flex min-w-0 flex-col gap-1.5">
+        <label htmlFor={`${id}-district`} className={LABEL}>
+          المركز
+        </label>
+        <Select value={values.district} onValueChange={(district) => apply({ district })}>
+          <SelectTrigger id={`${id}-district`} className={cn(FIELD, "whitespace-nowrap")}>
+            <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="ALL">جميع مراكز بني سويف</SelectItem>
+            <SelectItem value="ALL">كل المراكز</SelectItem>
             {DISTRICT_OPTIONS.map((d) => (
               <SelectItem key={d.value} value={d.value}>
                 {d.label}
@@ -186,184 +160,118 @@ export function MarketplaceFilters({
         </Select>
       </div>
 
-      {/* Wedding Date Filter */}
-      <div className="flex flex-col gap-1.5">
-        <Label className="text-xs font-semibold text-text">
-          تاريخ يوم الفرح
-        </Label>
+      <div className="flex min-w-0 flex-col gap-1.5 [&>div]:w-full">
+        <span className={LABEL}>يوم الفرح</span>
         <WeddingDatePicker
-          currentDate={date}
-          onSelectDate={(newDate) => {
-            setDate(newDate);
-            applyFilters({ date: newDate });
-          }}
-          onClearDate={() => {
-            setDate(null);
-            applyFilters({ date: null });
-          }}
-          className="w-full justify-between"
+          currentDate={values.date}
+          onSelectDate={(date) => apply({ date })}
+          onClearDate={() => apply({ date: null })}
+          dateOnly
+          className="h-12 w-full justify-between whitespace-nowrap border-border bg-surface-raised px-3 hover:border-border-strong text-base [&_svg]:shrink-0"
         />
       </div>
 
-      {/* Price Range */}
-      <div className="flex flex-col gap-1.5">
-        <Label className="text-xs font-semibold text-text">
-          نطاق السعر (ج.م)
-        </Label>
+      <fieldset className="flex min-w-0 flex-col gap-1.5">
+        <legend className={cn(LABEL, "mb-1.5")}>السعر بالجنيه</legend>
         <div className="grid grid-cols-2 gap-2">
           <Input
             type="number"
+            inputMode="numeric"
             min={0}
             max={1000000}
+            aria-label="أقل سعر"
             placeholder="من"
-            value={minPrice}
-            onChange={(e) => setMinPrice(e.target.value)}
-            onBlur={() => applyFilters()}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") applyFilters();
-            }}
+            value={values.minPrice}
+            onChange={(e) => update({ minPrice: e.target.value })}
+            className={cn(FIELD, "placeholder:text-text-muted")}
           />
           <Input
             type="number"
+            inputMode="numeric"
             min={0}
             max={1000000}
-            placeholder="إلى"
-            value={maxPrice}
-            onChange={(e) => setMaxPrice(e.target.value)}
-            onBlur={() => applyFilters()}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") applyFilters();
-            }}
+            aria-label="أعلى سعر"
+            placeholder="لحد"
+            value={values.maxPrice}
+            onChange={(e) => update({ maxPrice: e.target.value })}
+            className={cn(FIELD, "placeholder:text-text-muted")}
           />
         </div>
-      </div>
+      </fieldset>
 
-      {/* Apply / Reset buttons */}
-      <div className="flex items-center gap-2 pt-2 border-t border-border">
-        <Button
-          type="button"
-          variant="primary"
-          onClick={() => applyFilters()}
-          className="flex-1 min-h-[44px]"
-        >
-          تطبيق الفلاتر
-        </Button>
-        {activeCount > 0 && (
-          <Button
-            type="button"
-            variant="ghost"
-            onClick={handleReset}
-            className="text-xs text-text-muted hover:text-danger min-h-[44px]"
-          >
-            مسح
-          </Button>
-        )}
-      </div>
-    </div>
+      <Button type="submit" size="lg" className="h-12 min-h-12 gap-2 text-base font-semibold">
+        <MagnifyingGlass className="h-4 w-4 shrink-0" weight="bold" aria-hidden="true" />
+        شوفي النتايج
+      </Button>
+    </form>
+  );
+
+  const resetButton = activeCount > 0 && (
+    <button
+      type="button"
+      onClick={reset}
+      className="inline-flex min-h-11 items-center text-primary underline underline-offset-8 hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+    >
+      امسحي الفلاتر
+    </button>
   );
 
   return (
-    <div className="flex flex-col lg:flex-row gap-8 items-start w-full">
-      {/* Desktop Filters Sidebar (starts at the exact same top line as results) */}
-      <aside className="hidden lg:block w-72 shrink-0">
-        <div className="sticky top-20 rounded-[4px] border border-border bg-surface-raised p-5 shadow-xs">
-          <div className="flex items-center justify-between pb-3 mb-4 border-b border-border">
-            <div className="flex items-center gap-2">
-              <FadersHorizontal className="h-4 w-4 text-accent-text" weight="bold" />
-              <h3 className="font-display font-semibold text-sm text-text">
-                خيارات التصفية
-              </h3>
-            </div>
-            {activeCount > 0 && (
-              <button
-                type="button"
-                onClick={handleReset}
-                className="text-xs text-text-muted hover:text-danger transition-colors"
-              >
-                مسح الكل
-              </button>
-            )}
-          </div>
-          {filterFormContent}
-        </div>
-      </aside>
-
-      {/* Main Results Column (uses available width) */}
-      <div className="flex-1 w-full min-w-0">
-        {/* Sticky Bar above Results: Count, Sort Dropdown, and Mobile Sheet trigger */}
-        <div className="sticky top-16 z-30 mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface/95 py-3 backdrop-blur-xs">
-          {/* Count */}
-          <div className="flex items-center gap-2">
-            <span className="font-display font-semibold text-base text-text">
-              {totalCount}{" "}
-              <span className="text-xs font-normal text-text-muted font-body">
-                {totalCount === 1 ? "مقدم خدمة" : totalCount === 2 ? "مقدما خدمة" : "مقدمي خدمات"}
-              </span>
-            </span>
-          </div>
-
-          {/* Sort & Mobile Filter Button */}
-          <div className="flex items-center gap-2">
-            {/* Mobile Filters Sheet Trigger */}
-            <div className="lg:hidden">
-              <Sheet open={mobileSheetOpen} onOpenChange={setMobileSheetOpen}>
-                <SheetTrigger asChild>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="min-h-[44px] gap-2 text-xs px-3.5"
-                  >
-                    <SlidersHorizontal className="h-4 w-4" weight="light" />
-                    <span>تصفية النتائج</span>
-                    {activeCount > 0 && (
-                      <Badge variant="accent" size="sm" className="px-1.5 py-0 h-4 min-w-[16px]">
-                        {activeCount}
-                      </Badge>
-                    )}
-                  </Button>
-                </SheetTrigger>
-                <SheetContent side="bottom" className="rounded-t-[12px] p-5 max-h-[90vh] overflow-y-auto">
-                  <SheetHeader className="pb-3 border-b border-border flex flex-row items-center justify-between">
-                    <SheetTitle className="text-base font-bold font-display text-text">
-                      تصفية النتائج
-                    </SheetTitle>
-                    {activeCount > 0 && (
-                      <button
-                        type="button"
-                        onClick={handleReset}
-                        className="text-xs text-danger hover:underline"
-                      >
-                        مسح الكل
-                      </button>
-                    )}
-                  </SheetHeader>
-                  <div className="py-4">{filterFormContent}</div>
-                </SheetContent>
-              </Sheet>
-            </div>
-
-            {/* Sort Select */}
-            <div className="flex items-center gap-1.5">
-              <ArrowsDownUp className="h-4 w-4 text-text-muted hidden sm:inline" />
-              <Select value={sort} onValueChange={handleSortChange}>
-                <SelectTrigger className="w-[170px] sm:w-[190px] h-10 text-xs">
-                  <SelectValue placeholder="الترتيب" />
-                </SelectTrigger>
-                <SelectContent align="end">
-                  {SORT_OPTIONS.map((opt) => (
-                    <SelectItem key={opt.value} value={opt.value} className="text-xs">
-                      {opt.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-        </div>
-
-        {/* Results Content / Grid / Empty State */}
-        {children}
+    <>
+      <div className="mt-6 hidden rounded-[4px] bg-surface-muted p-5 lg:block">
+        {renderForm(
+          "bar",
+          "grid grid-cols-[1.25fr_1fr_1.35fr_1.15fr_auto] items-end gap-3"
+        )}
       </div>
-    </div>
+
+      {/* Below lg the wrapper dissolves so the controls can stick for the whole list */}
+      <div className="contents lg:my-7 lg:flex lg:items-center lg:justify-between">
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 lg:mt-0">
+          <p aria-live="polite" className="text-lg font-semibold">
+            {totalCount === 0 ? "مفيش نتايج" : providerCountText(totalCount)}
+          </p>
+          <div className="hidden lg:block">{resetButton}</div>
+        </div>
+
+        <div className="sticky top-16 z-30 -mx-5 mb-4 flex items-center gap-2 bg-surface px-5 py-2 sm:-mx-8 sm:px-8 lg:static lg:m-0 lg:p-0">
+          <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
+            <SheetTrigger asChild>
+              <Button variant="outline" className="h-12 flex-1 gap-2 text-base sm:flex-none lg:hidden">
+                <SlidersHorizontal className="h-5 w-5" weight="light" aria-hidden="true" />
+                {activeCount > 0 ? `الفلاتر (${activeCount})` : "الفلاتر"}
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="bottom" className="max-h-[90vh] overflow-y-auto rounded-t-[8px] p-5">
+              <SheetHeader className="pb-2">
+                <SheetTitle className="text-xl font-bold text-text">الفلاتر</SheetTitle>
+              </SheetHeader>
+              {renderForm("sheet", "flex flex-col gap-5 py-3")}
+              {resetButton}
+            </SheetContent>
+          </Sheet>
+
+          {totalCount > 1 && (
+          <Select value={values.sort} onValueChange={(sort) => apply({ sort: sort as Sort })}>
+            <SelectTrigger
+              aria-label="الترتيب"
+              className="h-12 flex-1 whitespace-nowrap text-base sm:w-[190px] sm:flex-none"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent align="end">
+              {SORT_OPTIONS.map((opt) => (
+                <SelectItem key={opt.value} value={opt.value}>
+                  {opt.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          )}
+        </div>
+      </div>
+
+      {children}
+    </>
   );
 }

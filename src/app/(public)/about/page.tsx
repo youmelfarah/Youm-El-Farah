@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import { getWeddingDateFromCookie } from "@/lib/wedding-date";
 import { getBaseAppUrl } from "@/lib/seo";
-import { brand, isBrandConfigured } from "@/lib/brand";
+import { brand } from "@/lib/brand";
+import { DISTRICT_OPTIONS } from "@/lib/districts";
 import { aboutContent } from "@/content/about";
 
 import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
-import { Reveal } from "@/components/ui/reveal";
 import { PublicHeader } from "@/components/layout/PublicHeader";
+import { ListingHero } from "@/components/marketplace/listing-hero";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { CloudinaryImage } from "@/components/ui/cloudinary-image";
 
@@ -38,119 +37,148 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function AboutPage() {
   const weddingDate = await getWeddingDateFromCookie();
-  const hasTeam = Boolean(brand.team && brand.team.length > 0);
+  const { hero, idea, profile, roles, money, districts, cta, team } = aboutContent;
+  const members = brand.team ?? [];
 
   return (
     <>
-      {/* Solid Sticky Header */}
       <PublicHeader variant="solid" initialWeddingDate={weddingDate} />
 
-      {/* 1. Light Blush Band with H1 & Lead */}
-      <section className="w-full border-b border-border bg-tint-blush text-text py-16 sm:py-24">
-        <Container size="narrow">
-          <Reveal>
-            <h1 className="mt-4 font-display text-3xl sm:text-5xl font-bold text-text leading-tight">
-              {aboutContent.hero.title}
-            </h1>
-            <p className="mt-6 text-base sm:text-lg text-text-muted leading-[1.85]">
-              {aboutContent.hero.lead}
-            </p>
-          </Reveal>
+      <ListingHero title={hero.title} intro={hero.intro} />
+
+      {/* Why the site exists */}
+      <section className="py-14 lg:py-24">
+        <Container className="grid gap-5 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+          <h2 className="font-bold">{idea.title}</h2>
+          <div className="flex max-w-[36em] flex-col gap-4 text-lg lg:text-xl lg:leading-[1.85]">
+            {idea.paragraphs.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+          </div>
         </Container>
       </section>
 
-      {/* 2. Light Editorial Two-Column Section */}
-      <Section spacing="default" className="bg-surface">
-        <Container size="narrow">
-          <div className="flex flex-col gap-12 sm:gap-16">
-            {aboutContent.sections.map((sec, idx) => (
-              <Reveal key={sec.id} delay={idx * 0.04}>
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start border-b border-border/60 pb-10 sm:pb-12 last:border-b-0">
-                  <div className="md:col-span-4">
-                    <h2 className="font-display text-xl sm:text-2xl font-bold text-text">
-                      {sec.title}
-                    </h2>
-                  </div>
-                  <div className="md:col-span-8">
-                    <p className="text-sm sm:text-base text-text-muted leading-[1.85]">
-                      {sec.body}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-
-            {/* Optional Team Block (Rendered ONLY if brand.team has entries) */}
-            {hasTeam && (
-              <Reveal delay={0.08}>
-                <div className="pt-8 border-t border-border">
-                  <SectionHeading
-                    title={aboutContent.team.title}
-                  />
-
-                  <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                    {brand.team!.map((member) => (
-                      <div
-                        key={member.name}
-                        className="flex flex-col items-center text-center p-6 rounded-[4px] border border-border bg-surface-raised"
-                      >
-                        <div className="h-20 w-20 overflow-hidden rounded-full mb-4 border border-border bg-surface-muted">
-                          {member.photoPublicId ? (
-                            <CloudinaryImage
-                              publicId={member.photoPublicId}
-                              alt={member.name}
-                              aspectRatio="1:1"
-                              className="h-full w-full object-cover"
-                            />
-                          ) : (
-                            <Avatar className="h-full w-full">
-                              <AvatarFallback className="text-lg font-display">
-                                {member.name.slice(0, 2)}
-                              </AvatarFallback>
-                            </Avatar>
-                          )}
-                        </div>
-                        <h3 className="font-display font-semibold text-base text-text">
-                          {member.name}
-                        </h3>
-                        <p className="text-xs text-text-muted mt-1">{member.role}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-            )}
-
-            {/* CTA Row */}
-            <Reveal delay={0.1}>
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-6 rounded-[4px] border border-border bg-surface-raised p-6 sm:p-8 mt-4">
-                <div className="text-center sm:text-start">
-                  <h3 className="font-display text-lg font-bold text-text">
-                    {aboutContent.cta.question}
-                  </h3>
-                  <p className="text-xs text-text-muted mt-1">
-                    تواصل معنا مباشرة أو انضم للمنصة كشريك معتمد
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3">
-                  <Button asChild variant="secondary" size="md" className="min-h-[44px]">
-                    <Link href={aboutContent.cta.contactHref}>
-                      {aboutContent.cta.contactButton}
-                    </Link>
-                  </Button>
-                  <Button asChild variant="primary" size="md" className="min-h-[44px]">
-                    <Link href={aboutContent.cta.joinHref}>
-                      <span>{aboutContent.cta.joinButton}</span>
-                      <ArrowLeft className="h-4 w-4" weight="light" />
-                    </Link>
-                  </Button>
-                </div>
+      {/* What a provider page holds */}
+      <section className="bg-tint-peach lg:grid lg:grid-cols-[42vw_1fr]">
+        <div className="relative h-72 sm:h-96 lg:h-auto">
+          <Image
+            src={profile.image}
+            alt={profile.imageAlt}
+            fill
+            sizes="(max-width: 1023px) 100vw, 42vw"
+            className="object-cover object-[50%_36%]"
+          />
+        </div>
+        <div className="px-5 py-12 sm:px-8 lg:py-24 lg:ps-20 lg:pe-[max(2.5rem,calc((100vw-1280px)/2+2.5rem))]">
+          <h2 className="font-bold">{profile.title}</h2>
+          <dl className="mt-7 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:mt-10 lg:gap-y-10">
+            {profile.items.map((item) => (
+              <div key={item.title}>
+                <dt className="font-invite text-3xl font-bold text-primary">{item.title}</dt>
+                <dd className="mt-1 text-lg">{item.body}</dd>
               </div>
-            </Reveal>
+            ))}
+          </dl>
+          <Button asChild size="lg" className="mt-9 lg:mt-12">
+            <Link href={profile.href}>{profile.button}</Link>
+          </Button>
+        </div>
+      </section>
+
+      {/* Who is responsible for what, and who pays */}
+      <section className="py-14 lg:py-24">
+        <Container>
+          <h2 className="font-bold">{roles.title}</h2>
+          <div className="mt-8 grid gap-10 md:grid-cols-2 md:gap-16 lg:mt-10">
+            {[roles.ours, roles.yours].map((side) => (
+              <div key={side.title}>
+                <h3 className="font-display text-2xl font-semibold text-primary">{side.title}</h3>
+                <ul className="mt-3 list-none p-0">
+                  {side.items.map((item) => (
+                    <li key={item} className="border-b border-border py-4 text-lg last:border-b-0">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 grid gap-2 bg-tint-butter px-6 py-8 sm:px-10 lg:mt-14 lg:grid-cols-[1fr_1.35fr] lg:items-center lg:gap-12 lg:py-10">
+            <h2 className="font-bold">{money.title}</h2>
+            <p className="max-w-[36em] text-lg">{money.body}</p>
           </div>
         </Container>
-      </Section>
+      </section>
+
+      {/* Coverage */}
+      <section className="bg-tint-sky py-14 lg:py-20">
+        <Container>
+          <h2 className="font-bold">{districts.title}</h2>
+          <p className="mt-2 max-w-[36em] text-lg">{districts.body}</p>
+          <ul className="mt-6 flex list-none flex-wrap gap-x-9 gap-y-2 p-0 lg:mt-8 lg:gap-x-12">
+            {DISTRICT_OPTIONS.map((district) => (
+              <li key={district.value}>
+                <Link
+                  href={`/services?district=${district.value}`}
+                  className="inline-flex min-h-11 items-center font-invite text-3xl underline decoration-border-strong decoration-1 underline-offset-8 transition-colors hover:text-primary hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                >
+                  {district.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {/* Team: only when brand.team is filled in */}
+      {members.length > 0 && (
+        <section className="pt-14 lg:pt-24">
+          <Container>
+            <h2 className="font-bold">{team.title}</h2>
+            <ul className="mt-8 flex list-none flex-wrap gap-x-12 gap-y-8 p-0">
+              {members.map((member) => (
+                <li key={member.name} className="flex items-center gap-4">
+                  <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full bg-surface-muted">
+                    {member.photoPublicId ? (
+                      <CloudinaryImage
+                        publicId={member.photoPublicId}
+                        alt={member.name}
+                        aspectRatio="1:1"
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <Avatar className="h-full w-full">
+                        <AvatarFallback className="font-display text-lg">
+                          {member.name.slice(0, 2)}
+                        </AvatarFallback>
+                      </Avatar>
+                    )}
+                  </div>
+                  <div>
+                    <h3 className="font-display text-xl font-semibold">{member.name}</h3>
+                    <p className="text-text-muted">{member.role}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      )}
+
+      {/* Next step for each reader */}
+      <section className="pb-20 pt-14 lg:pb-32 lg:pt-24">
+        <Container className="grid gap-12 md:grid-cols-2 md:gap-16">
+          {[cta.bride, cta.provider].map((item, i) => (
+            <div key={item.href}>
+              <h2 className="font-bold">{item.title}</h2>
+              <p className="mt-2 text-lg text-text-muted">{item.body}</p>
+              <Button asChild size="lg" variant={i === 0 ? "primary" : "secondary"} className="mt-5">
+                <Link href={item.href}>{item.button}</Link>
+              </Button>
+            </div>
+          ))}
+        </Container>
+      </section>
     </>
   );
 }
