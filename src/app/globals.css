@@ -321,6 +321,17 @@ h6 {
   transform: scale(1.03);
 }
 
+/* Phones: the fixed contact bar gets its own room under the footer */
+.mobile-contact-bar {
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 767px) {
+  .bridal:has(.mobile-contact-bar) {
+    padding-bottom: calc(4.25rem + 1px + env(safe-area-inset-bottom));
+  }
+}
+
 /* Covers for providers without a photo */
 .provider-cover {
   background-color: var(--cover-bg);

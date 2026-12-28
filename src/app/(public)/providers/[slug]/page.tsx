@@ -537,6 +537,17 @@ export default async function ProviderProfilePage({
     ],
   };
 
+  const firstPhoto = provider.media.find((m) => m.type === "IMAGE");
+  const coverImage = provider.coverUrl
+    ? { url: provider.coverUrl, publicId: provider.coverPublicId, alt: provider.name }
+    : firstPhoto
+      ? {
+          url: firstPhoto.url,
+          publicId: firstPhoto.cloudinaryPublicId,
+          alt: firstPhoto.caption || provider.name,
+        }
+      : null;
+
   let bodySectionIdx = 0;
   const nextSectionBg = () =>
     bodySectionIdx++ % 2 === 0 ? "bg-surface" : "bg-tint-blush";
@@ -562,117 +573,19 @@ export default async function ProviderProfilePage({
         </aside>
       )}
 
-      {/* (1) LIGHT-THEME HERO BAND */}
-      <section className="relative w-full overflow-hidden bg-tint-blush text-text border-b border-border">
-        {/* Optional Cover Image with Light Scrim behind text */}
-        {provider.coverUrl && (
-          <div className="absolute inset-0 z-0">
-            <CloudinaryImage
-              publicId={provider.coverPublicId}
-              src={provider.coverUrl}
-              alt={provider.name}
-              aspectRatio="auto"
-              priority
-              className="h-full w-full object-cover opacity-20"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-surface/85 via-surface/90 to-surface" />
-          </div>
-        )}
-
-        {/* Solid Light PublicHeader */}
-        <div className="relative z-20">
-          <PublicHeader variant="solid" initialWeddingDate={weddingDate} />
-        </div>
-
-        {/* Hero Content */}
-        <div className="relative z-10 py-12 sm:py-16 lg:py-20">
-          <Container>
-            <div className="flex flex-col md:flex-row items-start md:items-end gap-6 sm:gap-8">
-              {/* Logo Avatar */}
-              <Avatar className="h-24 w-24 sm:h-28 sm:w-28 rounded-[8px] border-2 border-border-strong shadow-xl bg-surface-raised shrink-0">
-                {provider.logoUrl ? (
-                  <AvatarImage src={provider.logoUrl} alt={provider.name} />
-                ) : null}
-                <AvatarFallback className="text-2xl font-display font-bold text-text">
-                  {provider.name.slice(0, 2)}
-                </AvatarFallback>
-              </Avatar>
-
-              {/* Title & Metadata */}
-              <div className="flex-1 min-w-0">
-                {/* Category Chips */}
-                <div className="flex flex-wrap items-center gap-2 mb-3">
-                  {provider.categories.map((c) => (
-                    <Badge
-                      key={c.category.id}
-                      variant={c.isPrimary ? "accent" : "neutral"}
-                      size="sm"
-                    >
-                      {c.category.nameAr}
-                    </Badge>
-                  ))}
-                  <span className="flex items-center gap-1 text-xs text-text-muted ms-2">
-                    <MapPin className="h-3.5 w-3.5 text-accent-text" weight="fill" />
-                    <span>{districtName}</span>
-                    {provider.address && (
-                      <span className="text-text-muted">• {provider.address}</span>
-                    )}
-                  </span>
-                </div>
-
-                {/* Name & Verified Badge */}
-                <div className="flex flex-wrap items-center gap-3">
-                  <h1 className="font-display text-display font-bold text-text tracking-tight leading-tight">
-                    {provider.name}
-                  </h1>
-                  {visibility.isVisible && (
-                    <Badge variant="success" size="md" className="shrink-0">
-                      <SealCheck className="h-4 w-4" weight="fill" />
-                      <span>ملف موثّق</span>
-                    </Badge>
-                  )}
-                </div>
-
-                {/* Rating Summary (ONLY when reviewCount > 0) */}
-                <div className="mt-3 flex flex-wrap items-center gap-3">
-                  {provider.reviewCount > 0 ? (
-                    <Rating
-                      value={provider.averageRating}
-                      count={provider.reviewCount}
-                      size="md"
-                    />
-                  ) : (
-                    <div className="flex items-center gap-2 text-xs text-text-muted">
-                      <Sparkle className="h-4 w-4 text-accent-text" weight="light" />
-                      <span>مقدم خدمة معتمد في دليل يوم الفرح</span>
-                    </div>
-                  )}
-
-                  <Suspense fallback={null}>
-                    <FavoriteButton
-                      providerId={provider.id}
-                      initialFavorited={Boolean(favoriteRow)}
-                      variant="hero"
-                    />
-                  </Suspense>
-                </div>
-              </div>
-            </div>
-          </Container>
-        </div>
-      </section>
+      <PublicHeader variant="solid" initialWeddingDate={weddingDate} />
 
       {/* VISIBLE BREADCRUMBS */}
       <nav
         aria-label="مسار التنقل"
         className="border-b border-border bg-surface py-3 text-xs text-text-muted"
       >
-        <Container className="flex flex-wrap items-center gap-1.5">
-          <Link href="/" className="hover:text-text transition-colors">
+        <Container className="flex items-center gap-1.5 whitespace-nowrap">
+          <Link href="/" className="shrink-0 hover:text-text transition-colors">
             الرئيسية
           </Link>
           <CaretLeft className="h-3 w-3 shrink-0" weight="bold" />
-          <Link href="/services" className="hover:text-text transition-colors">
+          <Link href="/services" className="shrink-0 hover:text-text transition-colors">
             الخدمات
           </Link>
           {primaryCategory && (
@@ -680,22 +593,113 @@ export default async function ProviderProfilePage({
               <CaretLeft className="h-3 w-3 shrink-0" weight="bold" />
               <Link
                 href={`/services/${primaryCategory.slug}`}
-                className="hover:text-text transition-colors"
+                className="shrink-0 hover:text-text transition-colors"
               >
                 {primaryCategory.nameAr}
               </Link>
             </>
           )}
           <CaretLeft className="h-3 w-3 shrink-0" weight="bold" />
-          <span className="font-semibold text-text">{provider.name}</span>
+          <span aria-current="page" className="min-w-0 truncate font-semibold text-text">{provider.name}</span>
         </Container>
       </nav>
+
+      {/* (1) COVER BAND: own cover, else first gallery photo, else a flat tint */}
+      <div className="relative h-48 w-full overflow-hidden bg-tint-blush lg:h-72">
+        {coverImage && (
+          <CloudinaryImage
+            publicId={coverImage.publicId}
+            src={coverImage.url}
+            alt={coverImage.alt}
+            aspectRatio="auto"
+            sizes="100vw"
+            priority
+            containerClassName="rounded-none"
+          />
+        )}
+      </div>
+
+      <section className="border-b border-border bg-surface py-8 text-text lg:py-10">
+        <Container>
+        <div className="flex flex-col md:flex-row items-start md:items-end gap-6 sm:gap-8">
+          {/* Logo Avatar */}
+          <Avatar className="h-24 w-24 sm:h-28 sm:w-28 rounded-[8px] border border-border-strong bg-surface-raised shrink-0">
+            {provider.logoUrl ? (
+              <AvatarImage src={provider.logoUrl} alt={provider.name} />
+            ) : null}
+            <AvatarFallback className="text-2xl font-display font-bold text-text">
+              {provider.name.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 2)}
+            </AvatarFallback>
+          </Avatar>
+
+          {/* Title & Metadata */}
+          <div className="flex-1 min-w-0">
+            {/* Category Chips */}
+            <div className="flex flex-wrap items-center gap-2 mb-3">
+              {provider.categories.map((c) => (
+                <Badge
+                  key={c.category.id}
+                  variant={c.isPrimary ? "accent" : "neutral"}
+                  size="sm"
+                >
+                  {c.category.nameAr}
+                </Badge>
+              ))}
+              <span className="flex items-center gap-1 text-xs text-text-muted ms-2">
+                <MapPin className="h-3.5 w-3.5 text-accent-text" weight="fill" />
+                <span>{districtName}</span>
+                {provider.address && (
+                  <span className="text-text-muted">• {provider.address}</span>
+                )}
+              </span>
+            </div>
+
+            {/* Name & Verified Badge */}
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 className="font-display text-display font-bold text-text tracking-tight leading-tight">
+                {provider.name}
+              </h1>
+              {visibility.isVisible && (
+                <Badge variant="success" size="md" className="shrink-0">
+                  <SealCheck className="h-4 w-4" weight="fill" />
+                  <span>ملف موثّق</span>
+                </Badge>
+              )}
+            </div>
+
+            {/* Rating Summary (ONLY when reviewCount > 0) */}
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              {provider.reviewCount > 0 ? (
+                <Rating
+                  value={provider.averageRating}
+                  count={provider.reviewCount}
+                  size="md"
+                />
+              ) : (
+                <div className="flex items-center gap-2 text-xs text-text-muted">
+                  <Sparkle className="h-4 w-4 text-accent-text" weight="light" />
+                  <span>مقدم خدمة معتمد في دليل يوم الفرح</span>
+                </div>
+              )}
+
+              <Suspense fallback={null}>
+                <FavoriteButton
+                  providerId={provider.id}
+                  initialFavorited={Boolean(favoriteRow)}
+                  variant="hero"
+                />
+              </Suspense>
+            </div>
+          </div>
+        </div>
+        </Container>
+      </section>
 
       {/* (2) CONTACT ACTIONS & VIEW TRACKING */}
       <section className="border-b border-border bg-surface-raised py-6">
         <Container className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="text-xs text-text-muted hidden sm:inline">
+          <div className="contents md:flex md:items-center md:gap-3">
+            <span className="hidden text-xs text-text-muted md:inline">
               للاستفسار والحجز المباشر:
             </span>
             <Suspense fallback={null}>
