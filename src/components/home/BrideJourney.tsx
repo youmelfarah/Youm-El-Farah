@@ -103,12 +103,14 @@ export function BrideJourney({ content, counts, weddingDate }: BrideJourneyProps
     const measure = () => {
       const box = list.getBoundingClientRect();
       const wide = window.matchMedia("(min-width: 768px)").matches;
+      // On phones the road runs down the start side, where each stop leaves room for it
+      const phoneX = getComputedStyle(list).direction === "rtl" ? box.width - 14 : 14;
       const points = circleRefs.current.flatMap((el, i) => {
         if (!el) return [];
         const r = el.getBoundingClientRect();
         const side = i % 2 === 0 ? -1 : 1;
         return [{
-          x: wide ? box.width / 2 + side * 44 : box.width - 14,
+          x: wide ? box.width / 2 + side * 44 : phoneX,
           y: r.top - box.top + r.height / 2,
         }];
       });
