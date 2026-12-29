@@ -269,7 +269,7 @@ export function PublicHeader({
                 <List className="h-5 w-5" weight="light" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="start" className="flex flex-col gap-6">
+            <SheetContent side="end" className="flex flex-col gap-6">
               <SheetHeader>
                 <SheetTitle>
                   <Logo href="/" variant="stacked" size="sm" />
