@@ -943,7 +943,6 @@ export const en: Record<string, string> = {
   "روابط القائمة للجوال": "Mobile menu links",
   "تسجيل الخروج": "Sign out",
   "أقسام الخدمات": "Service categories",
-  "المزيد": "More",
   "عرض أقل": "Show less",
   "اقرأ المزيد": "Read more",
   "تعذر تحديث المفضلة": "Couldn't update favorites",

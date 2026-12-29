@@ -1,45 +1,8 @@
 import * as React from "react";
-import {
-  Bed,
-  Broadcast,
-  Camera,
-  CarProfile,
-  Champagne,
-  Confetti,
-  Couch,
-  Diamond,
-  Dress,
-  Flower,
-  FlowerTulip,
-  HairDryer,
-  Notebook,
-  PaintBrush,
-  Scroll,
-  SunHorizon,
-  VideoCamera,
-} from "@phosphor-icons/react/dist/ssr";
-import type { Icon } from "@phosphor-icons/react";
+import { Flower } from "@phosphor-icons/react/dist/ssr";
 import { LaceEdge } from "@/components/ui/lace-edge";
 import { cn } from "@/lib/cn";
-
-const CATEGORY_ICONS: Record<string, Icon> = {
-  venues: Champagne,
-  "wedding-planner": Notebook,
-  photographer: Camera,
-  videographer: VideoCamera,
-  "media-coverage": Broadcast,
-  "makeup-artist": PaintBrush,
-  "hair-artist": HairDryer,
-  mazoon: Scroll,
-  hotels: Bed,
-  "photo-session-locations": SunHorizon,
-  atelier: Dress,
-  decorations: Couch,
-  "dress-accessories": Diamond,
-  flowers: FlowerTulip,
-  "wedding-car": CarProfile,
-  dj: Confetti,
-};
+import { CATEGORY_ICONS } from "@/components/marketplace/category-icons";
 
 const TONES = 5;
 const LAYOUTS = [
