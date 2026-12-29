@@ -53,7 +53,7 @@ export function CategoryNav({ categories, activeCategorySlug, searchParams = {} 
               href={href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "group relative flex min-h-16 w-full flex-col items-center gap-1 px-px pb-1.5 pt-2.5 max-[359px]:px-0 sm:min-h-[5.5rem] sm:gap-2 sm:pb-3 sm:pt-4 text-center transition-colors duration-300 focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-4 lg:min-h-[6.75rem] lg:gap-2.5 lg:pt-5",
+                "group relative flex min-h-[4.75rem] w-full flex-col items-center gap-1.5 px-px pb-2 pt-3 max-[359px]:px-0 sm:min-h-[5.5rem] sm:gap-2 sm:pb-3 sm:pt-4 text-center transition-colors duration-300 focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-4 lg:min-h-[6.75rem] lg:gap-2.5 lg:pt-5",
                 active
                   ? "bg-primary text-on-primary focus-visible:outline-on-primary"
                   : "bg-surface-raised hover:bg-tint-petal focus-visible:outline-ring"
@@ -63,13 +63,13 @@ export function CategoryNav({ categories, activeCategorySlug, searchParams = {} 
                 weight="light"
                 aria-hidden="true"
                 className={cn(
-                  "h-[1.375rem] w-[1.375rem] shrink-0 sm:h-7 sm:w-7 transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 lg:h-8 lg:w-8",
+                  "h-[1.625rem] w-[1.625rem] shrink-0 sm:h-7 sm:w-7 transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 lg:h-8 lg:w-8",
                   !active && (empty ? "text-text-muted" : "text-primary")
                 )}
               />
               <span
                 className={cn(
-                  "max-w-full hyphens-auto break-words text-[0.6875rem] font-semibold leading-tight sm:text-xs sm:leading-snug lg:text-sm",
+                  "max-w-full hyphens-auto break-words text-xs font-semibold leading-tight max-[359px]:text-[0.6875rem] sm:leading-snug lg:text-sm",
                   !active && (empty ? "text-text-muted" : "text-text")
                 )}
               >
